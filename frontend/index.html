@@ -29,16 +29,6 @@
   <div class="spatial-scrim" aria-hidden="true"></div>
   <div class="node-hover-tag" id="node-hover-tag" role="tooltip"></div>
 
-  <!-- Bottom-Left Spatial Telemetry HUD -->
-  <div class="spatial-hud" role="status" aria-live="polite">
-    <span class="hud-pulse" id="hud-pulse"></span>
-    <span class="mono" id="hud-depth">DEPTH Z+24.5</span>
-    <span class="hud-divider">|</span>
-    <span class="mono" id="hud-zone">01 // DIGITAL NETWORK</span>
-    <span class="hud-divider">|</span>
-    <span class="mono" id="hud-state">PERIMETER ONLINE</span>
-  </div>
-
   <!-- Right-Side 7-Chapter Spatial Journey Rail -->
   <nav class="waypoint-rail" aria-label="Spatial journey waypoints">
     <button type="button" data-target="scene-01" aria-current="true">
@@ -75,7 +65,7 @@
        FIXED TOP NAVIGATION BAR & MOBILE DRAWER
        ======================================================================== -->
   <header class="top-nav">
-    <a href="index.html" class="brand-mark">
+    <a href="#scene-01" class="brand-mark">
       <span class="brand-emblem" aria-hidden="true">
         <span class="brand-emblem-dot"></span>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
@@ -88,16 +78,15 @@
 
     <nav aria-label="Primary site navigation">
       <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="pages/capabilities.html">Capabilities</a></li>
-        <li><a href="pages/architecture.html">Architecture</a></li>
-        <li><a href="pages/compliance.html">Privacy &amp; Use</a></li>
-        <li><a href="pages/ml-models.html">Models</a></li>
+        <li><a href="#scene-01" aria-current="page">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="walkthrough.html">Project walkthrough</a></li>
       </ul>
     </nav>
 
     <div class="nav-right">
-      <a href="pages/register.html" class="btn btn-secondary nav-get-started-sm">Get Started</a>
       <button type="button" class="btn btn-primary" id="nav-signin-btn">
         <span>Sign In</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -113,13 +102,12 @@
   </header>
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="pages/capabilities.html">Capabilities</a>
-    <a href="pages/architecture.html">Architecture</a>
-    <a href="pages/compliance.html">Privacy &amp; Use</a>
-    <a href="pages/ml-models.html">Models</a>
-    <a href="pages/login.html">Sign In</a>
-    <a href="pages/register.html" style="color: var(--accent-blue);">Get Started / Register</a>
+    <a href="#scene-01" aria-current="page">Home</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="walkthrough.html">Project walkthrough</a>
+    <button type="button" class="btn btn-primary" id="mobile-signin-btn" style="width: 100%; margin-top: 4px;">Sign In</button>
   </nav>
 
   <!-- ========================================================================
@@ -135,10 +123,7 @@
         <span class="popover-cell-label">SUBNET CIDR</span>
         <span class="popover-cell-val mono" id="insp-node-cidr">10.24.0.0/24</span>
       </div>
-      <div class="popover-cell">
-        <span class="popover-cell-label">BASELINE PPS</span>
-        <span class="popover-cell-val mono" id="insp-node-pps">214.8 kpps</span>
-      </div>
+
       <div class="popover-cell">
         <span class="popover-cell-label">PROTOCOL MIX</span>
         <span class="popover-cell-val mono" id="insp-node-proto">TCP 68% / TLS 24%</span>
@@ -161,32 +146,25 @@
     <!-- 01 — DIGITAL NETWORK ENVIRONMENT (HERO) -->
     <section class="scene-band" id="scene-01" data-scene="0">
       <div class="glass-panel">
-        <span class="stage-pill">01 // Digital Cybersecurity Infrastructure</span>
         <h1>Intelligent defense across every network route.</h1>
         <p class="lead">
-          Step inside a live 3D institutional network topology—where perimeter gateways, compute racks, optical SPAN taps, and explainable ML inference operate in real time.
+          Detect and classify intrusions with machine learning and deep learning, then explain every alert so analysts can act on the most serious threats first.
         </p>
         <div class="cta-group">
-          <a href="#scene-02" class="btn btn-primary">Explore Network</a>
-          <button type="button" class="btn btn-secondary" id="hero-signin-btn">Sign In</button>
-          <a href="pages/register.html" class="btn btn-secondary">Get Started</a>
-        </div>
-        <div class="hero-interact-hint">
-          <span class="hero-interact-dot" aria-hidden="true"></span>
-          <span>Click any 3D server tower on the right to inspect live telemetry</span>
+          <a href="walkthrough.html" class="btn btn-primary">Project walkthrough</a>
         </div>
         <div class="metric-strip">
           <div>
-            <div class="metric-val mono">0.0 ms</div>
-            <div class="metric-lbl">Out-of-band delay</div>
+            <div class="metric-val mono">5 classes</div>
+            <div class="metric-lbl">Normal, DoS, Probe, R2L, U2R</div>
           </div>
           <div>
-            <div class="metric-val mono">41 Features</div>
-            <div class="metric-lbl">NSL-KDD extraction</div>
+            <div class="metric-val mono">41 features</div>
+            <div class="metric-lbl">NSL-KDD feature set</div>
           </div>
           <div>
-            <div class="metric-val mono">TreeSHAP</div>
-            <div class="metric-lbl">Verified attributions</div>
+            <div class="metric-val mono">SHAP</div>
+            <div class="metric-lbl">Explainable alerts</div>
           </div>
         </div>
       </div>
@@ -195,10 +173,9 @@
     <!-- 02 — MOVE THROUGH THE SERVER INFRASTRUCTURE -->
     <section class="scene-band" id="scene-02" data-scene="1">
       <div class="glass-panel">
-        <span class="stage-pill">02 // Interconnected Server Infrastructure</span>
         <h2>Eight modular clusters linked by fiber pathways.</h2>
         <p class="lead">
-          Glide past border routers, web proxies, federated directory vaults, and high-density compute racks. Select any tower below or directly in the 3D space to inspect its subnet profile.
+          Border routers, web proxies, identity vaults, and compute racks. Select a cluster to see its profile.
         </p>
         <div class="node-chips" role="group" aria-label="Inspect network hardware node">
           <button type="button" class="node-chip active" data-node="core"><span class="chip-dot"></span> Core-NIDS-Engine</button>
@@ -213,13 +190,12 @@
       </div>
     </section>
 
-    <!-- 03 — DATA TRAVELLING THROUGH CONNECTED SYSTEMS -->
+    <!-- 03 — LIVE TRAFFIC CAPTURE -->
     <section class="scene-band" id="scene-03" data-scene="2">
       <div class="glass-panel">
-        <span class="stage-pill">03 // Live Data Streams &amp; Optical Mirroring</span>
-        <h2>Zero-latency packet routing across optical bridges.</h2>
+        <h2>Capture headers without slowing production traffic.</h2>
         <p class="lead">
-          140+ packet capsules traverse the multi-tier conduits continuously. At <strong>Optical-SPAN-Tap</strong>, 64-byte L2–L4 headers fork toward the NIDS Core while production workloads flow uninterrupted.
+          An optical tap copies 64-byte L2–L4 headers to the detection engine. Application payloads are not stored.
         </p>
         <div class="threat-box">
           <div class="threat-row">
@@ -227,12 +203,12 @@
             <span class="mono" style="font-weight: 600;">Optical-SPAN-Tap &rarr; Core-NIDS-Engine</span>
           </div>
           <div class="threat-row">
-            <span class="mono" style="color: var(--ink-muted);">INGEST THROUGHPUT</span>
-            <span class="mono" style="color: var(--accent-blue); font-weight: 600;">248.6 kpps · 64B Truncated</span>
+            <span class="mono" style="color: var(--ink-muted);">HEADER COPY</span>
+            <span class="mono" style="color: var(--accent-blue); font-weight: 600;">64 bytes (L2–L4)</span>
           </div>
           <div class="threat-row">
-            <span class="mono" style="color: var(--ink-muted);">PAYLOAD PRIVACY</span>
-            <span class="badge badge-verified">Zero PII Stored</span>
+            <span class="mono" style="color: var(--ink-muted);">PAYLOAD STORAGE</span>
+            <span class="badge badge-verified">Not stored</span>
           </div>
         </div>
       </div>
@@ -241,107 +217,108 @@
     <!-- 04 — INTRODUCE SUSPICIOUS NETWORK ACTIVITY -->
     <section class="scene-band" id="scene-04" data-scene="3">
       <div class="glass-panel">
-        <span class="stage-pill alert">04 // Suspicious Activity &amp; Vector Isolation</span>
-        <h2>Isolate active intrusions without halting clean traffic.</h2>
+        <h2>Isolate attacks without halting clean traffic.</h2>
         <p class="lead">
-          Switch intrusion vectors below to watch the targeted server cluster erect a containment mesh and shift its incoming packet lane to crimson alert velocity.
+          Each flow is scored as Normal or as one of four attack types. Suspicious traffic is flagged and isolated while normal traffic continues.
         </p>
 
         <div class="scenario-switcher" role="group" aria-label="Attack Vector Simulator">
-          <button type="button" class="scenario-btn active" data-scenario="syn">
-            <span class="scenario-btn-code">ALT-9402 // DoS</span>
-            <span class="scenario-btn-name">SYN Flood</span>
+          <button type="button" class="scenario-btn" data-scenario="syn">
+            <span class="scenario-btn-code">DoS</span>
+            <span class="scenario-btn-name">SYN flood</span>
           </button>
           <button type="button" class="scenario-btn" data-scenario="probe">
-            <span class="scenario-btn-code">ALT-9408 // Probe</span>
-            <span class="scenario-btn-name">Stealth Port Scan</span>
+            <span class="scenario-btn-code">Probe</span>
+            <span class="scenario-btn-name">Stealth port scan</span>
           </button>
           <button type="button" class="scenario-btn" data-scenario="ssh">
-            <span class="scenario-btn-code">ALT-9415 // R2L</span>
-            <span class="scenario-btn-name">SSH Brute-Force</span>
+            <span class="scenario-btn-code">R2L</span>
+            <span class="scenario-btn-name">SSH brute-force</span>
           </button>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <button type="button" class="btn btn-secondary" id="clear-scenario-btn" style="width: 100%; font-size: 13px;">Clear scenario</button>
         </div>
 
         <div class="threat-box">
           <div class="threat-row">
             <span class="mono" style="color: var(--ink-muted);">ACTIVE VECTOR</span>
-            <span class="badge badge-critical" id="sim-vector-badge">ALT-9402 // DoS: SYN Flood</span>
+            <span class="badge badge-blue" id="sim-vector-badge">Select a scenario above</span>
           </div>
           <div class="threat-row">
-            <span class="mono" style="color: var(--ink-muted);">ISOLATED CONDUIT</span>
-            <span class="mono" id="sim-conduit-label">WAN-Edge-01 &rarr; App-Gateway-02</span>
+            <span class="mono" style="color: var(--ink-muted);">ISOLATED SERVER</span>
+            <span class="mono" id="sim-conduit-label">None</span>
           </div>
           <div class="threat-row">
             <span class="mono" style="color: var(--ink-muted);">KEY TELEMETRY</span>
-            <span class="mono" id="sim-telemetry-metric" style="color: var(--status-alert); font-weight: 600;">syn_ack_ratio: 0.98 (Half-Open Burst)</span>
+            <span class="mono" id="sim-telemetry-metric" style="color: var(--ink-secondary); font-weight: 600;">No active isolation</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05 — NIDS MONITORING & CENTRAL DETECTION SYSTEM -->
+    <!-- 05 — CENTRAL DETECTION ENGINE -->
     <section class="scene-band" id="scene-05" data-scene="4">
       <div class="glass-panel">
-        <span class="stage-pill">05 // Central Intelligent Monitoring Core</span>
-        <h2>Counter-rotating gimbal telemetry inside Core-NIDS.</h2>
+        <h2>One engine, several models, one priority score.</h2>
         <p class="lead">
-          At the center of the architecture sits <strong>Core-NIDS-Engine</strong>—correlating sliding 2-second flow windows against baseline traffic and computing <code>priority = severity_weight × confidence</code> before dispatching alerts to SOC-Relay.
+          Random Forest, XGBoost, LSTM, and Transformer models analyse flow features. Each alert is ranked by severity &times; confidence, so the most serious threats reach analysts first.
         </p>
         <div class="metric-strip">
           <div>
-            <div class="metric-val mono">4 Models</div>
-            <div class="metric-lbl">RF · XGB · LSTM · Transf.</div>
+            <div class="metric-val mono">4 models</div>
+            <div class="metric-lbl">Random Forest · XGBoost · LSTM · Transformer</div>
           </div>
           <div>
-            <div class="metric-val mono">5 Classes</div>
+            <div class="metric-val mono">5 classes</div>
             <div class="metric-lbl">Normal, DoS, Probe, R2L, U2R</div>
           </div>
           <div>
-            <div class="metric-val mono">&lt; 12 ms</div>
-            <div class="metric-lbl">Target scoring window</div>
+            <div class="metric-val mono">Priority</div>
+            <div class="metric-lbl">Severity &times; confidence ranking</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 06 — INTELLIGENT ANALYSIS VISUALIZATION (3D SLATES + SHAP BARS) -->
+    <!-- 06 — EXPLAINABLE AI -->
     <section class="scene-band" id="scene-06" data-scene="5">
       <div class="glass-panel glass-panel-wide">
-        <span class="stage-pill warn">06 // Intelligent Analysis &amp; 3D SHAP Visualization</span>
-        <h2>From 64-byte header capture to explainable feature bars.</h2>
-        <p class="lead" style="max-width: 800px;">
-          Select any processing layer below to illuminate the corresponding 3D frosted analyzer slate and inspect how <span class="mono" id="ml-active-alert-ref" style="font-weight: 600; color: var(--ink-primary);">ALT-9402</span> is evaluated.
+        <h2>Every alert comes with its reasons.</h2>
+        <p class="lead">
+          SHAP and DeepLIFT show which features pushed each verdict, so analysts can check it before responding.
         </p>
 
         <div class="ml-grid" role="tablist" aria-label="4-Stage ML Pipeline">
           <button type="button" class="ml-card active" role="tab" aria-selected="true" data-mlstage="0">
-            <div class="ml-card-idx">STAGE 01 // INGRESS</div>
-            <div class="ml-card-title">Header Sanitization</div>
-            <div class="ml-card-sub">64B truncation &amp; ring buffer</div>
+            <div class="ml-card-idx">Capture</div>
+            <div class="ml-card-title">Header sanitization</div>
+            <div class="ml-card-sub">64-byte header capture with payloads removed.</div>
           </button>
           <button type="button" class="ml-card" role="tab" aria-selected="false" data-mlstage="1">
-            <div class="ml-card-idx">STAGE 02 // VECTORS</div>
-            <div class="ml-card-title">41-Feature Extraction</div>
-            <div class="ml-card-sub">Flow windows &amp; flag ratios</div>
+            <div class="ml-card-idx">Features</div>
+            <div class="ml-card-title">Flow feature extraction</div>
+            <div class="ml-card-sub">Builds flow features and balances the classes for training.</div>
           </button>
           <button type="button" class="ml-card" role="tab" aria-selected="false" data-mlstage="2">
-            <div class="ml-card-idx">STAGE 03 // INFERENCE</div>
-            <div class="ml-card-title">Hybrid Ensemble</div>
-            <div class="ml-card-sub">RF + XGBoost + LSTM</div>
+            <div class="ml-card-idx">Detection</div>
+            <div class="ml-card-title">Model ensemble</div>
+            <div class="ml-card-sub">Random Forest and XGBoost, with LSTM and Transformer models for deep detection.</div>
           </button>
           <button type="button" class="ml-card" role="tab" aria-selected="false" data-mlstage="3">
-            <div class="ml-card-idx">STAGE 04 // ATTRIBUTION</div>
-            <div class="ml-card-title">SHAP Explainability</div>
-            <div class="ml-card-sub">Dynamic feature drivers</div>
+            <div class="ml-card-idx">Explanation</div>
+            <div class="ml-card-title">SHAP attribution</div>
+            <div class="ml-card-sub">Shows which features drove each verdict.</div>
           </button>
         </div>
 
         <div class="ml-detail" id="ml-detail-panel">
           <div>
-            <span class="badge badge-blue" id="ml-stage-badge" style="margin-bottom: 8px;">STAGE 01 // HEADER SANITIZATION</span>
-            <h3 id="ml-stage-title" style="font-size: 18px; margin-bottom: 6px;">64-Byte Header Truncation &amp; Lock-Free Ring Buffer</h3>
-            <p id="ml-stage-desc" style="font-size: 14px; color: var(--ink-secondary);">
-              Optical-SPAN-Tap slices L2–L4 headers at 64 bytes and strips all application payloads before writing to the Core-NIDS ring buffer, guaranteeing zero PII exposure.
+            <span class="badge badge-blue" id="ml-stage-badge" style="margin-bottom: 8px;">Capture · Header sanitization</span>
+            <h3 id="ml-stage-title" style="font-size: 16.5px; margin-bottom: 6px;">Header sanitization</h3>
+            <p id="ml-stage-desc" style="font-size: 13.5px; color: var(--ink-secondary);">
+              64-byte header capture with payloads removed.
             </p>
           </div>
           <div class="shap-list" id="ml-stage-bars"></div>
@@ -349,27 +326,21 @@
       </div>
     </section>
 
-    <!-- 07 — REVEAL NIDS PLATFORM & DASHBOARD PREVIEW -->
+    <!-- 07 — ANALYST DASHBOARD -->
     <section class="scene-band" id="scene-07" data-scene="6">
       <div class="platform-stack">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-          <div>
-            <span class="stage-pill">07 // Unified Platform &amp; Dashboard Preview</span>
-            <h2>Structured triage queue with inline SHAP attribution.</h2>
-          </div>
-          <span class="sample-banner">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-            Illustrative Sample Telemetry — Static Demonstration Dataset (Not Live System Data)
-          </span>
+        <div>
+          <h2>A single view of live traffic, attacks, and trends.</h2>
         </div>
 
         <div class="dash-frame">
           <div class="dash-header">
-            <span class="mono" style="font-size: 12px; font-weight: 600; color: var(--ink-primary);">ACTIVE DETECTION QUEUE (DEMONSTRATION)</span>
-            <div class="cat-filters" role="group" aria-label="Filter flows by attack category">
-              <button type="button" class="cat-btn active" data-cat="All">All Flows</button>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span class="mono" style="font-size: 13px; font-weight: 700; color: var(--ink-primary);">NIDS Console</span>
+              <span class="status-pill-live"><span class="status-pill-live-dot" aria-hidden="true"></span>Monitoring</span>
+            </div>
+            <div class="cat-filters" role="group" aria-label="Filter alerts by class">
+              <button type="button" class="cat-btn active" data-cat="All">All</button>
               <button type="button" class="cat-btn" data-cat="DoS">DoS</button>
               <button type="button" class="cat-btn" data-cat="Probe">Probe</button>
               <button type="button" class="cat-btn" data-cat="R2L">R2L</button>
@@ -378,50 +349,66 @@
           </div>
 
           <div class="dash-content">
-            <div style="overflow-x: auto;">
+            <div class="table-scroll-wrap">
               <table class="telemetry-table">
                 <thead>
                   <tr>
-                    <th>FLOW ID</th>
-                    <th>SOURCE &rarr; DEST SUBNET</th>
-                    <th>ATTACK CLASS</th>
-                    <th>CONFIDENCE</th>
-                    <th>PRIMARY SHAP DRIVER</th>
-                    <th>ACTION</th>
+                    <th>Alert ID</th>
+                    <th>Time</th>
+                    <th>Source &rarr; Destination</th>
+                    <th>Class</th>
+                    <th>Confidence</th>
+                    <th>Priority</th>
                   </tr>
                 </thead>
                 <tbody id="dash-alert-tbody">
-                  <tr class="selected" data-flow="ALT-9402" data-cat="DoS">
-                    <td class="mono" style="font-weight: 600;">ALT-9402</td>
-                    <td class="mono">WAN-Edge-01 &rarr; App-Gateway-02</td>
-                    <td><span class="badge badge-critical">DoS: SYN Flood</span></td>
-                    <td class="mono">99.4%</td>
-                    <td class="mono">syn_ack_ratio (+0.44)</td>
-                    <td><button type="button" class="inspect-shap-btn" data-flow="ALT-9402">Inspect SHAP</button></td>
+                  <tr data-flow="ALT-9402" data-cat="DoS">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9402</td>
+                    <td class="mono cell-nowrap">14:22:08</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.14</span> &rarr; <span class="ip-nowrap">10.24.12.10</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-critical badge-class-pill">DoS</span></td>
+                    <td class="mono cell-nowrap">99.4%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-alert); font-weight: 600;">Critical</td>
                   </tr>
-                  <tr data-flow="ALT-9408" data-cat="Probe">
-                    <td class="mono" style="font-weight: 600;">ALT-9408</td>
-                    <td class="mono">WAN-Edge-01 &rarr; Subnets-HPC-A</td>
-                    <td><span class="badge badge-warning">Probe: Port Scan</span></td>
-                    <td class="mono">96.2%</td>
-                    <td class="mono">dst_host_srv_count (+0.39)</td>
-                    <td><button type="button" class="inspect-shap-btn" data-flow="ALT-9408">Inspect SHAP</button></td>
+                  <tr class="selected" data-flow="ALT-9408" data-cat="Probe">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9408</td>
+                    <td class="mono cell-nowrap">14:21:54</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.27</span> &rarr; <span class="ip-nowrap">10.24.64.12</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-warn badge-class-pill">Probe</span></td>
+                    <td class="mono cell-nowrap">96.2%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-warn); font-weight: 600;">High</td>
                   </tr>
                   <tr data-flow="ALT-9415" data-cat="R2L">
-                    <td class="mono" style="font-weight: 600;">ALT-9415</td>
-                    <td class="mono">WAN-Edge-01 &rarr; Auth-Directory-DB</td>
-                    <td><span class="badge badge-critical">R2L: SSH Brute-Force</span></td>
-                    <td class="mono">98.1%</td>
-                    <td class="mono">serror_rate (+0.36)</td>
-                    <td><button type="button" class="inspect-shap-btn" data-flow="ALT-9415">Inspect SHAP</button></td>
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9415</td>
+                    <td class="mono cell-nowrap">14:20:39</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.52</span> &rarr; <span class="ip-nowrap">10.24.20.14</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-critical badge-class-pill">R2L</span></td>
+                    <td class="mono cell-nowrap">98.1%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-alert); font-weight: 600;">High</td>
+                  </tr>
+                  <tr data-flow="ALT-9419" data-cat="DoS">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9419</td>
+                    <td class="mono cell-nowrap">14:19:12</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.41</span> &rarr; <span class="ip-nowrap">10.24.12.10</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-critical badge-class-pill">DoS</span></td>
+                    <td class="mono cell-nowrap">97.6%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-alert); font-weight: 600;">High</td>
                   </tr>
                   <tr data-flow="FLW-9380" data-cat="Normal">
-                    <td class="mono" style="font-weight: 600;">FLW-9380</td>
-                    <td class="mono">Subnets-HPC-A &rarr; Storage-Vault-01</td>
-                    <td><span class="badge badge-verified">Normal Baseline</span></td>
-                    <td class="mono">99.8%</td>
-                    <td class="mono">src_bytes (-0.48 risk)</td>
-                    <td><button type="button" class="inspect-shap-btn" data-flow="FLW-9380">Inspect SHAP</button></td>
+                    <td class="mono cell-nowrap" style="font-weight: 600;">FLW-9380</td>
+                    <td class="mono cell-nowrap">14:18:45</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">10.24.64.12</span> &rarr; <span class="ip-nowrap">10.24.80.14</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-safe badge-class-pill">Normal</span></td>
+                    <td class="mono cell-nowrap">99.8%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-safe); font-weight: 600;">Low</td>
+                  </tr>
+                  <tr data-flow="FLW-9384" data-cat="Normal">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">FLW-9384</td>
+                    <td class="mono cell-nowrap">14:17:31</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">10.24.12.10</span> &rarr; <span class="ip-nowrap">10.24.80.14</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-safe badge-class-pill">Normal</span></td>
+                    <td class="mono cell-nowrap">99.5%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-safe); font-weight: 600;">Low</td>
                   </tr>
                 </tbody>
               </table>
@@ -429,68 +416,143 @@
 
             <aside class="dash-sidebar" aria-live="polite">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                  <span class="mono" style="font-size: 11px; color: var(--ink-muted);">INLINE SHAP ATTRIBUTION DRAWER</span>
-                  <span class="mono" id="drawer-flow-id" style="font-size: 12px; font-weight: 700; color: var(--accent-blue);">ALT-9402</span>
+                <div class="drawer-header-row">
+                  <h3 id="drawer-flow-title" style="font-size: 14.5px; line-height: 1.3; flex: 1; min-width: 0; overflow-wrap: anywhere;">ALT-9408 · Probe: Stealth Port Scan</h3>
+                  <span class="badge badge-solid-warn badge-class-pill" id="drawer-class-badge">Probe</span>
                 </div>
-                <h3 id="drawer-flow-title" style="font-size: 15.5px; margin-bottom: 5px;">DoS: TCP SYN Flood (WAN-Edge-01 &rarr; App-Gateway-02)</h3>
-                <p id="drawer-flow-desc" style="font-size: 13px; color: var(--ink-secondary); margin-bottom: 12px;">
-                  Hybrid ensemble flagged 14,820 half-open SYN frames/sec with zero completing 3-way handshakes.
-                </p>
+
+                <div class="drawer-meta-list">
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Source</span>
+                    <span class="drawer-meta-val" id="drawer-src" title="198.51.100.27">198.51.100.27</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Destination</span>
+                    <span class="drawer-meta-val" id="drawer-dst" title="10.24.64.12">10.24.64.12</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Protocol</span>
+                    <span class="drawer-meta-val" id="drawer-proto" title="TCP">TCP</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Verdict</span>
+                    <span class="drawer-meta-val" id="drawer-verdict" title="Attack · Probe">Attack &middot; Probe</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Confidence</span>
+                    <span class="drawer-meta-val" id="drawer-conf" title="96.2%">96.2%</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Priority</span>
+                    <span class="drawer-meta-val" id="drawer-prio" title="High">High</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Status</span>
+                    <span class="drawer-meta-val" id="drawer-status" title="Open">Open</span>
+                  </div>
+                </div>
+
+                <div class="mono" style="font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-bottom: 8px; text-transform: uppercase;">Why it was flagged</div>
+                <div class="shap-list" id="drawer-shap-bars"></div>
+
+                <div class="drawer-actions">
+                  <button type="button" class="drawer-action-btn" data-action="Investigating">Acknowledge</button>
+                  <button type="button" class="drawer-action-btn" data-action="Isolated">Isolate source</button>
+                  <button type="button" class="drawer-action-btn" data-action="Benign">Mark as benign</button>
+                </div>
               </div>
-              <div class="shap-list" id="drawer-shap-bars"></div>
             </aside>
           </div>
         </div>
 
         <div class="nav-cards-grid">
-          <a href="pages/capabilities.html" class="pillar-card">
+          <a href="#scene-02" class="pillar-card">
             <div>
-              <h3>Capabilities</h3>
-              <p>2FA/OTP authentication, RBAC triage, batch CSV NSL-KDD analysis, and explainable alert workflows.</p>
+              <h3>Features</h3>
+              <p>Real-time capture, five-class detection, explainable alerts, and alert prioritisation.</p>
             </div>
-            <span class="pillar-arrow">Explore Capabilities &rarr;</span>
+            <span class="pillar-arrow">View features &rarr;</span>
           </a>
 
-          <a href="pages/architecture.html" class="pillar-card">
+          <a href="#scene-06" class="pillar-card">
             <div>
               <h3>Architecture</h3>
-              <p>Modular frontend shell, data access layer, auth pipeline, and contracted Flask REST integration.</p>
+              <p>Capture, feature extraction, ML and deep detectors, a decision layer, and a Flask + React dashboard.</p>
             </div>
-            <span class="pillar-arrow">View Architecture &rarr;</span>
+            <span class="pillar-arrow">View architecture &rarr;</span>
           </a>
 
-          <a href="pages/compliance.html" class="pillar-card">
+          <a href="#scene-04" class="pillar-card">
             <div>
-              <h3>Privacy &amp; Use</h3>
-              <p>Session security, NSL-KDD benchmark boundaries, RBAC logging, and prototype limitations.</p>
+              <h3>Problem</h3>
+              <p>Signature tools miss zero-day attacks, and anomaly tools raise too many false positives. This project addresses both.</p>
             </div>
-            <span class="pillar-arrow">Read Privacy &amp; Use &rarr;</span>
+            <span class="pillar-arrow">View detection &rarr;</span>
           </a>
 
-          <a href="pages/ml-models.html" class="pillar-card">
-            <div>
-              <h3>Models</h3>
-              <p>Random Forest, XGBoost, LSTM &amp; Transformer benchmarks, risk scoring, and SHAP attribution.</p>
-            </div>
-            <span class="pillar-arrow">Inspect Models &rarr;</span>
-          </a>
+
         </div>
 
-        <div class="console-cta-bar">
+        <div class="overview-band">
           <div>
-            <h3 style="font-size: 18px; font-weight: 700;">Launch Operator Console</h3>
-            <p style="font-size: 14px; color: #cbd5e1; margin-top: 3px;">
-              Authenticate through the Core-NIDS-Engine aperture to access live sensor queues.
-            </p>
+            <div class="overview-band-kicker">PROJECT OVERVIEW</div>
+            <h3>Explainable intrusion detection for modern networks.</h3>
+            <p>Machine learning and deep learning models classify Normal, DoS, Probe, R2L, and U2R traffic, and SHAP and DeepLIFT explain every alert.</p>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="pages/register.html" class="btn btn-secondary">Register Operator</a>
-            <button type="button" class="btn btn-primary" id="cta-console-btn" style="background: var(--accent-cyan); color: var(--ink-primary);">
-              Launch Operator Console
-            </button>
-          </div>
+          <a href="walkthrough.html" class="btn btn-white">Project walkthrough</a>
         </div>
+
+        <footer class="site-footer-grid-wrap">
+          <div class="site-footer-grid">
+            <div>
+              <div class="brand-mark" style="margin-bottom: 10px;">
+                <span class="brand-emblem" aria-hidden="true">
+                  <span class="brand-emblem-dot"></span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </span>
+                <span>NIDS</span>
+              </div>
+              <p style="font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5;">
+                Network intrusion detection and traffic analysis for modern networks.
+              </p>
+            </div>
+
+            <div>
+              <div class="footer-col-title">PLATFORM</div>
+              <ul class="footer-col-list">
+                <li><a href="#scene-01">Overview</a></li>
+                <li><a href="#scene-02">Capabilities</a></li>
+                <li><a href="#scene-06">Architecture</a></li>
+                <li><a href="#scene-05">Detection Models</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col-title">PROJECT</div>
+              <ul class="footer-col-list">
+                <li><a href="walkthrough.html#problem-statement">Problem Statement</a></li>
+                <li><a href="walkthrough.html#objectives">Objectives</a></li>
+                <li><a href="walkthrough.html#implementation-plan">Implementation Plan</a></li>
+                <li><a href="walkthrough.html#future-enhancements">Future Enhancements</a></li>
+              </ul>
+            </div>
+
+            <div id="contact">
+              <div class="footer-col-title">ORGANISATION</div>
+              <ul class="footer-col-list">
+                <li>Dr.ACS College of Engineering</li>
+                <li>Department of Cybersecurity and Artificial Intelligence</li>
+                <li>Bengaluru, Karnataka</li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+
+        </footer>
       </div>
     </section>
 
@@ -516,7 +578,7 @@
       </div>
 
       <h2 id="portal-login-title" style="font-size: 22px; margin-bottom: 6px;">Operator Authentication</h2>
-      <p style="font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 18px;">
+      <p style="font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 12px;">
         Verify institutional credentials to enter the NIDS monitoring console.
       </p>
 
@@ -550,8 +612,6 @@
 
       <div class="portal-links-row">
         <a href="pages/forgot-password.html">Forgot password?</a>
-        <a href="pages/register.html">Register access</a>
-        <a href="pages/login.html">Full login view &rarr;</a>
       </div>
     </div>
   </section>

@@ -8,16 +8,16 @@
 
   var NAV_ITEMS = [
     { id: 'home', href: '../index.html', label: 'Home' },
-    { id: 'capabilities', href: 'capabilities.html', label: 'Capabilities' },
-    { id: 'architecture', href: 'architecture.html', label: 'Architecture' },
-    { id: 'compliance', href: 'compliance.html', label: 'Privacy &amp; Use' },
-    { id: 'models', href: 'ml-models.html', label: 'Models' }
+    { id: 'about', href: '../about.html', label: 'About us' },
+    { id: 'contact', href: '../contact.html', label: 'Contact us' },
+    { id: 'how-it-works', href: '../how-it-works.html', label: 'How it works' },
+    { id: 'walkthrough', href: '../walkthrough.html', label: 'Project walkthrough' }
   ];
 
   function renderNavAndFooter() {
     var activeId = (document.body && document.body.dataset.pubPage) || '';
     var isLoggedIn = !!(window.NidsAuth && window.NidsAuth.isLoggedIn());
-    var signInHref = isLoggedIn ? 'overview.html' : 'login.html';
+    var signInHref = isLoggedIn ? 'overview.html' : '../index.html#signin';
     var signInLabel = isLoggedIn ? 'Go to Dashboard' : 'Sign In';
 
     var navRoot = document.getElementById('pub-nav-root');
@@ -49,13 +49,7 @@
               '<ul class="pub-nav-links">' + linksHtml + '</ul>' +
             '</nav>' +
             '<div class="pub-nav-actions">' +
-              '<a href="' + signInHref + '" class="pub-btn pub-btn-secondary">' + signInLabel + '</a>' +
-              '<a href="register.html" class="pub-btn pub-btn-primary">' +
-                '<span>Get Started</span>' +
-                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
-                  '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>' +
-                '</svg>' +
-              '</a>' +
+              '<a href="' + signInHref + '" class="pub-btn pub-btn-primary">' + signInLabel + '</a>' +
               '<button type="button" class="pub-mobile-btn" id="pub-mobile-toggle" aria-expanded="false" aria-controls="pub-mobile-drawer" aria-label="Toggle navigation menu">' +
                 '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
                   '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>' +
@@ -66,8 +60,7 @@
         '</header>' +
         '<nav class="pub-mobile-drawer" id="pub-mobile-drawer" aria-label="Mobile navigation">' +
           mobileLinksHtml +
-          '<a href="' + signInHref + '">' + signInLabel + '</a>' +
-          '<a href="register.html" style="color: var(--pub-accent);">Get Started / Register</a>' +
+          '<a href="' + signInHref + '" style="color: var(--pub-accent);">' + signInLabel + '</a>' +
         '</nav>';
 
       var toggle = document.getElementById('pub-mobile-toggle');

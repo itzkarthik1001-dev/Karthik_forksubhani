@@ -5,14 +5,38 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var pending = window.NidsAuth ? window.NidsAuth.getPendingOtp() : null;
-  if (!pending || !pending.tempToken) {
-    window.location.href = 'login.html';
+  var otpSessionToken = pending && (pending.otpSessionToken || pending.tempToken);
+  if (!otpSessionToken) {
+    window.location.href = '../index.html#signin';
     return;
   }
 
+  var email = (pending && pending.email) || (pending && pending.user && pending.user.email) || '';
   var sub = document.getElementById('otp-subtitle');
-  if (sub && pending.user && pending.user.email) {
-    sub.textContent = 'Enter the 6-digit authenticator code for ' + pending.user.email + '.';
+  if (sub && email) {
+    sub.textContent = 'Enter the 6-digit authenticator code for ' + email + '.';
+  }
+
+  var setupBox = document.getElementById('otp-setup-box');
+  var setupQrImg = document.getElementById('otp-qr-img');
+  var setupSecret = document.getElementById('otp-setup-secret');
+  var setupUri = document.getElementById('otp-setup-uri');
+  var copySecretBtn = document.getElementById('copySecretBtn');
+  if (pending && pending.setup && pending.setup.secret && setupBox) {
+    setupBox.classList.remove('hidden');
+    if (setupQrImg && pending.setup.qrDataUri) setupQrImg.src = pending.setup.qrDataUri;
+    if (setupSecret) setupSecret.textContent = pending.setup.secret;
+    if (setupUri) setupUri.textContent = pending.setup.otpUri || '';
+    if (copySecretBtn) {
+      copySecretBtn.addEventListener('click', function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(pending.setup.secret).then(function () {
+            copySecretBtn.textContent = 'Copied!';
+            setTimeout(function () { copySecretBtn.textContent = 'Copy'; }, 1500);
+          });
+        }
+      });
+    }
   }
 
   var form = document.getElementById('otpForm');
@@ -53,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (submitBtn) submitBtn.disabled = true;
       if (btnText) btnText.textContent = 'Verifying...';
 
-      var res = await window.NidsApi.verifyOtp(pending.tempToken, code);
+      var res = await window.NidsApi.verifyOtp(otpSessionToken, code);
 
       if (submitBtn) submitBtn.disabled = false;
       if (btnText) btnText.textContent = 'Verify and continue';

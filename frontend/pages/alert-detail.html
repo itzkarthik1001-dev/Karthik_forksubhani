@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NIDS - Alert #1042</title>
+    <title>NIDS - Alert Detail</title>
     <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/base.css" />
@@ -11,795 +11,93 @@
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
-      <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/monitoring.css" />
+    <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
     <script src="../js/config.js"></script>
   </head>
   <body class="bg-[#F4F6F8] font-sans text-[13px] text-[#101828] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]" data-page="alerts">
     <div id="nids-sidebar-backdrop" class="nids-sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="nids-sidebar" class="nids-sidebar"></aside>
 
-    <!-- Sidebar (232px deep navy #0F2540) -->
-    <aside id="nids-sidebar" class="nids-sidebar">
-      <div class="flex flex-col">
-        <div class="nids-sidebar-brand">
-          <div class="nids-logo-badge">
-            <img src="../assets/icons/nids-logo.svg" alt="NIDS Logo" />
-          </div>
-          <div class="flex flex-col leading-tight">
-            <span class="text-[14px] font-semibold text-white tracking-wide">NIDS</span>
-            <span class="text-[13px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
-          </div>
-        </div>
-
-        <div class="px-2 py-3">
-                    <nav class="flex flex-col gap-1" aria-label="Primary Navigation">
-            <a class="nids-nav-item" data-nav-page="overview" href="overview.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                <span>Overview</span>
-              </div>
-            </a>
-            <a class="nids-nav-item" data-nav-page="alerts" href="alerts.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-                <span>Alerts</span>
-              </div>
-              <span class="px-1.5 py-0.5 rounded-[3px] text-[13px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none" id="sidebar-alerts-count" aria-live="polite">0</span>
-            </a>
-            <a class="nids-nav-item" data-nav-page="incident-response" href="incident-response.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 10h-3v8H5v-8H2L12 2z"/><path d="M12 10v4m0 2h.01"/></svg>
-                <span>Incident Response</span>
-              </div>
-            </a>
-            <a class="nids-nav-item" data-nav-page="analyse-file" href="analyse-file.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
-                <span>Analyse File</span>
-              </div>
-            </a>
-            <a class="nids-nav-item" data-nav-page="models" href="models.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-                <span>Models</span>
-              </div>
-            </a>
-            <a class="nids-nav-item" data-nav-page="sensor-fleet" href="sensor-fleet.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>
-                <span>Sensor Fleet</span>
-              </div>
-            </a>
-            <a class="nids-nav-item" data-nav-page="reports" href="reports.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                <span>Reports &amp; Compliance</span>
-              </div>
-            </a>
-
-            <div class="my-2 border-t border-[#1E3A5F]"></div>
-            <div class="px-3 pb-1 pt-1" data-admin-section>
-              <span class="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#94A3B8]">Administration</span>
-            </div>
-
-            <a class="nids-nav-item" data-nav-page="admin" href="admin.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                <span>Users &amp; Audit</span>
-              </div>
-            </a>
-            <a class="nids-nav-item" data-nav-page="settings" href="settings.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-                <span>Settings</span>
-              </div>
-            </a>
-            <a class="nids-nav-item" data-nav-page="profile" href="profile.html">
-              <div class="flex items-center gap-2.5">
-                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                <span>Profile &amp; Security</span>
-              </div>
-            </a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="nids-sidebar-footer">
-        <div class="flex items-center justify-between mb-2">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-[#1E3A5F] border border-[#2C4A73] flex items-center justify-center text-white shrink-0">
-              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <div class="flex flex-col">
-              <span class="text-[13px] text-white font-medium leading-none truncate" id="sidebar-user-name">—</span>
-              <div class="mt-1">
-                <span class="nids-badge-analyst text-[11px]" id="sidebar-user-role">—</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="flex items-center justify-between pt-1">
-          <span class="text-[12px] text-[#94A3B8]">App Engine</span>
-          <span class="text-[12px] text-[#94A3B8]">v1.0</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main View Area -->
     <div class="nids-main-shell">
-      <header class="nids-topbar">
-        <div class="flex items-center gap-3">
-          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" class="nids-mobile-menu-btn w-8 h-8 items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7]">
-            <svg style="width:20px;height:20px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-          <h1 class="text-[16px] font-semibold text-[#101828] tracking-tight">Alert #1042</h1>
-          <span class="text-[#D9DEE5] nids-topbar-gateway">|</span>
-          <div class="nids-topbar-gateway flex items-center gap-2 text-[13px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
-            <svg style="width:15px;height:15px" class="nids-icon text-[#475467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="12" y1="6" x2="12" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg>
-            <span class="font-medium text-[#101828]">Campus Border Gateway</span>
-            <span class="text-[#98A2B3]">(eth0)</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-4">
-          <div class="nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48]">
-            <span class="w-2 h-2 rounded-full bg-[#027A48]"></span>
-            <span class="text-[13px] font-semibold">Monitoring: Active</span>
-          </div>
-          <div class="relative">
-            <button type="button" data-notifications-btn aria-label="Notifications" class="w-8 h-8 flex items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors">
-              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-            </button>
-            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[12px] font-semibold leading-none" id="topbar-notif-count">0</span>
-          </div>
-          <div class="h-5 w-px bg-[#D9DEE5] nids-topbar-user-info"></div>
-          <div class="flex items-center gap-3">
-            <div class="nids-topbar-user-info flex flex-col text-right">
-              <span class="text-[13px] text-[#101828] font-medium leading-none" id="topbar-user-name">—</span>
-              <span class="text-[13px] text-[#64748B] leading-none mt-1"><span id="topbar-user-role">—</span></span>
-            </div>
-            <button type="button" data-logout-btn class="text-[13px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
-              <svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              <span>Logout</span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <header class="nids-topbar"></header>
       <script src="../js/shell.js"></script>
 
-<main class="w-full pt-14 bg-[#F4F6F8] min-h-screen"><div class="flex flex-col w-full">
-<!-- STATE 1 & 4: MAIN VIEW CONTAINER -->
-<div class="p-6 flex flex-col gap-4 max-w-[1600px] w-full mx-auto" id="view-main">
-<!-- Breadcrumb and Top Action Bar -->
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#D9DEE5]">
-<div class="flex flex-col gap-1">
-<div class="flex items-center gap-1.5 text-body-sm font-body-sm text-[#475467]">
-<a class="hover:text-primary hover:underline transition-colors flex items-center gap-1" href="alerts.html">
-<svg style="width:15px;height:15px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            Alerts
-          </a>
-<span class="text-[#98A2B3]">/</span>
-<span class="text-on-surface font-medium">Alert #1042</span>
-</div>
-<div class="flex items-center flex-wrap gap-3 mt-0.5">
-<h1 class="text-headline-lg font-headline-lg text-[#101828] tracking-tight">Alert #1042</h1>
-<span class="px-2 py-0.5 text-[13px] font-label-sm font-semibold rounded-[3px] border border-[#FECDCA] bg-[#FEF3F2] text-[#B42318] tracking-wider uppercase">High</span>
-<span class="text-body-sm font-body-sm text-[#475467]">Detected 26 Nov 2026, 11:42:03 UTC</span>
-</div>
-</div>
-<div class="flex items-center gap-2">
-<button class="h-9 px-3.5 bg-surface-container-lowest border border-[#D9DEE5] text-[#101828] font-title-md text-title-md rounded-[4px] hover:bg-[#F4F6F8] active:bg-[#ECEFF3] shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors flex items-center gap-1.5" id="btn-false-positive">
-<svg style="width:16px;height:16px" class="nids-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-          Mark as false positive
-        </button>
-<button class="h-9 px-4 bg-[#1D4ED8] text-white font-title-md text-title-md rounded-[4px] hover:bg-[#1E40AF] active:bg-[#172554] shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors flex items-center gap-1.5" id="btn-confirm-attack">
-<svg style="width:16px;height:16px" class="nids-icon text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 13l-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 010-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>
-          Confirm attack
-        </button>
-</div>
-</div>
-<!-- Confirmation Toast Bar (Collapsible/Hidden by default unless in saved state) -->
-<div class="hidden w-full bg-[#ECFDF3] border border-[#A6F4C5] rounded-[4px] p-3 flex items-center justify-between" id="inline-alert-banner">
-<div class="flex items-center gap-2">
-<svg style="width:20px;height:20px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-<span class="font-title-md text-title-md text-[#027A48]">Review updated successfully</span>
-<span class="font-body-sm text-body-sm text-[#475467]">| Analyst signature appended to audit index</span>
-</div>
-<button class="text-secondary hover:text-on-surface" id="btn-dismiss-banner" type="button">
-<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-</button>
-</div>
-<!-- TOP SUMMARY ROW: 3 Cards Equal Width -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-<!-- Card 1: Detection -->
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-sm text-label-sm text-[#475467] uppercase tracking-wider">DETECTION</span>
-<svg style="width:16px;height:16px" class="nids-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="12" x2="18" y2="6"/></svg>
-</div>
-<div class="flex items-baseline gap-2 mb-3">
-<span class="text-headline-md font-headline-md text-[#101828]">DoS</span>
-<span class="px-1.5 py-0.5 text-[13px] font-code-sm text-code-sm font-semibold rounded-[3px] border border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C]">neptune</span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm mb-1">
-<span class="text-[#475467]">Ensemble Confidence</span>
-<span class="font-code-table text-code-table font-semibold text-[#101828]">99.1%</span>
-</div>
-<div class="w-full bg-[#F2F4F7] h-1 rounded-full overflow-hidden mb-3">
-<div class="bg-[#1D4ED8] h-full rounded-full" style="width: 99.1%;"></div>
-</div>
-</div>
-<div class="pt-2 border-t border-[#D9DEE5] text-body-sm font-body-sm text-[#475467] flex items-center justify-between">
-<span>Model Engine</span>
-<span class="font-medium text-[#101828]">XGBoost + LSTM ensemble</span>
-</div>
-</div>
-<!-- Card 2: Priority -->
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-sm text-label-sm text-[#475467] uppercase tracking-wider">PRIORITY</span>
-<svg style="width:16px;height:16px" class="nids-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="14"/><circle cx="12" cy="18" r="1"/></svg>
-</div>
-<div class="flex items-baseline justify-between mb-3">
-<span class="text-headline-md font-headline-md text-[#101828] font-code-table">0.79 <span class="text-body-sm font-body-sm text-[#475467]">/ 1.00</span></span>
-<span class="px-2 py-0.5 text-[13px] font-label-sm font-semibold rounded-[3px] border border-[#FECDCA] bg-[#FEF3F2] text-[#B42318] uppercase">High</span>
-</div>
-<div class="w-full bg-[#F2F4F7] h-1 rounded-full overflow-hidden mb-3">
-<div class="bg-[#B42318] h-full rounded-full" style="width: 79%;"></div>
-</div>
-</div>
-<div class="pt-2 border-t border-[#D9DEE5] text-body-sm font-body-sm text-[#475467] flex items-center justify-between">
-<span>Weight Matrix</span>
-<span class="font-code-sm text-code-sm text-[#475467]">Severity weight 0.8 x conf 0.99</span>
-</div>
-</div>
-<!-- Card 3: Connection -->
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-sm text-label-sm text-[#475467] uppercase tracking-wider">CONNECTION</span>
-<svg style="width:16px;height:16px" class="nids-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><line x1="12" y1="6" x2="12" y2="9"/><line x1="15" y1="12" x2="18" y2="12"/><line x1="12" y1="15" x2="12" y2="18"/><line x1="6" y1="12" x2="9" y2="12"/></svg>
-</div>
-<div class="flex flex-col gap-1.5 mb-2 font-code-table text-code-table">
-<div class="flex items-center justify-between">
-<span class="text-[#475467] text-[13px] uppercase">SRC:</span>
-<span class="text-[#101828] font-semibold bg-[#F4F6F8] px-1.5 py-0.5 rounded border border-[#D9DEE5]">10.20.4.17 : 51822</span>
-</div>
-<div class="flex items-center justify-between">
-<span class="text-[#475467] text-[13px] uppercase">DST:</span>
-<span class="text-[#101828] font-semibold bg-[#F4F6F8] px-1.5 py-0.5 rounded border border-[#D9DEE5]">10.20.1.5 : 80</span>
-</div>
-</div>
-</div>
-<div class="pt-2 border-t border-[#D9DEE5] grid grid-cols-4 gap-1 text-center font-code-sm text-code-sm">
-<div class="bg-[#F8FAFC] py-1 rounded">
-<span class="block text-[13px] text-[#475467] uppercase">PROTO</span>
-<span class="font-semibold text-[#101828]">tcp</span>
-</div>
-<div class="bg-[#F8FAFC] py-1 rounded">
-<span class="block text-[13px] text-[#475467] uppercase">SVC</span>
-<span class="font-semibold text-[#101828]">http</span>
-</div>
-<div class="bg-[#F8FAFC] py-1 rounded">
-<span class="block text-[13px] text-[#475467] uppercase">FLAG</span>
-<span class="font-semibold text-[#B42318]">S0</span>
-</div>
-<div class="bg-[#F8FAFC] py-1 rounded">
-<span class="block text-[13px] text-[#475467] uppercase">DUR</span>
-<span class="font-semibold text-[#101828]">0 s</span>
-</div>
-</div>
-</div>
-</div>
-<!-- MAIN AREA: 60% Left / 40% Right -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-<!-- LEFT COLUMN (60% ~ 7 cols of 12) -->
-<div class="lg:col-span-7 flex flex-col gap-4">
-<!-- Card: Why was this flagged? -->
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-5">
-<div class="flex items-center justify-between pb-3 border-b border-[#D9DEE5]">
-<h2 class="text-headline-sm font-headline-sm text-[#101828]">Why was this flagged?</h2>
-<div class="flex items-center gap-1.5 px-2 py-0.5 bg-[#F4F6F8] border border-[#D9DEE5] rounded text-[13px] font-code-sm text-[#475467]">
-<span>Vector: SYN_FLOOD</span>
-</div>
-</div>
-<div class="mt-4">
-<div class="flex items-center justify-between mb-3">
-<h3 class="text-body-md font-body-md font-medium text-[#101828]">Top 5 contributing features</h3>
-<div class="flex items-center gap-3 text-[13px] font-label-sm text-[#475467]">
-<div class="flex items-center gap-1">
-<span class="w-2.5 h-2.5 bg-[#C2410C] rounded-[2px]"></span>
-<span>Attack (+)</span>
-</div>
-<div class="flex items-center gap-1">
-<span class="w-2.5 h-2.5 bg-[#94A3B8] rounded-[2px]"></span>
-<span>Normal (-)</span>
-</div>
-</div>
-</div>
-<!-- Divergence Horizontal Bar Chart with Fixed Zero Axis -->
-<div class="border border-[#D9DEE5] rounded-[4px] bg-[#FFFFFF] p-3 font-code-table text-code-table">
-<div class="flex flex-col gap-2.5">
-<!-- Feature 1 -->
-<div class="grid grid-cols-12 items-center text-xs">
-<div class="col-span-4 truncate text-[#101828]">
-<span class="font-semibold">serror_rate</span>
-<span class="text-[#475467] text-[13px] ml-1">= 1.00</span>
-</div>
-<div class="col-span-6 relative flex items-center h-4">
-<div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-[#CBD5E1]"></div>
-<!-- Right positive bar: starts at left:50% -->
-<div class="absolute left-1/2 h-2.5 bg-[#C2410C] rounded-r-[2px]" style="width: 42%;"></div>
-</div>
-<div class="col-span-2 text-right font-semibold text-[#C2410C]">+0.42</div>
-</div>
-<!-- Feature 2 -->
-<div class="grid grid-cols-12 items-center text-xs">
-<div class="col-span-4 truncate text-[#101828]">
-<span class="font-semibold">count</span>
-<span class="text-[#475467] text-[13px] ml-1">= 511</span>
-</div>
-<div class="col-span-6 relative flex items-center h-4">
-<div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-[#CBD5E1]"></div>
-<div class="absolute left-1/2 h-2.5 bg-[#C2410C] rounded-r-[2px]" style="width: 31%;"></div>
-</div>
-<div class="col-span-2 text-right font-semibold text-[#C2410C]">+0.31</div>
-</div>
-<!-- Feature 3 -->
-<div class="grid grid-cols-12 items-center text-xs">
-<div class="col-span-4 truncate text-[#101828]">
-<span class="font-semibold">same_srv_rate</span>
-<span class="text-[#475467] text-[13px] ml-1">= 1.00</span>
-</div>
-<div class="col-span-6 relative flex items-center h-4">
-<div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-[#CBD5E1]"></div>
-<div class="absolute left-1/2 h-2.5 bg-[#C2410C] rounded-r-[2px]" style="width: 18%;"></div>
-</div>
-<div class="col-span-2 text-right font-semibold text-[#C2410C]">+0.18</div>
-</div>
-<!-- Feature 4 -->
-<div class="grid grid-cols-12 items-center text-xs">
-<div class="col-span-4 truncate text-[#101828]">
-<span class="font-semibold">dst_host_srv_count</span>
-<span class="text-[#475467] text-[13px] ml-1">= 9</span>
-</div>
-<div class="col-span-6 relative flex items-center h-4">
-<div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-[#CBD5E1]"></div>
-<div class="absolute left-1/2 h-2.5 bg-[#C2410C] rounded-r-[2px]" style="width: 11%;"></div>
-</div>
-<div class="col-span-2 text-right font-semibold text-[#C2410C]">+0.11</div>
-</div>
-<!-- Feature 5 (Negative divergence toward normal) -->
-<div class="grid grid-cols-12 items-center text-xs">
-<div class="col-span-4 truncate text-[#101828]">
-<span class="font-semibold">logged_in</span>
-<span class="text-[#475467] text-[13px] ml-1">= 0</span>
-</div>
-<div class="col-span-6 relative flex items-center h-4">
-<div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-[#CBD5E1]"></div>
-<!-- Left negative bar: ends at left:50% -->
-<div class="absolute right-1/2 h-2.5 bg-[#94A3B8] rounded-l-[2px]" style="width: 5%;"></div>
-</div>
-<div class="col-span-2 text-right font-semibold text-[#475467]">-0.05</div>
-</div>
-</div>
-<div class="flex justify-between items-center text-[13px] text-[#475467] pt-2 mt-2 border-t border-[#F2F4F7]">
-<span>← Normal impact</span>
-<span class="font-mono text-[#98A2B3]">baseline = 0</span>
-<span>Attack impact →</span>
-</div>
-</div>
-<p class="mt-2 text-body-sm font-body-sm text-[#475467]">
-              Explanation method: <span class="font-medium text-[#101828]">TreeSHAP / DeepLIFT (NSL-KDD trained ensemble)</span>. Contribution shows how much each raw connection feature moved the log-odds prediction from the operational baseline.
-            </p>
-<!-- Plain English Summary Box -->
-<div class="mt-4 bg-[#F9FAFB] border border-[#EAECF0] rounded-[6px] p-3 flex gap-2.5 items-start">
-<svg style="width:18px;height:18px" class="nids-icon text-[#1D4ED8] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-<div class="flex flex-col text-body-sm font-body-sm text-[#101828] leading-relaxed">
-<span class="font-medium mb-0.5 text-[#1D4ED8]">Automated Triage Assessment</span>
-                This connection opened many half-open TCP connections to the same host in a short time, which is typical of a SYN flood (DoS). State flag <span class="font-code-sm text-code-sm bg-white px-1 border border-[#D9DEE5] rounded">S0</span> indicates no reply to initial SYN packet across 511 subsequent attempts.
+      <main class="w-full pt-14 flex-1 bg-[#F4F6F8]">
+        <div class="max-w-[1200px] mx-auto p-6 nids-mon-pad">
+          <div id="view-loading" class="nids-card p-6">Loading alert...</div>
+
+          <div id="view-notfound" class="hidden py-14 px-4 max-w-[560px] mx-auto text-center nids-card">
+            <h2 class="text-[18px] font-semibold text-[#101828]">Alert not found</h2>
+            <p id="notfound-msg" class="text-[13px] text-[#475467] mt-2">No alert matched the requested ID.</p>
+            <div class="mt-5">
+              <a href="alerts.html" class="nids-btn-primary">Back to Alerts</a>
+            </div>
+          </div>
+
+          <div id="view-main" class="hidden space-y-4">
+            <section class="nids-card p-4 flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 text-[13px] text-[#475467]">
+                  <a href="alerts.html" class="hover:text-[#1D4ED8] hover:underline">Alerts</a>
+                  <span>/</span>
+                  <span id="ad-id" class="font-medium text-[#101828]">—</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 id="ad-title" class="text-[20px] font-semibold text-[#101828]">—</h1>
+                  <span id="ad-priority-badge"></span>
+                  <span id="ad-status-badge"></span>
+                </div>
+                <p id="ad-created" class="text-[13px] text-[#475467]">—</p>
               </div>
-</div>
-</div>
-</div>
-<!-- Raw Packet Snippet (Utilitarian NOC Hex Container) -->
-<div class="bg-[#0A1626] border border-[#17335A] rounded-[6px] p-4 text-[#C9D3E0] font-code-sm text-code-sm">
-<div class="flex items-center justify-between pb-2 border-b border-[#17335A] mb-3">
-<span class="text-[#8DA0BA] uppercase tracking-wider text-[13px] font-semibold">Live Capture Frame #5882 (Header Inspection)</span>
-<span class="text-[#627D98]">Length: 60 bytes</span>
-</div>
-<div class="space-y-1 overflow-x-auto text-[13px] leading-5">
-<div class="flex gap-4">
-<span class="text-[#627D98] select-none">0000</span>
-<span class="text-[#93C5FD]">45 00 00 3c 1a 8f 40 00</span>
-<span class="text-[#93C5FD]">40 06 b6 51 0a 14 04 11</span>
-<span class="text-[#829AB1] select-none">E..&lt;@.@..Q...</span>
-</div>
-<div class="flex gap-4">
-<span class="text-[#627D98] select-none">0010</span>
-<span class="text-[#93C5FD]">0a 14 01 05 ca 6e 00 50</span>
-<span class="text-[#FCA5A5]">f9 32 a4 19 00 00 00 00</span>
-<span class="text-[#829AB1] select-none">.....n.P.2......</span>
-</div>
-<div class="flex gap-4">
-<span class="text-[#627D98] select-none">0020</span>
-<span class="text-[#FCA5A5]">a0 02 72 10 c5 48 00 00</span>
-<span class="text-[#93C5FD]">02 04 05 b4 04 02 08 0a</span>
-<span class="text-[#829AB1] select-none">..r..H..........</span>
-</div>
-</div>
-</div>
-</div>
-<!-- RIGHT COLUMN (40% ~ 5 cols of 12) -->
-<div class="lg:col-span-5 flex flex-col gap-4">
-<!-- Card: Probability by class -->
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4">
-<div class="flex items-center justify-between pb-2 border-b border-[#D9DEE5] mb-3">
-<h2 class="text-headline-sm font-headline-sm text-[#101828]">Probability by class</h2>
-<span class="font-code-sm text-code-sm text-[#475467]">Softmax output</span>
-</div>
-<div class="space-y-3 font-body-sm text-body-sm">
-<!-- Row 1: DoS -->
-<div>
-<div class="flex justify-between items-center mb-1">
-<span class="font-medium text-[#101828]">DoS</span>
-<span class="font-code-table text-code-table font-semibold text-[#C2410C]">99.1%</span>
-</div>
-<div class="w-full bg-[#F2F4F7] h-1.5 rounded-full overflow-hidden">
-<div class="bg-[#C2410C] h-full rounded-full" style="width: 99.1%;"></div>
-</div>
-</div>
-<!-- Row 2: Normal -->
-<div>
-<div class="flex justify-between items-center mb-1">
-<span class="font-medium text-[#101828]">Normal</span>
-<span class="font-code-table text-code-table text-[#475467]">0.6%</span>
-</div>
-<div class="w-full bg-[#F2F4F7] h-1.5 rounded-full overflow-hidden">
-<div class="bg-[#94A3B8] h-full rounded-full" style="width: 0.6%;"></div>
-</div>
-</div>
-<!-- Row 3: Probe -->
-<div>
-<div class="flex justify-between items-center mb-1">
-<span class="font-medium text-[#101828]">Probe</span>
-<span class="font-code-table text-code-table text-[#475467]">0.2%</span>
-</div>
-<div class="w-full bg-[#F2F4F7] h-1.5 rounded-full overflow-hidden">
-<div class="bg-[#1D4ED8] h-full rounded-full" style="width: 0.2%;"></div>
-</div>
-</div>
-<!-- Row 4: R2L -->
-<div>
-<div class="flex justify-between items-center mb-1">
-<span class="font-medium text-[#101828]">R2L</span>
-<span class="font-code-table text-code-table text-[#475467]">0.1%</span>
-</div>
-<div class="w-full bg-[#F2F4F7] h-1.5 rounded-full overflow-hidden">
-<div class="bg-[#0F766E] h-full rounded-full" style="width: 0.1%;"></div>
-</div>
-</div>
-<!-- Row 5: U2R -->
-<div>
-<div class="flex justify-between items-center mb-1">
-<span class="font-medium text-[#101828]">U2R</span>
-<span class="font-code-table text-code-table text-[#475467]">0.0%</span>
-</div>
-<div class="w-full bg-[#F2F4F7] h-1.5 rounded-full overflow-hidden">
-<div class="bg-[#A16207] h-full rounded-full" style="width: 0.05%;"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- Card: Review -->
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between pb-2 border-b border-[#D9DEE5] mb-3">
-<h2 class="text-headline-sm font-headline-sm text-[#101828]">Review</h2>
-<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-[#F2F4F7] border border-[#E4E7EC] text-body-sm font-body-sm text-[#475467]" id="status-pill">
-<span class="w-2 h-2 rounded-full bg-[#98A2B3]" id="status-dot"></span>
-<span class="font-medium" id="status-text">Unreviewed</span>
-</div>
-</div>
-<div class="flex flex-col gap-1.5 mb-3">
-<label class="font-label-sm text-label-sm text-[#475467]" for="analyst-note">Analyst Note</label>
-<textarea class="nids-textarea w-full p-2.5 text-body-md font-body-md bg-white border border-[#D9DEE5] rounded-[4px] focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container resize-none placeholder:text-[#98A2B3]" id="analyst-note" placeholder="Add a note for the record..."></textarea>
-</div>
-<div class="flex items-center justify-between mb-4">
-<button class="h-9 px-4 bg-[#1D4ED8] text-white font-title-md text-title-md rounded-[4px] hover:bg-[#1E40AF] active:bg-[#172554] shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors flex items-center gap-1.5" id="btn-save-review">
-<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                Save review
-              </button>
-<span class="hidden text-body-sm font-body-sm font-medium text-[#027A48] flex items-center gap-1" id="saved-inline-feedback">
-<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Saved
-              </span>
-</div>
-</div>
-<div class="pt-3 border-t border-[#D9DEE5]">
-<span class="font-label-sm text-label-sm text-[#475467] uppercase tracking-wider block mb-2">Audit History</span>
-<div class="space-y-1.5 font-body-sm text-body-sm text-[#475467]" id="audit-history-list">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-[#101828]">11:42:03</span>
-<span>Detected by NIDS Replay Engine (Prototype)</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- BOTTOM: Collapsible Card "All features (41)" -->
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-2">
-<svg style="width:18px;height:18px" class="nids-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-<h2 class="text-headline-sm font-headline-sm text-[#101828]">All features (41)</h2>
-<span class="text-body-sm font-body-sm text-[#475467]">Full KDDCup99 / NSL feature telemetry set</span>
-</div>
-<button class="text-body-sm font-body-sm text-primary-container hover:underline flex items-center gap-1 font-medium" id="btn-toggle-features">
-<span id="toggle-features-text">Hide</span>
-<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-</div>
-<!-- Feature Key/Value Grid (Expanded by default) -->
-<div class="mt-4 pt-3 border-t border-[#D9DEE5] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 font-code-table text-code-table text-xs" id="features-grid-content">
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">duration</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">protocol_type</span>
-<span class="font-semibold text-[#101828]">tcp</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">service</span>
-<span class="font-semibold text-[#101828]">http</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">flag</span>
-<span class="font-semibold text-[#B42318]">S0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">src_bytes</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_bytes</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">wrong_fragment</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">urgent</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">hot</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">num_failed_logins</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">logged_in</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">num_compromised</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">root_shell</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">su_attempted</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">num_root</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">num_file_creations</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">count</span>
-<span class="font-semibold text-[#C2410C]">511</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">srv_count</span>
-<span class="font-semibold text-[#C2410C]">511</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">serror_rate</span>
-<span class="font-semibold text-[#C2410C]">1.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">srv_serror_rate</span>
-<span class="font-semibold text-[#C2410C]">1.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">rerror_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">srv_rerror_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">same_srv_rate</span>
-<span class="font-semibold text-[#C2410C]">1.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">diff_srv_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">srv_diff_host_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_count</span>
-<span class="font-semibold text-[#101828]">255</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_srv_count</span>
-<span class="font-semibold text-[#101828]">9</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_same_srv_rate</span>
-<span class="font-semibold text-[#101828]">0.04</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_diff_srv_rate</span>
-<span class="font-semibold text-[#101828]">0.07</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_same_src_port_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_srv_diff_host_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_serror_rate</span>
-<span class="font-semibold text-[#C2410C]">1.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_srv_serror_rate</span>
-<span class="font-semibold text-[#C2410C]">1.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_rerror_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">dst_host_srv_rerror_rate</span>
-<span class="font-semibold text-[#101828]">0.00</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">is_guest_login</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">land</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">num_access_files</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">num_outbound_cmds</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-<div class="flex items-center justify-between p-1.5 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-<span class="text-[#475467]">is_host_login</span>
-<span class="font-semibold text-[#101828]">0</span>
-</div>
-</div>
-</div>
-</div>
-<!-- STATE 2: LOADING SKELETON (Hidden by default) -->
-<div class="hidden p-6 flex flex-col gap-4 max-w-[1600px] w-full mx-auto animate-pulse" id="view-loading">
-<!-- Breadcrumb Skeleton -->
-<div class="flex items-center justify-between pb-2 border-b border-[#D9DEE5]">
-<div class="flex flex-col gap-2">
-<div class="h-4 w-32 bg-[#E2E8F0] rounded"></div>
-<div class="flex items-center gap-3">
-<div class="h-8 w-44 bg-[#CBD5E1] rounded"></div>
-<div class="h-6 w-16 bg-[#E2E8F0] rounded"></div>
-</div>
-</div>
-<div class="flex gap-2">
-<div class="h-9 w-36 bg-[#E2E8F0] rounded"></div>
-<div class="h-9 w-32 bg-[#E2E8F0] rounded"></div>
-</div>
-</div>
-<!-- 3 Summary Cards Skeleton -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-<div class="h-36 bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 flex flex-col justify-between">
-<div class="h-3 w-20 bg-[#E2E8F0] rounded"></div>
-<div class="h-6 w-32 bg-[#CBD5E1] rounded"></div>
-<div class="h-2 w-full bg-[#E2E8F0] rounded"></div>
-</div>
-<div class="h-36 bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 flex flex-col justify-between">
-<div class="h-3 w-20 bg-[#E2E8F0] rounded"></div>
-<div class="h-6 w-28 bg-[#CBD5E1] rounded"></div>
-<div class="h-2 w-full bg-[#E2E8F0] rounded"></div>
-</div>
-<div class="h-36 bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 flex flex-col justify-between">
-<div class="h-3 w-20 bg-[#E2E8F0] rounded"></div>
-<div class="h-6 w-40 bg-[#CBD5E1] rounded"></div>
-<div class="h-4 w-full bg-[#E2E8F0] rounded"></div>
-</div>
-</div>
-<!-- Main Content Skeleton -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-<div class="lg:col-span-7 bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-5 h-96">
-<div class="h-4 w-48 bg-[#E2E8F0] rounded mb-6"></div>
-<div class="space-y-4">
-<div class="h-5 w-full bg-[#F1F5F9] rounded"></div>
-<div class="h-5 w-full bg-[#F1F5F9] rounded"></div>
-<div class="h-5 w-full bg-[#F1F5F9] rounded"></div>
-<div class="h-5 w-full bg-[#F1F5F9] rounded"></div>
-<div class="h-5 w-full bg-[#F1F5F9] rounded"></div>
-</div>
-</div>
-<div class="lg:col-span-5 flex flex-col gap-4">
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 h-44">
-<div class="h-4 w-36 bg-[#E2E8F0] rounded mb-4"></div>
-<div class="space-y-2">
-<div class="h-2.5 w-full bg-[#F1F5F9] rounded"></div>
-<div class="h-2.5 w-full bg-[#F1F5F9] rounded"></div>
-<div class="h-2.5 w-full bg-[#F1F5F9] rounded"></div>
-</div>
-</div>
-<div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-4 h-52">
-<div class="h-4 w-28 bg-[#E2E8F0] rounded mb-3"></div>
-<div class="h-20 w-full bg-[#F1F5F9] rounded mb-3"></div>
-<div class="h-9 w-28 bg-[#E2E8F0] rounded"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- STATE 3: ALERT NOT FOUND (Hidden by default) -->
-<div class="hidden p-6 flex flex-col items-center justify-center min-h-[500px] max-w-[600px] mx-auto text-center" id="view-notfound">
-<div class="w-12 h-12 rounded-[6px] bg-[#FEF3F2] border border-[#FECDCA] text-[#B42318] flex items-center justify-center mb-4">
-<svg style="width:28px;height:28px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="4" y1="4" x2="18" y2="18"/></svg>
-</div>
-<span class="font-code-sm text-code-sm uppercase tracking-wider text-[#475467] mb-1">Error 404 / Telemetry Miss</span>
-<h2 class="text-headline-md font-headline-md text-[#101828] mb-2">Alert #1042 Not Found</h2>
-<p class="text-body-md font-body-md text-[#475467] mb-6">
-      The specified alert identifier could not be retrieved from the active packet capture ring buffer or the persistence index. It may have expired per the 7-day campus NOC retention policy or purged during rollover.
-    </p>
-<div class="flex items-center gap-3">
-<a class="h-9 px-4 bg-[#1D4ED8] text-white font-title-md text-title-md rounded-[4px] hover:bg-[#1E40AF] shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors flex items-center gap-1.5" href="alerts.html">
-<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        Back to Alerts
-      </a>
-<button class="h-9 px-3.5 bg-surface-container-lowest border border-[#D9DEE5] text-[#101828] font-title-md text-title-md rounded-[4px] hover:bg-[#F4F6F8]" id="btn-notfound-retry" type="button">
-        Retry Query
-      </button>
-</div>
-</div>
-</div></main>
+              <a href="alerts.html" class="nids-btn-secondary nids-btn-sm">Back to Alerts</a>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="nids-card p-4">
+                <div class="text-[12px] uppercase text-[#64748B] font-semibold">Priority score</div>
+                <div id="ad-score" class="text-[22px] font-semibold nids-mono text-[#101828] mt-1">—</div>
+                <div id="ad-weight-formula" class="text-[12px] text-[#475467] mt-1">severity_weight × confidence</div>
+              </div>
+              <div class="nids-card p-4">
+                <div class="text-[12px] uppercase text-[#64748B] font-semibold">Confidence</div>
+                <div id="ad-confidence" class="text-[22px] font-semibold nids-kpi-num text-[#101828] mt-1">—</div>
+                <div class="text-[12px] text-[#475467] mt-1">Detector output confidence</div>
+              </div>
+              <div class="nids-card p-4">
+                <div class="text-[12px] uppercase text-[#64748B] font-semibold">Flow</div>
+                <div id="ad-flow-endpoints" class="text-[14px] font-semibold nids-mono text-[#101828] mt-1">—</div>
+                <div id="ad-flow-meta" class="text-[12px] text-[#475467] mt-1">—</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <section class="lg:col-span-7 nids-card p-4">
+                <h2 class="text-[14px] font-semibold text-[#101828] pb-2 mb-3 border-b border-[#E4E7EC]">Top contributing features (explanation)</h2>
+                <div id="ad-top-features" class="space-y-2 text-[13px]"></div>
+              </section>
+
+              <section class="lg:col-span-5 nids-card p-4 space-y-3">
+                <h2 class="text-[14px] font-semibold text-[#101828] pb-2 border-b border-[#E4E7EC]">Analyst review</h2>
+                <div>
+                  <label for="analyst-note" class="block text-[12px] font-medium text-[#475467] mb-1">Review note</label>
+                  <textarea id="analyst-note" class="nids-textarea" placeholder="Add review notes..."></textarea>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btn-confirm" type="button" class="nids-btn-primary nids-btn-sm">Confirm</button>
+                  <button id="btn-false-positive" type="button" class="nids-btn-secondary nids-btn-sm">False Positive</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
 
     <script src="../js/api.js"></script>
     <script src="../js/config.js"></script>
-  <script src="../js/mock-data.js"></script>
-  <script src="../js/data-service.js"></script>
-  <script src="../js/auth.js"></script>
+    <script src="../js/auth.js"></script>
     <script src="../js/components.js"></script>
-    <script src="../js/charts.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/pages/alert-detail.js"></script>
   </body>

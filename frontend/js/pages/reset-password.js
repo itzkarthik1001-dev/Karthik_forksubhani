@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   var check = await window.NidsApi.validateResetToken(token);
   if (loadingEl) loadingEl.classList.add('hidden');
 
-  if (!check || !check.ok) {
+  if (!check || !check.ok || !check.data || !check.data.valid) {
     if (invalidMsg) invalidMsg.textContent = (check && check.error) || 'This password reset link is invalid or has expired.';
     if (invalidEl) invalidEl.classList.remove('hidden');
     return;
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       if (window.NidsAuth) {
         window.NidsAuth.setFlashToast('Password updated successfully. Please sign in.', 'success');
       }
-      window.location.replace('login.html');
+      window.location.replace('../index.html#signin');
     });
   }
 });

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/monitoring.css" />
       <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
     <script src="../js/config.js"></script>
   </head>
@@ -192,19 +193,6 @@
                 class="px-3 py-1 text-[13px] font-medium text-[#475467] hover:text-[#101828] hover:bg-[#F2F4F7] rounded-[4px] transition-colors"
                 type="button" data-time-range="7d">7 days</button>
             </div>
-            <!-- Replay Toggle Button & Replay Meta -->
-            <div class="flex items-center gap-2.5">
-              <button
-                class="h-9 px-3 bg-white border border-[#D9DEE5] text-[#101828] text-[13px] font-medium rounded-[4px] hover:bg-[#F4F6F8] transition-colors flex items-center gap-1.5 shadow-sm"
-                id="replayBtn" type="button">
-                <svg style="width:16px;height:16px" class="nids-icon text-[#475467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                <span class="hidden w-2 h-2 rounded-full bg-[#16A34A] animate-blink" id="replayIndicator"></span>
-                <span id="replayText">Start replay</span>
-              </button>
-              <span class="text-[13px] text-[#64748B] hidden sm:inline">Replay source: NSL-KDD test set, 20
-                flows/sec</span>
-              <span class="px-2 py-0.5 rounded-[3px] text-[11px] font-semibold bg-[#FFFAEB] text-[#B54708] border border-[#FEDF89]">Sample data</span>
-            </div>
           </div>
         </div>
         <!-- ROW 2: Four Stat Cards (equal width, white cards, 1px border #D9DEE5, 6px radius, no icons inside number area) -->
@@ -217,7 +205,7 @@
               <span id="kpi-total-flows"
                 class="nids-kpi-num text-[28px] leading-8 font-semibold text-[#101828] tracking-tight">—</span>
             </div>
-            <p class="text-[13px] text-[#64748B] leading-none">Sample data · within selected time range</p>
+            <p class="text-[13px] text-[#64748B] leading-none">Observed within selected time range</p>
           </div>
           <!-- Card 2 -->
           <div
@@ -226,7 +214,7 @@
             <div class="my-2">
               <span id="kpi-attacks" class="nids-kpi-num text-[28px] leading-8 font-semibold text-[#101828] tracking-tight">—</span>
             </div>
-              <p class="text-[13px] text-[#64748B] leading-none">Sample data · within selected time range</p>
+              <p class="text-[13px] text-[#64748B] leading-none">Observed within selected time range</p>
           </div>
           <!-- Card 3 -->
           <div
@@ -244,8 +232,25 @@
             <div class="my-2">
               <span id="kpi-avg-conf" class="nids-kpi-num text-[28px] leading-8 font-semibold text-[#101828] tracking-tight">—</span>
             </div>
-            <p class="text-[13px] text-[#64748B] leading-none">Sample data · within selected time range</p>
+            <p class="text-[13px] text-[#64748B] leading-none">Observed within selected time range</p>
           </div>
+        </div>
+        <!-- Live Monitoring Status Card -->
+        <div class="bg-white border border-[#D9DEE5] rounded-[6px] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4" id="overview-live-mon-card">
+          <div class="flex flex-wrap items-center gap-4">
+            <div>
+              <span class="text-[12px] font-medium uppercase tracking-[0.05em] text-[#64748B]">Capture service</span>
+              <div class="flex items-center gap-2 mt-1">
+                <span id="ov-mon-status-pill" class="nids-status-pill">Idle</span>
+                <span id="ov-mon-source-badge" class="nids-badge nids-badge-info">Rule-based</span>
+              </div>
+            </div>
+            <div class="text-[13px] text-[#475467] space-y-0.5">
+              <div>Interface: <strong id="ov-mon-iface" class="text-[#101828]">—</strong></div>
+              <div>Duration: <strong id="ov-mon-duration" class="text-[#101828] nids-kpi-num">00:00:00</strong> · Alerts today: <strong id="ov-mon-alerts" class="text-[#101828] nids-kpi-num">0</strong></div>
+            </div>
+          </div>
+          <a href="live-monitoring.html" class="nids-btn-primary nids-btn-sm">Open Live Monitoring</a>
         </div>
         <!-- Role-specific widget row -->
         <div id="role-widget-analyst" data-analyst-only class="hidden bg-white border border-[#D9DEE5] rounded-[6px] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -294,43 +299,15 @@
                 </div>
               </div>
             </div>
-            <!-- Line chart SVG -->
-            <div class="w-full pt-4">
-              <svg class="w-full h-56" fill="none" preserveaspectratio="none" viewbox="0 0 740 210">
-                <!-- Grid Lines -->
-                <line stroke="#E5E7EB" stroke-width="1" x1="45" x2="725" y1="20" y2="20"></line>
-                <line stroke="#E5E7EB" stroke-width="1" x1="45" x2="725" y1="60" y2="60"></line>
-                <line stroke="#E5E7EB" stroke-width="1" x1="45" x2="725" y1="100" y2="100"></line>
-                <line stroke="#E5E7EB" stroke-width="1" x1="45" x2="725" y1="140" y2="140"></line>
-                <line stroke="#E5E7EB" stroke-width="1" x1="45" x2="725" y1="180" y2="180"></line>
-                <!-- Y-Axis labels (flows/min) -->
-                <text class="text-[13px] fill-[#64748B]" text-anchor="end" x="38" y="24">1,000</text>
-                <text class="text-[13px] fill-[#64748B]" text-anchor="end" x="38" y="64">750</text>
-                <text class="text-[13px] fill-[#64748B]" text-anchor="end" x="38" y="104">500</text>
-                <text class="text-[13px] fill-[#64748B]" text-anchor="end" x="38" y="144">250</text>
-                <text class="text-[13px] fill-[#64748B]" text-anchor="end" x="38" y="183">0</text>
-                <!-- Normal flows line: thin 1.5px (#94A3B8) -->
-                <polyline fill="none"
-                  points="45,95 95,92 145,86 195,90 245,84 295,88 345,80 395,78 445,82 495,76 545,74 595,79 645,75 695,72 725,70"
-                  stroke="#94A3B8" stroke-width="1.5"></polyline>
-                <!-- Attack flows line: thin 1.5px (#C2410C) -->
-                <polyline fill="none"
-                  points="45,170 95,168 145,165 195,160 245,162 295,152 345,142 395,130 445,135 495,72 545,88 595,110 645,95 695,90 725,82"
-                  stroke="#C2410C" stroke-width="1.5"></polyline>
-                <!-- Attack Spike Point Marker -->
-                <circle cx="495" cy="72" fill="#C2410C" r="3" stroke="#FFFFFF" stroke-width="1.5"></circle>
-                <!-- X-Axis Labels (Time) -->
-                <text class="text-[13px] fill-[#64748B]" x="50" y="200">10:45</text>
-                <text class="text-[13px] fill-[#64748B]" x="215" y="200">11:00</text>
-                <text class="text-[13px] fill-[#64748B]" x="380" y="200">11:15</text>
-                <text class="text-[13px] fill-[#64748B]" x="545" y="200">11:30</text>
-                <text class="text-[13px] fill-[#64748B]" x="700" y="200">11:42</text>
-              </svg>
+            <!-- Dynamic Line chart SVG container -->
+            <div class="w-full pt-4" id="overview-traffic-chart-wrap">
+              <svg id="overview-traffic-svg" class="w-full h-56" fill="none" viewBox="0 0 740 210" aria-label="Traffic over time chart"></svg>
+              <p id="overview-traffic-empty" class="text-[13px] text-[#64748B] text-center py-8 hidden">No traffic buckets recorded in this range yet.</p>
             </div>
             <!-- Footer metric info -->
             <div class="pt-3 border-t border-[#F2F4F7] flex items-center justify-between text-[13px] text-[#64748B]">
-              <span>Resolution: 60-second buckets</span>
-              <span class="text-[#101828]">Mean: 792 normal / 65 attack flows/min</span>
+              <span id="overview-traffic-resolution">Resolution: 60-second buckets</span>
+              <span class="text-[#101828]" id="overview-traffic-mean">No traffic recorded yet</span>
             </div>
           </div>
           <!-- Right Card (1/3 width = 4 cols): Attacks by type -->
@@ -513,14 +490,13 @@
           <!-- STATE 3: Empty State -->
           <div class="hidden py-16 px-4 text-center" id="stateEmpty">
             <svg style="width:36px;height:36px" class="nids-icon text-[#98A2B3] mb-2 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <p class="text-[14px] font-medium text-[#101828]">No alerts in this time range.</p>
-            <p class="text-[13px] text-[#64748B] mt-1">Normal network traffic patterns detected with zero threshold
-              breaches.</p>
+            <p class="text-[14px] font-medium text-[#101828]">No network activity recorded yet.</p>
+            <p class="text-[13px] text-[#64748B] mt-1">Start passive monitoring on an authorised interface to observe traffic and alerts.</p>
           </div>
           <!-- Card Footer -->
           <div class="px-4 py-3 border-t border-[#D9DEE5] flex items-center justify-between text-[13px] text-[#64748B]">
-            <span>Showing latest 6 events</span>
-            <span class="font-mono">Engine: Random Forest + XGBoost Ensemble</span>
+            <span id="overview-events-footer">Recent observed events</span>
+            <span class="font-mono">Engine: Rule-based detection (ML models planned)</span>
           </div>
         </div>
       </div>

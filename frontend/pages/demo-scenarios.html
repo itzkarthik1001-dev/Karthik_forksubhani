@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIDS - Demo Scenarios</title>
+    <link rel="stylesheet" href="../css/tailwind.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/monitoring.css" />
+    <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
+    <script src="../js/config.js"></script>
+  </head>
+  <body class="bg-[#F4F6F8] font-sans text-[13px] text-[#101828] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]" data-page="demo-scenarios">
+    <div id="nids-sidebar-backdrop" class="nids-sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="nids-sidebar" class="nids-sidebar"></aside>
+
+    <div class="nids-main-shell">
+      <header class="nids-topbar"></header>
+      <script src="../js/shell.js"></script>
+
+      <main class="w-full pt-14 flex-1 bg-[#F4F6F8]">
+        <div class="max-w-[1200px] mx-auto p-6 nids-mon-pad space-y-4">
+          <!-- Fixed Safe Demo Banner -->
+          <div class="nids-sim-banner" role="status">
+            <div class="flex items-center gap-2">
+              <span class="nids-label-sim">Simulation</span>
+              <span>Safe demonstration. No attack traffic is generated.</span>
+            </div>
+            <span class="text-[12px]">Every result on this page is permanently labelled Simulation.</span>
+          </div>
+
+          <!-- Admin-only guard message -->
+          <div id="demo-admin-only-card" class="hidden nids-card p-6 text-center space-y-2">
+            <h1 class="text-[18px] font-semibold text-[#101828]">Admin only</h1>
+            <p class="text-[13px] text-[#475467]">Only administrators can trigger or reset demonstration scenarios.</p>
+            <div class="pt-2">
+              <a href="live-monitoring.html" class="nids-btn-primary">Go to Live Monitoring</a>
+            </div>
+          </div>
+
+          <div id="demo-main-wrap" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-[22px] font-semibold text-[#101828] tracking-tight">Demo Scenarios</h1>
+                <p class="text-[13px] text-[#475467]">Safe simulated walkthroughs for project evaluation</p>
+              </div>
+              <button id="demo-reset-btn" type="button" class="nids-btn-secondary">Reset demo data</button>
+            </div>
+
+            <div id="demo-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/mock-data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages/demo-scenarios.js"></script>
+  </body>
+</html>

@@ -1,88 +1,180 @@
 /**
  * Models & Evaluation page interactions.
- * Loads model metrics & confusion matrix via NidsApi.getModels and allows Admin-only active model switching.
+ * Separates Loading, Loaded, Empty, and Error states; never overwrites valid loaded data on error.
  */
 document.addEventListener('DOMContentLoaded', function () {
   if (window.NidsAuth && !window.NidsAuth.requireAuth()) return;
 
-  var isAdmin = window.NidsAuth && window.NidsAuth.isAdmin();
-  var defaultView = document.getElementById('populated-view');
+  var el = window.NidsUI.el;
+  var populatedView = document.getElementById('populated-view');
+  var loadingView = document.getElementById('models-loading-view');
   var emptyView = document.getElementById('empty-state-view');
-  var scope5Class = document.getElementById('scope-5class');
-  var scopeBinary = document.getElementById('scope-binary');
+  var errorBanner = document.getElementById('models-error-banner');
+  var errorText = document.getElementById('models-error-text');
 
-  function showView(hasModels) {
-    if (defaultView) defaultView.classList.toggle('hidden', !hasModels);
+  var tbody = document.getElementById('models-table-body');
+  var activeBadge = document.getElementById('models-active-badge');
+  var detailName = document.getElementById('detail-model-name');
+  var detailFamily = document.getElementById('detail-model-family');
+  var detailStatus = document.getElementById('detail-model-status');
+  var detailDesc = document.getElementById('detail-model-desc');
+  var detailDataset = document.getElementById('detail-model-dataset');
+  var detailTrained = document.getElementById('detail-model-trained');
+  var datasetsWrap = document.getElementById('models-datasets-wrap');
+  var artifactsWrap = document.getElementById('models-artifacts-wrap');
+
+  var state = {
+    models: [],
+    datasets: [],
+    trainedArtifacts: [],
+    activeModelId: 'rule-based',
+    selectedModelId: null,
+  };
+
+  function setViewState(view) {
+    if (loadingView) loadingView.classList.toggle('hidden', view !== 'loading');
+    if (populatedView) {
+      populatedView.classList.toggle('hidden', view !== 'loaded');
+      populatedView.classList.toggle('flex', view === 'loaded');
+    }
     if (emptyView) {
-      emptyView.classList.toggle('hidden', hasModels);
-      emptyView.classList.toggle('flex', !hasModels);
+      emptyView.classList.toggle('hidden', view !== 'empty');
+      emptyView.classList.toggle('flex', view === 'empty');
+    }
+  }
+
+  function showError(msg) {
+    if (!errorBanner || !errorText) return;
+    if (msg) {
+      errorText.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.classList.add('flex');
+    } else {
+      errorBanner.classList.add('hidden');
+      errorBanner.classList.remove('flex');
+    }
+  }
+
+  function selectModel(modelId) {
+    var found = state.models.find(function (m) { return m.id === modelId; }) || state.models[0];
+    if (!found) return;
+    state.selectedModelId = found.id;
+
+    if (detailName) detailName.textContent = found.name || found.id;
+    if (detailFamily) detailFamily.textContent = found.family || '—';
+    if (detailStatus) {
+      detailStatus.textContent = found.status || 'Planned (Not Trained)';
+      detailStatus.className = found.trained ? 'nids-badge nids-badge-low' : 'nids-badge nids-badge-medium';
+    }
+    if (detailDesc) detailDesc.textContent = found.description || '';
+    if (detailDataset) detailDataset.textContent = found.dataset || 'NSL-KDD';
+    if (detailTrained) detailTrained.textContent = found.trained ? 'Available' : 'Not trained yet';
+
+    renderTable();
+  }
+
+  function renderTable() {
+    if (!tbody) return;
+    tbody.textContent = '';
+    state.models.forEach(function (m) {
+      var isSelected = m.id === state.selectedModelId;
+      var tr = el('tr', {
+        className: 'h-10 cursor-pointer transition-colors ' + (isSelected ? 'bg-[#EFF6FF]' : 'hover:bg-[#F8FAFC]'),
+        onClick: function () { selectModel(m.id); },
+      }, [
+        el('td', { className: 'px-4 py-2 font-medium text-[#101828]', text: m.name }),
+        el('td', { className: 'px-4 py-2 text-[#475467]', text: m.family || '—' }),
+        el('td', { className: 'px-4 py-2' }, [
+          el('span', {
+            className: m.trained ? 'nids-badge nids-badge-low' : 'nids-badge nids-badge-medium',
+            text: m.status || 'Planned (Not Trained)',
+          }),
+        ]),
+        el('td', { className: 'px-4 py-2 font-mono text-[12px] text-[#475467]', text: m.dataset || 'NSL-KDD' }),
+        el('td', { className: 'px-4 py-2 text-right font-mono', text: m.accuracy != null ? (Number(m.accuracy) * 100).toFixed(2) + '%' : '—' }),
+        el('td', { className: 'px-4 py-2 text-right' }, [
+          el('button', {
+            type: 'button',
+            className: 'text-[12px] font-medium text-[#1D4ED8] hover:underline',
+            text: isSelected ? 'Selected' : 'Inspect',
+            onClick: function (ev) {
+              ev.stopPropagation();
+              selectModel(m.id);
+            },
+          }),
+        ]),
+      ]);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderDatasetsAndArtifacts() {
+    if (datasetsWrap) {
+      datasetsWrap.textContent = '';
+      if (!state.datasets.length) {
+        datasetsWrap.appendChild(el('p', { className: 'text-[#64748B]', text: 'No dataset metadata available.' }));
+      } else {
+        state.datasets.forEach(function (ds) {
+          datasetsWrap.appendChild(el('div', { className: 'p-3 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]' }, [
+            el('div', { className: 'flex items-center justify-between gap-2' }, [
+              el('span', { className: 'font-semibold text-[#101828]', text: ds.name }),
+              el('span', { className: 'nids-badge nids-badge-info', text: ds.status || 'Planned Benchmark' }),
+            ]),
+            el('p', { className: 'text-[12px] text-[#475467] mt-1 font-mono', text: (ds.features || 41) + ' features · Classes: ' + (ds.classes || []).join(', ') }),
+          ]));
+        });
+      }
+    }
+
+    if (artifactsWrap) {
+      artifactsWrap.textContent = '';
+      if (!state.trainedArtifacts.length) {
+        artifactsWrap.appendChild(el('p', { className: 'text-[#64748B]', text: 'Trained artifacts in backend/models/: None (0 files).' }));
+      } else {
+        artifactsWrap.appendChild(el('p', { className: 'font-medium text-[#101828] mb-1', text: 'Trained artifacts found:' }));
+        state.trainedArtifacts.forEach(function (a) {
+          artifactsWrap.appendChild(el('div', { className: 'font-mono text-[12px] text-[#334155]', text: a.name + ' (' + a.sizeBytes + ' bytes)' }));
+        });
+      }
     }
   }
 
   function loadModels() {
+    showError(null);
+    if (!state.models.length) {
+      setViewState('loading');
+    }
     window.NidsApi.getModels().then(function (res) {
-      var list = res && res.ok && res.data && Array.isArray(res.data.models) ? res.data.models : [];
-      showView(list.length > 0);
+      if (!res || !res.ok || !res.data || !Array.isArray(res.data.models)) {
+        showError((res && res.error) || 'Failed to retrieve model information from backend.');
+        if (!state.models.length) setViewState('empty');
+        return;
+      }
+      state.models = res.data.models;
+      state.datasets = Array.isArray(res.data.datasets) ? res.data.datasets : [];
+      state.trainedArtifacts = Array.isArray(res.data.trainedArtifacts) ? res.data.trainedArtifacts : [];
+      state.activeModelId = res.data.activeModelId || 'rule-based';
+
+      if (activeBadge) activeBadge.textContent = 'Active engine: ' + state.activeModelId;
+
+      if (!state.models.length) {
+        setViewState('empty');
+        return;
+      }
+
+      setViewState('loaded');
+      renderDatasetsAndArtifacts();
+      selectModel(state.selectedModelId || state.models[0].id);
     }).catch(function () {
-      showView(false);
+      showError('Network error while retrieving model information.');
+      if (!state.models.length) setViewState('empty');
     });
   }
-
-  function switchScope(scope) {
-    if (scope5Class && scopeBinary) {
-      var isBinary = scope === 'binary';
-      scopeBinary.className = isBinary
-        ? 'h-full px-3.5 rounded-[4px] font-label-md bg-[#F4F6F8] text-[#1F2937] font-semibold transition-colors'
-        : 'h-full px-3.5 rounded-[4px] font-label-md text-secondary hover:text-[#1F2937] transition-colors';
-      scope5Class.className = !isBinary
-        ? 'h-full px-3.5 rounded-[4px] font-label-md bg-[#F4F6F8] text-[#1F2937] font-semibold transition-colors'
-        : 'h-full px-3.5 rounded-[4px] font-label-md text-secondary hover:text-[#1F2937] transition-colors';
-    }
-    loadModels();
-  }
-
-  function toggleConfig() {
-    var content = document.getElementById('config-content');
-    var chevron = document.getElementById('config-chevron');
-    if (!content || !chevron) return;
-    var isHidden = content.classList.contains('hidden');
-    content.classList.toggle('hidden', !isHidden);
-    chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(-90deg)';
-  }
-
-  document.querySelectorAll('[data-models-scope]').forEach(function (btn) {
-    btn.addEventListener('click', function () { switchScope(btn.dataset.modelsScope); });
-  });
-
-  var btnToggleConfig = document.getElementById('btn-toggle-config');
-  if (btnToggleConfig) btnToggleConfig.addEventListener('click', toggleConfig);
 
   var btnRetry = document.getElementById('btn-retry-models');
+  var btnRetryBanner = document.getElementById('btn-retry-models-banner');
   if (btnRetry) btnRetry.addEventListener('click', loadModels);
-
-  var classSelect = document.getElementById('model-class-select');
-  if (classSelect) {
-    classSelect.addEventListener('change', function () {
-      if (window.NidsUI) {
-        window.NidsUI.showToast('Per-class metrics view: ' + classSelect.value + ' (Sample data)', 'info');
-      }
-    });
-  }
-
-  document.querySelectorAll('[data-set-active-model]').forEach(function (btn) {
-    if (!isAdmin) {
-      btn.classList.add('hidden');
-      return;
-    }
-    btn.addEventListener('click', function () {
-      var modelId = btn.dataset.setActiveModel;
-      window.NidsApi.setActiveModel(modelId).then(function (r) {
-        if (r && r.ok && window.NidsUI) {
-          window.NidsUI.showToast('Active model switched to ' + modelId + '.', 'success');
-        }
-      });
-    });
-  });
+  if (btnRetryBanner) btnRetryBanner.addEventListener('click', loadModels);
 
   loadModels();
 });

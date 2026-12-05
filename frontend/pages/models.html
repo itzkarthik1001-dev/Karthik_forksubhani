@@ -193,449 +193,90 @@
         </button>
 </div>
 </div>
+<!-- ERROR BANNER (Hidden by default) -->
+<div class="hidden items-center justify-between gap-3 p-3.5 bg-[#FEF3F2] border border-[#FECDCA] rounded-[6px] text-[13px] text-[#B42318]" id="models-error-banner" role="alert">
+  <span id="models-error-text">Unable to load model metadata.</span>
+  <button class="h-8 px-3 rounded-[4px] border border-[#FECDCA] bg-white text-[#B42318] font-medium hover:bg-[#FEF3F2]" id="btn-retry-models-banner" type="button">Retry</button>
+</div>
+<!-- LOADING STATE -->
+<div class="hidden p-8 bg-white border border-[#D9DEE5] rounded-[6px] text-center text-[13px] text-[#475467]" id="models-loading-view">
+  Loading planned model and dataset metadata...
+</div>
 <!-- EMPTY STATE CONTAINER (Hidden by default) -->
 <div class="hidden flex-col items-center justify-center p-12 bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] text-center my-6" id="empty-state-view">
 <div class="w-12 h-12 rounded-[4px] bg-[#F2F4F7] border border-[#D9DEE5] flex items-center justify-center text-secondary mb-4">
 <svg style="width:24px;height:24px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
 </div>
-<h2 class="font-headline-md text-[#101828] mb-1">No trained models found</h2>
-<p class="font-body-md text-secondary max-w-md mb-6">Run training pipeline or upload model checkpoints to compute inference metrics against the NSL-KDD benchmark baseline.</p>
+<h2 class="font-headline-md text-[#101828] mb-1">No model records found</h2>
+<p class="font-body-md text-secondary max-w-md mb-6">No model metadata was returned by the backend.</p>
 <div class="flex items-center gap-3">
 <button class="h-10 px-4 rounded-[4px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-label-md transition-colors" id="btn-retry-models" type="button">
-          Retry loading models
-        </button>
-<button class="h-8 px-3.5 rounded-[4px] border border-[#D9DEE5] bg-white text-[#101828] hover:bg-[#F4F6F8] font-label-md transition-colors" type="button">
-          Load Sample Data
-        </button>
+  Retry loading models
+</button>
 </div>
 </div>
 <!-- MAIN DATA DISPLAY SECTION -->
-<div class="flex flex-col gap-4" id="populated-view">
-<!-- CARD 1: Model Comparison Table -->
-<section class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
-<div class="flex items-center justify-between mb-4">
-<div>
-<h2 class="font-headline-md text-[#101828]">Model comparison</h2>
-<p class="font-body-sm text-secondary">Macro-averaged cross-entropy benchmark performance metrics on 22,544 test instances</p>
-</div>
-<span class="font-code-sm text-secondary bg-[#F2F4F7] px-2 py-1 rounded-[3px] border border-[#E4E7EC]">Test set split: NSL-KDD Test+</span>
-</div>
-<div class="overflow-x-auto border border-[#D9DEE5] rounded-[4px]">
-<table class="w-full border-collapse text-left font-body-sm">
-<thead>
-<tr class="h-10 bg-[#F9FAFB] border-b border-[#D9DEE5] font-label-sm text-[#475467] uppercase tracking-wider">
-<th class="px-4 py-2 font-semibold">Model</th>
-<th class="px-4 py-2 font-semibold text-right">Accuracy</th>
-<th class="px-4 py-2 font-semibold text-right">Precision (macro)</th>
-<th class="px-4 py-2 font-semibold text-right">Recall (macro)</th>
-<th class="px-4 py-2 font-semibold text-right">F1 (macro)</th>
-<th class="px-4 py-2 font-semibold text-right">False-positive rate</th>
-<th class="px-4 py-2 font-semibold text-right">Training time</th>
-<th class="px-4 py-2 font-semibold text-right">Prediction time</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-[#D9DEE5] text-[#101828]">
-<!-- 1. Random Forest -->
-<tr class="h-10 hover:bg-[#F8FAFC] transition-colors">
-<td class="px-4 py-2">
-<div class="flex items-center gap-2">
-<span class="font-title-md">Random Forest</span>
-<span class="font-code-sm text-secondary text-[13px]">n=100</span>
-</div>
-</td>
-<td class="px-4 py-2 text-right font-code-table">98.84%</td>
-<td class="px-4 py-2 text-right font-code-table">98.40%</td>
-<td class="px-4 py-2 text-right font-code-table">97.92%</td>
-<td class="px-4 py-2 text-right font-code-table">0.9816</td>
-<td class="px-4 py-2 text-right font-code-table">0.42%</td>
-<td class="px-4 py-2 text-right font-code-table">42.1s</td>
-<td class="px-4 py-2 text-right font-code-table">0.84ms</td>
-</tr>
-<!-- 2. XGBoost -->
-<tr class="h-10 hover:bg-[#F8FAFC] transition-colors">
-<td class="px-4 py-2">
-<div class="flex items-center gap-2">
-<span class="font-title-md">XGBoost</span>
-<span class="font-code-sm text-secondary text-[13px]">v1.7.3</span>
-</div>
-</td>
-<td class="px-4 py-2 text-right font-code-table">99.12%</td>
-<td class="px-4 py-2 text-right font-code-table">98.90%</td>
-<td class="px-4 py-2 text-right font-code-table">98.75%</td>
-<td class="px-4 py-2 text-right font-code-table">0.9882</td>
-<td class="px-4 py-2 text-right font-code-table">0.31%</td>
-<td class="px-4 py-2 text-right font-code-table">118.4s</td>
-<td class="px-4 py-2 text-right font-code-table">1.12ms</td>
-</tr>
-<!-- 3. LSTM -->
-<tr class="h-10 hover:bg-[#F8FAFC] transition-colors">
-<td class="px-4 py-2">
-<div class="flex items-center gap-2">
-<span class="font-title-md">LSTM</span>
-<span class="font-code-sm text-secondary text-[13px]">2-layer</span>
-</div>
-</td>
-<td class="px-4 py-2 text-right font-code-table">97.65%</td>
-<td class="px-4 py-2 text-right font-code-table">96.80%</td>
-<td class="px-4 py-2 text-right font-code-table">96.20%</td>
-<td class="px-4 py-2 text-right font-code-table">0.9650</td>
-<td class="px-4 py-2 text-right font-code-table">0.88%</td>
-<td class="px-4 py-2 text-right font-code-table">420.5s</td>
-<td class="px-4 py-2 text-right font-code-table">3.45ms</td>
-</tr>
-<!-- 4. Transformer -->
-<tr class="h-10 hover:bg-[#F8FAFC] transition-colors">
-<td class="px-4 py-2">
-<div class="flex items-center gap-2">
-<span class="font-title-md">Transformer</span>
-<span class="font-code-sm text-secondary text-[13px]">4-head self-attn</span>
-</div>
-</td>
-<td class="px-4 py-2 text-right font-code-table">98.15%</td>
-<td class="px-4 py-2 text-right font-code-table">97.55%</td>
-<td class="px-4 py-2 text-right font-code-table">97.10%</td>
-<td class="px-4 py-2 text-right font-code-table">0.9732</td>
-<td class="px-4 py-2 text-right font-code-table">0.65%</td>
-<td class="px-4 py-2 text-right font-code-table">640.2s</td>
-<td class="px-4 py-2 text-right font-code-table">4.20ms</td>
-</tr>
-<!-- 5. Ensemble (Production Model) -->
-<tr class="h-10 bg-[#F8FAFC] border-l-4 border-l-[#1D4ED8] hover:bg-[#F1F5F9] transition-colors">
-<td class="px-4 py-2">
-<div class="flex items-center gap-2">
-<span class="font-title-md font-semibold text-[#101828]">Ensemble</span>
-<span class="font-label-sm px-1.5 py-0.2 bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] rounded-[2px] leading-tight">Production NIDS</span>
-</div>
-</td>
-<td class="px-4 py-2 text-right font-code-table font-semibold text-[#101828]">99.42%</td>
-<td class="px-4 py-2 text-right font-code-table font-semibold text-[#101828]">99.18%</td>
-<td class="px-4 py-2 text-right font-code-table font-semibold text-[#101828]">99.65%</td>
-<td class="px-4 py-2 text-right font-code-table font-semibold text-[#101828]">0.9941</td>
-<td class="px-4 py-2 text-right font-code-table font-semibold text-[#101828]">0.24%</td>
-<td class="px-4 py-2 text-right font-code-table">581.0s</td>
-<td class="px-4 py-2 text-right font-code-table">1.42ms</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mt-3 flex items-center justify-between text-body-sm text-secondary">
-<div class="flex items-center gap-1.5">
-<svg style="width:15px;height:15px" class="nids-icon text-[#B54708]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-<span>Accuracy can hide weak performance on rare classes. See per-class results below.</span>
-</div>
-<span class="font-code-sm text-[13px] text-[#64748B]">Best scores indicated in bold figures</span>
-</div>
-</section>
-<!-- CARDS 2 & 3: Per-Class Performance and Confusion Matrix -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-<!-- CARD 2: Per-class results -->
-<section class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.03)] flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between pb-3 border-b border-[#D9DEE5] mb-4">
-<div>
-<h3 class="font-headline-sm text-[#101828]">Per-class results</h3>
-<p class="font-body-sm text-secondary">Class-conditioned precision, recall, and sample support</p>
-</div>
-<div class="relative">
-<select class="nids-select pl-2.5 pr-8 bg-white border border-[#D9DEE5] rounded-[4px] font-title-md text-[#101828] focus:border-[#1D4ED8] focus:ring-1 focus:ring-[#1D4ED8] appearance-none cursor-pointer" id="model-class-select">
-<option selected="" value="ensemble">Ensemble (active)</option>
-<option value="rf">Random Forest</option>
-<option value="xgb">XGBoost</option>
-<option value="lstm">LSTM</option>
-<option value="transformer">Transformer</option>
-</select>
-<svg style="width:16px;height:16px" class="nids-icon absolute right-2 top-2 pointer-events-none text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-</div>
-</div>
-<div class="overflow-x-auto border border-[#D9DEE5] rounded-[4px]">
-<table class="w-full border-collapse text-left font-body-sm">
-<thead>
-<tr class="h-9 bg-[#F9FAFB] border-b border-[#D9DEE5] font-label-sm text-[#475467] uppercase tracking-wider">
-<th class="px-3.5 py-1.5 font-semibold">Class</th>
-<th class="px-3.5 py-1.5 font-semibold text-right">Precision</th>
-<th class="px-3.5 py-1.5 font-semibold text-right">Recall</th>
-<th class="px-3.5 py-1.5 font-semibold text-right">F1</th>
-<th class="px-3.5 py-1.5 font-semibold text-right">Samples</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-[#D9DEE5] text-[#101828]">
-<!-- Normal -->
-<tr class="h-10 hover:bg-[#F8FAFC]">
-<td class="px-3.5 py-2 font-code-table font-semibold">Normal</td>
-<td class="px-3.5 py-2 text-right font-code-table">99.8%</td>
-<td class="px-3.5 py-2 text-right font-code-table">99.7%</td>
-<td class="px-3.5 py-2 text-right font-code-table">0.997</td>
-<td class="px-3.5 py-2 text-right font-code-table">67,343</td>
-</tr>
-<!-- DoS -->
-<tr class="h-10 hover:bg-[#F8FAFC]">
-<td class="px-3.5 py-2 font-code-table font-semibold">DoS</td>
-<td class="px-3.5 py-2 text-right font-code-table">99.4%</td>
-<td class="px-3.5 py-2 text-right font-code-table">99.6%</td>
-<td class="px-3.5 py-2 text-right font-code-table">0.995</td>
-<td class="px-3.5 py-2 text-right font-code-table">45,927</td>
-</tr>
-<!-- Probe -->
-<tr class="h-10 hover:bg-[#F8FAFC]">
-<td class="px-3.5 py-2 font-code-table font-semibold">Probe</td>
-<td class="px-3.5 py-2 text-right font-code-table">97.9%</td>
-<td class="px-3.5 py-2 text-right font-code-table">98.4%</td>
-<td class="px-3.5 py-2 text-right font-code-table">0.981</td>
-<td class="px-3.5 py-2 text-right font-code-table">11,656</td>
-</tr>
-<!-- R2L -->
-<tr class="h-10 hover:bg-[#F8FAFC]">
-<td class="px-3.5 py-2">
-<div class="flex items-center gap-2">
-<span class="font-code-table font-semibold">R2L</span>
-<span class="px-1.5 py-0.5 rounded-[3px] bg-[#F2F4F7] text-[#475467] font-label-sm leading-none border border-[#E4E7EC]">Few training samples</span>
-</div>
-</td>
-<td class="px-3.5 py-2 text-right font-code-table">93.2%</td>
-<td class="px-3.5 py-2 text-right font-code-table">89.5%</td>
-<td class="px-3.5 py-2 text-right font-code-table">0.913</td>
-<td class="px-3.5 py-2 text-right font-code-table text-[#475467]">995</td>
-</tr>
-<!-- U2R -->
-<tr class="h-10 hover:bg-[#F8FAFC]">
-<td class="px-3.5 py-2">
-<div class="flex items-center gap-2">
-<span class="font-code-table font-semibold">U2R</span>
-<span class="px-1.5 py-0.5 rounded-[3px] bg-[#F2F4F7] text-[#475467] font-label-sm leading-none border border-[#E4E7EC]">Few training samples</span>
-</div>
-</td>
-<td class="px-3.5 py-2 text-right font-code-table">88.5%</td>
-<td class="px-3.5 py-2 text-right font-code-table">81.2%</td>
-<td class="px-3.5 py-2 text-right font-code-table">0.846</td>
-<td class="px-3.5 py-2 text-right font-code-table text-[#475467]">112</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="mt-4 pt-3 border-t border-[#D9DEE5] flex items-center justify-between text-body-sm text-secondary">
-<span>Overall Support: <strong class="font-code-sm text-[#101828]">126,033 instances</strong></span>
-<span>Weighted Micro F1: <strong class="font-code-sm text-[#101828]">0.994</strong></span>
-</div>
-</section>
-<!-- CARD 3: Confusion Matrix -->
-<section class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.03)] flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between pb-3 border-b border-[#D9DEE5] mb-4">
-<div>
-<h3 class="font-headline-sm text-[#101828]">Confusion matrix (Ensemble)</h3>
-<p class="font-body-sm text-secondary">Rows: Actual class, Columns: Predicted class</p>
-</div>
-<span class="font-label-sm text-[#475467] px-2 py-0.5 bg-[#F2F4F7] rounded border border-[#E4E7EC]">Normalized Raw Counts</span>
-</div>
-<!-- 5x5 Matrix Layout with Single Hue Blue Intensity Scale -->
-<div class="nids-table-wrap">
-<div class="min-w-[420px] select-none">
-<!-- Column Header: Predicted Class Indicators -->
-<div class="grid grid-cols-6 gap-1 mb-1 text-center font-label-sm text-[#475467]">
-<div class="text-left font-semibold text-[13px] text-[#98A2B3] pt-1">ACTUAL \ PRED</div>
-<div class="font-code-sm font-semibold">Normal</div>
-<div class="font-code-sm font-semibold">DoS</div>
-<div class="font-code-sm font-semibold">Probe</div>
-<div class="font-code-sm font-semibold">R2L</div>
-<div class="font-code-sm font-semibold">U2R</div>
-</div>
-<!-- Matrix Rows -->
-<div class="flex flex-col gap-1 text-center font-code-sm">
-<!-- Row 1: Normal -->
-<div class="grid grid-cols-6 gap-1 items-center">
-<div class="text-left font-code-sm font-semibold text-[#101828] pr-2">Normal</div>
-<!-- Cell (Normal, Normal) 67,141 [Dark Blue Highest] -->
-<div class="h-10 flex items-center justify-center bg-[#1D4ED8] text-white font-semibold rounded-[3px] border-[1.5px] border-[#0F2540]">
-                      67,141
-                    </div>
-<!-- Cell (Normal, DoS) 84 -->
-<div class="h-10 flex items-center justify-center bg-[#EFF6FF] text-[#101828] rounded-[3px] border border-[#DBEAFE]">
-                      84
-                    </div>
-<!-- Cell (Normal, Probe) 92 -->
-<div class="h-10 flex items-center justify-center bg-[#EFF6FF] text-[#101828] rounded-[3px] border border-[#DBEAFE]">
-                      92
-                    </div>
-<!-- Cell (Normal, R2L) 18 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      18
-                    </div>
-<!-- Cell (Normal, U2R) 8 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      8
-                    </div>
-</div>
-<!-- Row 2: DoS -->
-<div class="grid grid-cols-6 gap-1 items-center">
-<div class="text-left font-code-sm font-semibold text-[#101828] pr-2">DoS</div>
-<!-- Cell (DoS, Normal) 112 -->
-<div class="h-10 flex items-center justify-center bg-[#EFF6FF] text-[#101828] rounded-[3px] border border-[#DBEAFE]">
-                      112
-                    </div>
-<!-- Cell (DoS, DoS) 45,743 [Mid-High Blue] -->
-<div class="h-10 flex items-center justify-center bg-[#2563EB] text-white font-semibold rounded-[3px] border-[1.5px] border-[#0F2540]">
-                      45,743
-                    </div>
-<!-- Cell (DoS, Probe) 62 -->
-<div class="h-10 flex items-center justify-center bg-[#EFF6FF] text-[#101828] rounded-[3px] border border-[#DBEAFE]">
-                      62
-                    </div>
-<!-- Cell (DoS, R2L) 6 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      6
-                    </div>
-<!-- Cell (DoS, U2R) 4 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      4
-                    </div>
-</div>
-<!-- Row 3: Probe -->
-<div class="grid grid-cols-6 gap-1 items-center">
-<div class="text-left font-code-sm font-semibold text-[#101828] pr-2">Probe</div>
-<!-- Cell (Probe, Normal) 98 -->
-<div class="h-10 flex items-center justify-center bg-[#EFF6FF] text-[#101828] rounded-[3px] border border-[#DBEAFE]">
-                      98
-                    </div>
-<!-- Cell (Probe, DoS) 64 -->
-<div class="h-10 flex items-center justify-center bg-[#EFF6FF] text-[#101828] rounded-[3px] border border-[#DBEAFE]">
-                      64
-                    </div>
-<!-- Cell (Probe, Probe) 11,470 [Mid Blue] -->
-<div class="h-10 flex items-center justify-center bg-[#60A5FA] text-white font-semibold rounded-[3px] border-[1.5px] border-[#0F2540]">
-                      11,470
-                    </div>
-<!-- Cell (Probe, R2L) 21 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      21
-                    </div>
-<!-- Cell (Probe, U2R) 3 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      3
-                    </div>
-</div>
-<!-- Row 4: R2L -->
-<div class="grid grid-cols-6 gap-1 items-center">
-<div class="text-left font-code-sm font-semibold text-[#101828] pr-2">R2L</div>
-<!-- Cell (R2L, Normal) 72 -->
-<div class="h-10 flex items-center justify-center bg-[#EFF6FF] text-[#101828] rounded-[3px] border border-[#DBEAFE]">
-                      72
-                    </div>
-<!-- Cell (R2L, DoS) 8 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      8
-                    </div>
-<!-- Cell (R2L, Probe) 14 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      14
-                    </div>
-<!-- Cell (R2L, R2L) 891 [Light-Mid Blue] -->
-<div class="h-10 flex items-center justify-center bg-[#BFDBFE] text-[#1E3A8A] font-semibold rounded-[3px] border-[1.5px] border-[#0F2540]">
-                      891
-                    </div>
-<!-- Cell (R2L, U2R) 10 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      10
-                    </div>
-</div>
-<!-- Row 5: U2R -->
-<div class="grid grid-cols-6 gap-1 items-center">
-<div class="text-left font-code-sm font-semibold text-[#101828] pr-2">U2R</div>
-<!-- Cell (U2R, Normal) 14 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      14
-                    </div>
-<!-- Cell (U2R, DoS) 1 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      1
-                    </div>
-<!-- Cell (U2R, Probe) 2 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      2
-                    </div>
-<!-- Cell (U2R, R2L) 4 -->
-<div class="h-10 flex items-center justify-center bg-[#F9FAFB] text-[#475467] rounded-[3px] border border-[#E4E7EC]">
-                      4
-                    </div>
-<!-- Cell (U2R, U2R) 91 [Light Blue] -->
-<div class="h-10 flex items-center justify-center bg-[#DBEAFE] text-[#1E3A8A] font-semibold rounded-[3px] border-[1.5px] border-[#0F2540]">
-                      91
-                    </div>
-</div>
-</div>
-</div>
-</div>
-<!-- Heatmap Gradient Scale Bar -->
-<div class="mt-4 pt-3 border-t border-[#D9DEE5]">
-<div class="flex items-center justify-between text-body-sm text-secondary mb-1.5">
-<span class="font-label-sm text-[#475467]">Volume Scale (Diagonal counts)</span>
-<span class="font-code-sm text-[13px]">0 → 70k instances</span>
-</div>
-<div class="flex h-2 w-full rounded-[2px] overflow-hidden border border-[#D9DEE5]">
-<div class="w-1/5 bg-[#EFF6FF]"></div>
-<div class="w-1/5 bg-[#DBEAFE]"></div>
-<div class="w-1/5 bg-[#93C5FD]"></div>
-<div class="w-1/5 bg-[#3B82F6]"></div>
-<div class="w-1/5 bg-[#1D4ED8]"></div>
-</div>
-<div class="flex justify-between font-code-sm text-[13px] text-[#64748B] mt-1">
-<span>0</span>
-<span>1,000</span>
-<span>10,000</span>
-<span>45,000</span>
-<span>70,000+</span>
-</div>
-</div>
-</div>
-</section>
-</div>
-<!-- CARD 4: Training Configuration (Collapsible) -->
-<section class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
-<button class="w-full flex items-center justify-between text-left group" id="btn-toggle-config" type="button">
-<div class="flex flex-col">
-<div class="flex items-center gap-2">
-<h3 class="font-headline-sm text-[#101828]">Training configuration</h3>
-<span class="font-label-sm px-1.5 py-0.2 bg-[#F2F4F7] text-[#475467] rounded-[3px] border border-[#E4E7EC]">Reproducibility Index</span>
-</div>
-<p class="font-body-sm text-secondary mt-0.5">NSL-KDD benchmark baseline parameters and pipeline hyperparameter bounds</p>
-</div>
-<div class="flex items-center gap-2 text-secondary group-hover:text-[#101828] transition-colors">
-<span class="font-label-md">Details</span>
-<svg style="width:20px;height:20px" class="nids-icon transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-</div>
-</button>
-<div class="mt-4 pt-4 border-t border-[#D9DEE5] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-3 gap-x-6" id="config-content">
-<div class="flex flex-col p-2.5 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
-<span class="font-label-sm uppercase tracking-wider text-secondary">Dataset Identifier</span>
-<span class="font-code-table text-[#101828] mt-1 font-semibold">NSL-KDD (KDDTrain+)</span>
-</div>
-<div class="flex flex-col p-2.5 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
-<span class="font-label-sm uppercase tracking-wider text-secondary">Training Records</span>
-<span class="font-code-table text-[#101828] mt-1 font-semibold">125,973 network flows</span>
-</div>
-<div class="flex flex-col p-2.5 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
-<span class="font-label-sm uppercase tracking-wider text-secondary">Validation Split</span>
-<span class="font-code-table text-[#101828] mt-1 font-semibold">20% stratified (25,195 records)</span>
-</div>
-<div class="flex flex-col p-2.5 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
-<span class="font-label-sm uppercase tracking-wider text-secondary">Class Balancing Strategy</span>
-<span class="font-code-table text-[#101828] mt-1 font-semibold">Class weights (planned)</span>
-</div>
-<div class="flex flex-col p-2.5 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
-<span class="font-label-sm uppercase tracking-wider text-secondary">Feature Normalization Scaler</span>
-<span class="font-code-table text-[#101828] mt-1 font-semibold">RobustScaler (IQR 25-75)</span>
-</div>
-<div class="flex flex-col p-2.5 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
-<span class="font-label-sm uppercase tracking-wider text-secondary">Seed &amp; Checkpoint Time</span>
-<div class="flex items-center gap-2 mt-1">
-<span class="font-code-table text-[#101828] font-semibold">seed=42</span>
-<span class="text-secondary text-[13px]">•</span>
-<span class="font-code-sm text-secondary">2026-05-14 08:30 UTC</span>
-</div>
-</div>
-</div>
-</section>
-</div>
+<div class="hidden flex-col gap-4" id="populated-view">
+  <div class="p-3.5 bg-[#EFF6FF] border border-[#BFDBFE] rounded-[6px] text-[13px] text-[#1E3A8A]" role="note">
+    <strong>Project status:</strong> None of the four planned ML/DL models are trained yet. Live network monitoring runs on the explainable rule-based engine until trained artifacts are added to <code>backend/models/</code>.
+  </div>
+
+  <section class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div>
+        <h2 class="font-headline-md text-[#101828]">Planned &amp; Trained Models</h2>
+        <p class="font-body-sm text-secondary">Click any model row to inspect its architecture and dataset details</p>
+      </div>
+      <span class="font-code-sm text-secondary bg-[#F2F4F7] px-2 py-1 rounded-[3px] border border-[#E4E7EC]" id="models-active-badge">Active engine: Rule-based</span>
+    </div>
+    <div class="overflow-x-auto border border-[#D9DEE5] rounded-[4px]">
+      <table class="w-full border-collapse text-left font-body-sm">
+        <thead>
+          <tr class="h-10 bg-[#F9FAFB] border-b border-[#D9DEE5] font-label-sm text-[#475467] uppercase tracking-wider">
+            <th class="px-4 py-2 font-semibold">Model</th>
+            <th class="px-4 py-2 font-semibold">Family</th>
+            <th class="px-4 py-2 font-semibold">Status</th>
+            <th class="px-4 py-2 font-semibold">Target Dataset</th>
+            <th class="px-4 py-2 font-semibold text-right">Accuracy</th>
+            <th class="px-4 py-2 font-semibold text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#D9DEE5] text-[#101828]" id="models-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <section class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.03)]" id="model-detail-panel">
+      <div class="flex items-center justify-between pb-3 border-b border-[#D9DEE5] mb-4">
+        <div>
+          <h3 class="font-headline-sm text-[#101828]" id="detail-model-name">Select a model</h3>
+          <p class="font-body-sm text-secondary" id="detail-model-family">—</p>
+        </div>
+        <span class="nids-badge nids-badge-medium" id="detail-model-status">—</span>
+      </div>
+      <p class="text-[13px] text-[#334155] mb-4" id="detail-model-desc">Select a model from the table above to view its planned specification.</p>
+      <div class="grid grid-cols-2 gap-3 text-[13px]">
+        <div class="p-3 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
+          <span class="text-[11px] uppercase tracking-wider text-[#64748B] block">Dataset</span>
+          <span class="font-mono font-medium text-[#101828]" id="detail-model-dataset">—</span>
+        </div>
+        <div class="p-3 rounded-[4px] bg-[#F8FAFC] border border-[#E4E7EC]">
+          <span class="text-[11px] uppercase tracking-wider text-[#64748B] block">Trained Checkpoint</span>
+          <span class="font-mono font-medium text-[#101828]" id="detail-model-trained">Not trained yet</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-surface-container-lowest border border-[#D9DEE5] rounded-[6px] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+      <div class="pb-3 border-b border-[#D9DEE5] mb-4">
+        <h3 class="font-headline-sm text-[#101828]">Datasets &amp; Trained Artifacts</h3>
+        <p class="font-body-sm text-secondary">Benchmark datasets and files present in <code>backend/models/</code></p>
+      </div>
+      <div class="space-y-3 text-[13px]" id="models-datasets-wrap"></div>
+      <div class="mt-4 pt-3 border-t border-[#E4E7EC] text-[13px]" id="models-artifacts-wrap"></div>
+    </section>
+  </div>
 </div>
 </div></main>
     </div>

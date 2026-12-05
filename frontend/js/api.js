@@ -38,7 +38,7 @@
   }
 
   function realFetch(method, path, body, isFormData) {
-    var url = getConfig().API_BASE_URL + path;
+    var url = getConfig().API_BASE_URL.replace(/\/$/, '') + path;
     var opts = { method: method, headers: authHeaders() };
     if (isFormData) {
       delete opts.headers['Content-Type'];
@@ -49,12 +49,23 @@
     return fetch(url, opts)
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (payload) {
-          if (!r.ok) return fail(payload.error || payload.message || ('HTTP ' + r.status));
+          if (!r.ok) {
+            var detail = payload.error || payload.message || r.statusText || 'Request failed';
+            if (r.status === 401 && path.indexOf('/auth/login') !== 0 && path.indexOf('/auth/otp/') !== 0 && path.indexOf('/auth/forgot-password') !== 0 && path.indexOf('/auth/validate-reset-token') !== 0 && path.indexOf('/auth/reset-password') !== 0) {
+              if (window.NidsAuth) {
+                window.NidsAuth.clearSession();
+                window.NidsAuth.setFlashToast(detail, 'info');
+                window.NidsAuth.goToLogin();
+              }
+            }
+            return fail('HTTP ' + r.status + ' at ' + url + ': ' + detail);
+          }
           return ok(payload.data !== undefined ? payload.data : payload);
         });
       })
       .catch(function (err) {
-        return fail(err && err.message ? err.message : 'Network error');
+        var msg = (err && err.message) ? err.message : 'Connection refused or network error';
+        return fail('Failed to reach ' + url + ' (' + msg + ')');
       });
   }
 
@@ -85,9 +96,115 @@
         if (filename === 'reports.json') return { reports: (m.systemData && m.systemData.reports) || [] };
         if (filename === 'tokens.json') return { tokens: [] };
         if (filename === 'sessions.json') return { sessions: [] };
+        if (filename === 'monitor.json') return defaultMonitorDoc();
         if (filename === 'system.json') return m.systemData || { sensors: [], incidents: [], rules: [], audit: [], reports: [] };
         return {};
       });
+  }
+
+  function defaultMonitorDoc() {
+    return {
+      interfaces: [
+        { name: 'Ethernet', friendly_name: 'Ethernet – Lab Monitor', ip: '192.168.1.40', state: 'Up' },
+        { name: 'eth0', friendly_name: 'Campus Border (eth0)', ip: '10.0.1.40', state: 'Up' },
+        { name: 'Loopback', friendly_name: 'Loopback (Local)', ip: '127.0.0.1', state: 'Up' },
+      ],
+      settings: {
+        interface: 'Ethernet',
+        interface_ip: '192.168.1.40',
+        mode: 'simulation',
+        pcap_file: '',
+        placement: 'mirror',
+        thresholds: {
+          new_connections_10s: 20,
+          distinct_ports_10s: 10,
+          incomplete_ratio: 70,
+          baseline_multiple: 4,
+          repeat_windows: 2,
+        },
+        baseline: {
+          status: 'Not learned',
+          learning_minutes: 5,
+          started_at: null,
+          normal_connections_10s: 3,
+          normal_bytes_per_sec: 12500,
+        },
+        retention: { flow_days: 7, alert_days: 30 },
+        known_hosts: [
+          { id: 'HOST-01', label: 'Test Source (System A)', ip: '192.168.1.10', role: 'Other', allowed_ports: '80, 443', is_monitor: false, last_seen: null, packets_seen: 0 },
+          { id: 'HOST-02', label: 'Web Server (System B)', ip: '192.168.1.20', role: 'Web server', allowed_ports: '80, 443, 22', is_monitor: false, last_seen: null, packets_seen: 0 },
+          { id: 'HOST-03', label: 'Normal User (System C)', ip: '192.168.1.30', role: 'Normal user', allowed_ports: '80, 443, 53', is_monitor: false, last_seen: null, packets_seen: 0 },
+          { id: 'HOST-04', label: 'Monitor Node (System D)', ip: '192.168.1.40', role: 'Monitor', allowed_ports: '5000', is_monitor: true, last_seen: null, packets_seen: 0 },
+        ],
+      },
+      gaps: [
+        {
+          id: 'GAP-001',
+          started_at: new Date().toISOString(),
+          ended_at: null,
+          reason: 'Initial startup',
+          expected_flow: 'Lab subnet traffic',
+          explanation: 'Monitoring starts in Stopped state until an administrator clicks Start Monitoring.',
+        },
+      ],
+    };
+  }
+
+  function normalizeAlert(a) {
+    if (!a) return a;
+    var copy = Object.assign({}, a);
+    copy.priority = copy.priority_label || (typeof copy.priority === 'string' ? copy.priority : 'Medium');
+    copy.priority_label = copy.priority;
+    copy.review_status = copy.review_status || copy.status || 'Unreviewed';
+    copy.status = copy.review_status;
+    copy.protocol = String(copy.protocol || copy.protocol_type || 'TCP').toUpperCase();
+    copy.protocol_type = copy.protocol.toLowerCase();
+    copy.detection_method = copy.detection_method || (copy.model ? 'future_ml' : 'rule');
+    copy.category = copy.category || copy.attack_type || copy.attackType || 'Suspicious activity';
+    copy.attack_type = copy.attack_type || copy.category;
+    copy.source = copy.source || 'simulation';
+    copy.evidence = copy.evidence || (copy.attack_type ? (copy.attack_type + ' pattern matched (' + (copy.rule || copy.subtype || 'rule') + ')') : 'Rule threshold exceeded');
+    copy.severity = copy.severity || (copy.priority === 'Critical' || copy.priority === 'High' ? 'High' : (copy.priority === 'Low' ? 'Low' : 'Medium'));
+    copy.times_seen = Number(copy.times_seen || 1);
+    copy.first_seen = copy.first_seen || copy.timestamp;
+    copy.last_seen = copy.last_seen || copy.timestamp;
+    return copy;
+  }
+
+  function ensureMonitorBucket(s) {
+    if (!s.monitor) {
+      var def = defaultMonitorDoc();
+      s.monitor = {
+        interfaces: def.interfaces,
+        settings: def.settings,
+        gaps: def.gaps,
+        status: {
+          state: 'stopped',
+          interface: def.settings.interface,
+          interface_ip: def.settings.interface_ip,
+          mode: 'simulation',
+          pcap_file: '',
+          started_at: null,
+          uptime_s: 0,
+          packets: 0,
+          flows: 0,
+          normal_flows: 0,
+          needs_investigation: 0,
+          suspicious_flows: 0,
+          alerts: 0,
+          dropped: 0,
+          last_heartbeat: null,
+          last_error: null,
+          source: 'simulation',
+        },
+        flows: [],
+        flowSeq: 9000,
+        alertSeq: 1,
+        tickCount: 0,
+        aConnAccum: 0,
+      };
+    }
+    return s.monitor;
   }
 
   function ensureMockState() {
@@ -111,6 +228,7 @@
       loadJson('reports.json'),
       loadJson('tokens.json'),
       loadJson('sessions.json'),
+      loadJson('monitor.json'),
     ]).then(function (parts) {
       var usersDoc = parts[0] || {};
       var alertsDoc = parts[1] || {};
@@ -122,6 +240,7 @@
       var reportsDoc = parts[7] || {};
       var tokensDoc = parts[8] || {};
       var sessionsDoc = parts[9] || {};
+      var monitorDoc = parts[10] && parts[10].settings ? parts[10] : defaultMonitorDoc();
 
       memoryStore = {
         mockOtp: usersDoc.mockOtp || '123456',
@@ -135,6 +254,35 @@
         reports: reportsDoc.reports || [],
         tokens: tokensDoc.tokens || [],
         resetTokens: {},
+        monitor: {
+          interfaces: monitorDoc.interfaces || defaultMonitorDoc().interfaces,
+          settings: monitorDoc.settings || defaultMonitorDoc().settings,
+          gaps: monitorDoc.gaps || defaultMonitorDoc().gaps,
+          status: {
+            state: 'stopped',
+            interface: (monitorDoc.settings && monitorDoc.settings.interface) || 'Ethernet',
+            interface_ip: (monitorDoc.settings && monitorDoc.settings.interface_ip) || '192.168.1.40',
+            mode: 'simulation',
+            pcap_file: '',
+            started_at: null,
+            uptime_s: 0,
+            packets: 0,
+            flows: 0,
+            normal_flows: 0,
+            needs_investigation: 0,
+            suspicious_flows: 0,
+            alerts: 0,
+            dropped: 0,
+            last_heartbeat: null,
+            last_error: null,
+            source: 'simulation',
+          },
+          flows: [],
+          flowSeq: 9000,
+          alertSeq: 1,
+          tickCount: 0,
+          aConnAccum: 0,
+        },
         settings: {
           gatewayName: 'Campus Border Gateway',
           interfaceName: 'eth0',
@@ -199,6 +347,15 @@
       users: '/admin/users',
       audit: '/admin/audit',
       settings: '/settings',
+      monitorInterfaces: '/monitor/interfaces',
+      monitorStart: '/monitor/start',
+      monitorStop: '/monitor/stop',
+      monitorStatus: '/monitor/status',
+      monitorFlows: '/monitor/flows',
+      monitorCoverage: '/monitor/coverage',
+      monitorStream: '/monitor/stream',
+      monitorSettings: '/monitor/settings',
+      monitorBaseline: '/monitor/baseline',
     },
 
     /* ── Auth & Recovery ── */
@@ -216,8 +373,8 @@
       });
     },
 
-    verifyOtp: function (tempToken, code) {
-      if (!getConfig().USE_MOCK) return realFetch('POST', '/auth/otp/verify', { tempToken: tempToken, code: code });
+    verifyOtp: function (otpSessionToken, otp) {
+      if (!getConfig().USE_MOCK) return realFetch('POST', '/auth/otp/verify', { otpSessionToken: otpSessionToken, otp: otp });
       return wait().then(ensureMockState).then(function (s) {
         if (!tempToken) return fail('Session expired. Please sign in again.');
         if (String(code || '').trim() !== String(s.mockOtp)) {
@@ -260,7 +417,7 @@
     },
 
     validateResetToken: function (token) {
-      if (!getConfig().USE_MOCK) return realFetch('GET', '/auth/reset-password/validate?token=' + encodeURIComponent(token));
+      if (!getConfig().USE_MOCK) return realFetch('POST', '/auth/validate-reset-token', { token: token });
       return wait(100).then(ensureMockState).then(function (s) {
         if (!token) return fail('Missing reset token.');
         s.resetTokens = s.resetTokens || {};
@@ -276,7 +433,7 @@
     },
 
     resetPassword: function (token, newPassword) {
-      if (!getConfig().USE_MOCK) return realFetch('POST', '/auth/reset-password', { token: token, newPassword: newPassword });
+      if (!getConfig().USE_MOCK) return realFetch('POST', '/auth/reset-password', { token: token, password: newPassword });
       return wait().then(ensureMockState).then(function (s) {
         s.resetTokens = s.resetTokens || {};
         var rec = s.resetTokens[token];
@@ -300,6 +457,11 @@
         if (!res || !res.ok) return res;
         return ok({ alertsCount: res.data.unreviewed, notificationsCount: res.data.unreviewed });
       });
+    },
+
+    getStatsTimeseries: function (range) {
+      if (!getConfig().USE_MOCK) return realFetch('GET', '/stats/timeseries?range=' + encodeURIComponent(range || '24h'));
+      return ok({ range: range || '24h', buckets: [] });
     },
 
     getAlertSummary: function (range) {
@@ -370,65 +532,34 @@
       return this.getAlertSummary(range);
     },
 
-    /* ── Alerts ── */
+    /* ── Alerts & Priority (Real API only) ── */
+    getHealth: function () {
+      return realFetch('GET', '/health');
+    },
+
+    getPrioritySummary: function () {
+      return realFetch('GET', '/priority/summary');
+    },
+
     getAlerts: function (filters) {
-      if (!getConfig().USE_MOCK) {
-        var qs = filters ? '?' + new URLSearchParams(filters).toString() : '';
-        return realFetch('GET', '/alerts' + qs);
-      }
-      return wait().then(ensureMockState).then(function (s) {
-        var list = s.alerts.slice();
-        if (filters) {
-          var fType = filters.type || filters.attackType;
-          if (fType && fType !== 'all') list = list.filter(function (a) { return a.attack_type === fType; });
-          if (filters.priority && filters.priority !== 'all') list = list.filter(function (a) { return a.priority_label === filters.priority; });
-          if (filters.status && filters.status !== 'all') list = list.filter(function (a) { return a.status === filters.status; });
-          if (filters.search) {
-            var q = filters.search.toLowerCase();
-            list = list.filter(function (a) {
-              return a.id.toLowerCase().includes(q) || a.src_ip.toLowerCase().includes(q) || a.dst_ip.toLowerCase().includes(q) || a.attack_type.toLowerCase().includes(q);
-            });
-          }
-        }
-        return ok(list);
-      });
+      var qs = filters ? '?' + new URLSearchParams(filters).toString() : '';
+      return realFetch('GET', '/alerts' + qs);
     },
 
     getAlert: function (id) {
-      if (!getConfig().USE_MOCK) return realFetch('GET', '/alerts/' + encodeURIComponent(id));
-      return wait().then(ensureMockState).then(function (s) {
-        var found = s.alerts.find(function (a) { return a.id === id; });
-        return found ? ok(Object.assign({}, found)) : fail('Alert not found.');
-      });
+      return realFetch('GET', '/alerts/' + encodeURIComponent(id));
     },
 
     getExplanation: function (alertId) {
-      if (!getConfig().USE_MOCK) return realFetch('GET', '/alerts/' + encodeURIComponent(alertId) + '/explanation');
-      return wait(120).then(ensureMockState).then(function (s) {
-        var found = s.alerts.find(function (a) { return a.id === alertId; });
-        if (!found) return fail('Alert not found.');
-        return ok({ method: found.explanation_method || 'TreeSHAP', features: found.explanation || [] });
-      });
+      return realFetch('GET', '/alerts/' + encodeURIComponent(alertId));
     },
 
-    reviewAlert: function (id, decision, reason) {
-      if (!getConfig().USE_MOCK) {
-        return realFetch('POST', '/alerts/' + encodeURIComponent(id) + '/review', { decision: decision, reason: reason })
-          .then(function (res) {
-            if (res && res.ok) dispatchAlertUpdate();
-            return res;
-          });
-      }
-      return wait().then(ensureMockState).then(function (s) {
-        var found = s.alerts.find(function (a) { return a.id === id; });
-        if (!found) return fail('Alert not found.');
-        var isConfirm = decision === 'confirm' || decision === 'Confirmed Attack' || decision === 'Confirmed';
-        found.status = isConfirm ? 'Confirmed' : 'False Positive';
-        addAuditEntry(s, isConfirm ? 'ALERT_CONFIRM' : 'ALERT_FALSE_POSITIVE', id, reason || ('Marked ' + found.status));
-        saveMockState();
-        dispatchAlertUpdate();
-        return ok(Object.assign({}, found));
-      });
+    reviewAlert: function (id, action, note) {
+      return realFetch('POST', '/alerts/' + encodeURIComponent(id) + '/review', { action: action, note: note || '' })
+        .then(function (res) {
+          if (res && res.ok) dispatchAlertUpdate();
+          return res;
+        });
     },
 
     quarantineAlert: function (id, reason) {
@@ -849,6 +980,123 @@
         saveMockState();
         return ok(s.sessions.slice());
       });
+    },
+
+    /* ── Live Network Monitoring (Real Backend Only) ── */
+    getMonitorInterfaces: function () {
+      return realFetch('GET', '/interfaces');
+    },
+
+    selectMonitorInterface: function (ifaceName) {
+      return realFetch('POST', '/monitor/interface', { interface: ifaceName }).then(function (res) {
+        if (res && res.ok) window.dispatchEvent(new CustomEvent('nids:monitor-updated', { detail: res.data }));
+        return res;
+      });
+    },
+
+    startMonitoring: function (opts) {
+      var payload = opts || {};
+      return realFetch('POST', '/monitor/start', payload).then(function (res) {
+        if (res && res.ok) window.dispatchEvent(new CustomEvent('nids:monitor-updated', { detail: res.data }));
+        return res;
+      });
+    },
+
+    stopMonitoring: function () {
+      return realFetch('POST', '/monitor/stop', {}).then(function (res) {
+        if (res && res.ok) window.dispatchEvent(new CustomEvent('nids:monitor-updated', { detail: res.data }));
+        return res;
+      });
+    },
+
+    getMonitorStatus: function () {
+      return realFetch('GET', '/monitor/status');
+    },
+
+    getMonitorCoverage: function () {
+      return realFetch('GET', '/monitor/coverage');
+    },
+
+    getMonitorFlows: function (opts) {
+      var limit = (opts && opts.limit) || 100;
+      return realFetch('GET', '/monitor/flows?limit=' + encodeURIComponent(limit));
+    },
+
+    monitorStreamUrl: function () {
+      var base = (getConfig().API_BASE_URL || '/api/v1').replace(/\/$/, '');
+      var tok = window.NidsAuth ? window.NidsAuth.getToken() : sessionStorage.getItem('nids_token');
+      return base + '/monitor/stream' + (tok ? ('?token=' + encodeURIComponent(tok)) : '');
+    },
+
+    openMonitorStream: function (handlers) {
+      var cb = handlers || {};
+      var closed = false;
+      var pollTimer = null;
+      var es = null;
+
+      function emitConn(modeLabel) {
+        if (cb.onConnectionChange) cb.onConnectionChange(modeLabel);
+      }
+
+      function startPolling() {
+        if (closed || pollTimer) return;
+        emitConn('polling');
+        var pollMs = (window.NidsConfig && window.NidsConfig.MONITOR_POLL_MS) || 2000;
+        pollTimer = setInterval(function () {
+          if (closed) return;
+          window.NidsApi.getMonitorStatus().then(function (r) {
+            if (r && r.ok && cb.onStatus) cb.onStatus(r.data);
+            else if (r && !r.ok && cb.onError) cb.onError(r.error);
+          });
+          window.NidsApi.getMonitorFlows({ limit: 100 }).then(function (r) {
+            if (r && r.ok && cb.onFlows) cb.onFlows(r.data, true);
+          });
+        }, pollMs);
+      }
+
+      if (typeof window.EventSource === 'function') {
+        try {
+          es = new EventSource(this.monitorStreamUrl());
+          es.addEventListener('open', function () { emitConn('sse'); });
+          es.addEventListener('status', function (ev) {
+            emitConn('sse');
+            try { if (cb.onStatus) cb.onStatus(JSON.parse(ev.data)); } catch (e) {}
+          });
+          es.addEventListener('flows', function (ev) {
+            try { if (cb.onFlows) cb.onFlows(JSON.parse(ev.data), false); } catch (e) {}
+          });
+          es.addEventListener('alert', function (ev) {
+            try { if (cb.onAlert) cb.onAlert(JSON.parse(ev.data)); } catch (e) {}
+          });
+          es.addEventListener('heartbeat', function (ev) {
+            try { if (cb.onHeartbeat) cb.onHeartbeat(JSON.parse(ev.data)); } catch (e) {}
+          });
+          es.onerror = function () {
+            if (es) { es.close(); es = null; }
+            startPolling();
+          };
+        } catch (e) {
+          startPolling();
+        }
+      } else {
+        startPolling();
+      }
+
+      return {
+        close: function () {
+          closed = true;
+          if (es) { es.close(); es = null; }
+          if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        },
+      };
+    },
+
+    getMonitorSettings: function () {
+      return realFetch('GET', '/monitor/settings');
+    },
+
+    saveMonitorSettings: function (patch) {
+      return realFetch('PUT', '/monitor/settings', patch);
     },
   };
 })();

@@ -33,12 +33,25 @@ Validate credentials and initiate OTP flow.
 
 **Response (200)**
 ```json
-{ "otpSessionToken": "<temp-token>", "email": "user@example.edu" }
+{
+  "otpSessionToken": "<temp-token>",
+  "email": "user@example.edu",
+  "setup": {
+    "secret": "BASE32SECRET",
+    "otpUri": "otpauth://totp/NIDS:user@example.edu?secret=BASE32SECRET&issuer=NIDS"
+  }
+}
 ```
+> `setup` is included only on first login or after an Admin resets MFA.
 
 **Response (401)**
 ```json
 { "error": "Invalid credentials" }
+```
+
+**Response (429)**
+```json
+{ "error": "Account is temporarily locked due to too many failed attempts.", "retryAfter": 900 }
 ```
 
 ---
@@ -137,7 +150,7 @@ Change the password of the currently authenticated user.
 ---
 
 ### POST /auth/otp/reenroll
-Re-enrol the authenticated user's OTP authenticator.  
+Begin re-enrolling the authenticated user's OTP authenticator (stores pending secret until confirmed).  
 **Auth required.**
 
 **Response (200)**
@@ -147,27 +160,44 @@ Re-enrol the authenticated user's OTP authenticator.
 
 ---
 
+### POST /auth/otp/reenroll/confirm
+Verify a TOTP code against the pending secret from `/auth/otp/reenroll` and activate it.  
+**Auth required.**
+
+**Request body**
+```json
+{ "otp": "123456" }
+```
+
+**Response (200)**
+```json
+{ "success": true }
+```
+
+---
+
 ### GET /auth/sessions
-List active sessions for the authenticated user.  
+List active, unexpired sessions for the authenticated user.  
 **Auth required.**
 
 **Response (200)**
 ```json
 [
-  { "id": "s1", "device": "Chrome / Windows", "lastSeen": "2026-11-27 12:00", "current": true },
-  { "id": "s2", "device": "Firefox / Android", "lastSeen": "2026-11-26 09:11", "current": false }
+  { "id": "SES-1A2B3C", "device": "Chrome / Windows", "ip": "127.0.0.1", "started": "2026-11-27T12:00:00Z", "lastActive": "2026-11-27T12:05:00Z", "current": true }
 ]
 ```
 
 ---
 
 ### POST /auth/sessions/revoke-others
-Revoke all sessions except the current one.  
+Revoke all sessions except the current one and return the remaining active sessions.  
 **Auth required.**
 
 **Response (200)**
 ```json
-{ "revoked": 2 }
+[
+  { "id": "SES-1A2B3C", "device": "Chrome / Windows", "ip": "127.0.0.1", "started": "2026-11-27T12:00:00Z", "lastActive": "2026-11-27T12:05:00Z", "current": true }
+]
 ```
 
 ---

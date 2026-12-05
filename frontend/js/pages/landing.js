@@ -11,7 +11,7 @@
       cidr: '198.51.100.0/24',
       role: 'Dual-chassis border router terminating external ISP uplinks and routing raw frames across the optical SPAN bridge.',
       proto: 'TCP 72% / UDP 21%',
-      pps: '248.6 kpps',
+      pps: 'Header Mirror',
       status: 'Ingress Active',
       statusColor: 'var(--accent-blue)',
       pos: [-7.4, 0, 12.0],
@@ -21,9 +21,9 @@
       id: 'Optical-SPAN-Tap',
       label: 'OPTICAL TAP',
       cidr: '10.24.0.10/32',
-      role: 'Out-of-band passive fiber splitter extracting 64-byte L2–L4 headers with 0.0ms inline production latency.',
+      role: 'Out-of-band passive fiber splitter extracting 64-byte L2–L4 headers with out-of-band header mirroring.',
       proto: '64B Header Mirror',
-      pps: '248.6 kpps',
+      pps: 'Header Mirror',
       status: 'SPAN Active',
       statusColor: 'var(--status-safe)',
       pos: [-3.2, 0, 7.0],
@@ -35,7 +35,7 @@
       cidr: '10.24.0.1/24',
       role: 'Central hybrid ML inference tower (Random Forest + XGBoost + LSTM + Transformer) computing live SHAP feature attributions.',
       proto: '41-Feature Vectors',
-      pps: '214.8 kpps',
+      pps: '41 Features',
       status: 'Inference Healthy',
       statusColor: 'var(--status-safe)',
       pos: [1.6, 0, 0.0],
@@ -47,7 +47,7 @@
       cidr: '10.24.12.0/24',
       role: 'Public-facing reverse-proxy and API server cluster protected by real-time SYN-backlog anomaly thresholds.',
       proto: 'HTTPS 88% / TCP 12%',
-      pps: '94.2 kpps',
+      pps: 'TCP / HTTPS',
       status: 'Monitored',
       statusColor: 'var(--status-safe)',
       pos: [-6.8, 0, 2.2],
@@ -59,7 +59,7 @@
       cidr: '10.24.20.0/24',
       role: 'Federated SSO identity server and SSH bastion rack continuously audited for brute-force & R2L intrusion bursts.',
       proto: 'LDAPS 64% / SSH 36%',
-      pps: '31.4 kpps',
+      pps: 'LDAPS / SSH',
       status: 'Monitored',
       statusColor: 'var(--status-safe)',
       pos: [7.2, 0, 4.6],
@@ -71,7 +71,7 @@
       cidr: '10.24.64.0/20',
       role: 'High-density compute rack executing academic research workloads; isolated against stealth lateral port sweeps.',
       proto: 'TCP 61% / RDMA 39%',
-      pps: '112.0 kpps',
+      pps: 'TCP / RDMA',
       status: 'Verified Baseline',
       statusColor: 'var(--status-safe)',
       pos: [7.6, 0, -5.8],
@@ -83,7 +83,7 @@
       cidr: '10.24.80.0/24',
       role: 'Encrypted dataset storage array receiving scheduled TLS 1.3 baseline replication from Subnets-HPC-A.',
       proto: 'TLS 1.3 (99%)',
-      pps: '68.5 kpps',
+      pps: 'TLS 1.3',
       status: 'Verified Baseline',
       statusColor: 'var(--status-safe)',
       pos: [-5.2, 0, -7.2],
@@ -95,7 +95,7 @@
       cidr: '10.24.99.0/28',
       role: 'Alert broker streaming prioritized severity_weight * confidence verdicts and SHAP bars to the operator console.',
       proto: 'gRPC / Syslog-TLS',
-      pps: '4.2 kpps',
+      pps: 'gRPC / Syslog',
       status: 'Console Synced',
       statusColor: 'var(--accent-blue)',
       pos: [2.2, 0, -9.8],
@@ -125,7 +125,7 @@
     },
     probe: {
       id: 'ALT-9408',
-      badge: 'ALT-9408 // Probe: Stealth Port Scan',
+      badge: 'ALT-9408 · Probe: Stealth Port Scan',
       conduitIndex: 2, // wan -> hpc
       targetNode: 'hpc',
       conduitLabel: 'WAN-Edge-01 → Subnets-HPC-A',
@@ -165,27 +165,89 @@
 
   const FLOW_DRAWER_DATA = {
     'ALT-9402': {
-      title: 'DoS: TCP SYN Flood (WAN-Edge-01 → App-Gateway-02)',
-      desc: 'Hybrid ensemble flagged 14,820 half-open SYN frames/sec with zero completing 3-way handshakes.',
+      header: 'ALT-9402 · DoS: SYN Flood',
+      badge: 'DoS',
+      badgeCls: 'badge-solid-critical',
+      src: '198.51.100.14',
+      dst: '10.24.12.10',
+      proto: 'TCP',
+      verdict: 'Attack · DoS',
+      conf: '99.4%',
+      prio: 'Critical',
+      status: 'Open',
       bars: ATTACK_SCENARIOS.syn.shapDrivers
     },
     'ALT-9408': {
-      title: 'Probe: Stealth Port Scan (WAN-Edge-01 → Subnets-HPC-A)',
-      desc: 'Sequential TCP SYN probes enumerated 1,024 destination ports within a 1.8-second sliding window.',
+      header: 'ALT-9408 · Probe: Stealth Port Scan',
+      badge: 'Probe',
+      badgeCls: 'badge-solid-warn',
+      src: '198.51.100.27',
+      dst: '10.24.64.12',
+      proto: 'TCP',
+      verdict: 'Attack · Probe',
+      conf: '96.2%',
+      prio: 'High',
+      status: 'Open',
       bars: ATTACK_SCENARIOS.probe.shapDrivers
     },
     'ALT-9415': {
-      title: 'R2L: SSH Brute-Force (WAN-Edge-01 → Auth-Directory-DB)',
-      desc: 'Repeated authentication handshakes terminated immediately after key exchange failure on port 22.',
+      header: 'ALT-9415 · R2L: SSH Brute-Force',
+      badge: 'R2L',
+      badgeCls: 'badge-solid-critical',
+      src: '198.51.100.52',
+      dst: '10.24.20.14',
+      proto: 'SSH / TCP',
+      verdict: 'Attack · R2L',
+      conf: '98.1%',
+      prio: 'High',
+      status: 'Investigating',
       bars: ATTACK_SCENARIOS.ssh.shapDrivers
     },
+    'ALT-9419': {
+      header: 'ALT-9419 · DoS: UDP Flood',
+      badge: 'DoS',
+      badgeCls: 'badge-solid-critical',
+      src: '198.51.100.41',
+      dst: '10.24.12.10',
+      proto: 'UDP',
+      verdict: 'Attack · DoS',
+      conf: '97.6%',
+      prio: 'High',
+      status: 'Open',
+      bars: ATTACK_SCENARIOS.syn.shapDrivers
+    },
     'FLW-9380': {
-      title: 'Normal Baseline (Subnets-HPC-A → Storage-Vault-01)',
-      desc: 'Authorized scheduled TLS 1.3 dataset replication matching institutional inter-arrival baseline.',
+      header: 'FLW-9380 · Normal Baseline',
+      badge: 'Normal',
+      badgeCls: 'badge-solid-safe',
+      src: '10.24.64.12',
+      dst: '10.24.80.14',
+      proto: 'TLS 1.3',
+      verdict: 'Normal',
+      conf: '99.8%',
+      prio: 'Low',
+      status: 'Cleared',
       bars: [
-        { label: 'src_bytes (48.2 KB)', val: '-0.48 Risk', pct: 86, cls: 'safe' },
-        { label: 'syn_ack_ratio (0.50)', val: '-0.31 Risk', pct: 64, cls: 'safe' },
-        { label: 'serror_rate (0.00)', val: '-0.19 Risk', pct: 42, cls: 'safe' }
+        { label: 'src_bytes', val: '-0.48 SHAP', pct: 86, cls: '' },
+        { label: 'syn_ack_ratio', val: '-0.31 SHAP', pct: 64, cls: '' },
+        { label: 'serror_rate', val: '-0.19 SHAP', pct: 42, cls: '' }
+      ]
+    },
+    'FLW-9384': {
+      header: 'FLW-9384 · Normal Baseline',
+      badge: 'Normal',
+      badgeCls: 'badge-solid-safe',
+      src: '10.24.12.10',
+      dst: '10.24.80.14',
+      proto: 'TLS 1.3',
+      verdict: 'Normal',
+      conf: '99.5%',
+      prio: 'Low',
+      status: 'Cleared',
+      bars: [
+        { label: 'src_bytes', val: '-0.44 SHAP', pct: 80, cls: '' },
+        { label: 'dst_host_srv_count', val: '-0.28 SHAP', pct: 56, cls: '' },
+        { label: 'serror_rate', val: '-0.15 SHAP', pct: 35, cls: '' }
       ]
     }
   };
@@ -200,25 +262,30 @@
     savedScrollY: 0,
     activeScene: 0,
     activeScenario: 'syn',
+    attackActive: false,
+    attackTarget: null,
     activeMlStage: 0,
     hoveredNode: null,
     selectedNode: 'core',
     loginActive: false,
     loginBoost: 0,
+    introActive: false,
     mouseX: 0,
     mouseY: 0,
     lookAt: { x: 1.0, y: 1.6, z: 2.0 },
     rafId: null
   };
 
+  let endActiveIntro = null;
+
   const SCENE_META = [
-    { zone: '01 // DIGITAL NETWORK',     status: 'PERIMETER ONLINE',   pulse: '' },
-    { zone: '02 // SERVER CLUSTERS',     status: '8 RACKS LINKED',     pulse: '' },
-    { zone: '03 // LIVE DATA STREAMS',   status: '248.6 KPPS MIRROR',  pulse: '' },
-    { zone: '04 // SUSPICIOUS ACTIVITY', status: 'ANOMALY VECTOR',     pulse: 'alert' },
-    { zone: '05 // NIDS MONITORING',     status: 'OUT-OF-BAND ISOL.',  pulse: 'alert' },
-    { zone: '06 // SHAP ML ANALYSIS',    status: '41-FEATURE TENSOR',  pulse: 'ml' },
-    { zone: '07 // PLATFORM CONSOLE',    status: 'READY TO LAUNCH',    pulse: '' }
+    { zone: 'DIGITAL NETWORK',     status: 'PERIMETER ONLINE',   pulse: '' },
+    { zone: 'SERVER CLUSTERS',     status: '8 RACKS LINKED',     pulse: '' },
+    { zone: 'LIVE DATA STREAMS',   status: 'HEADER MIRROR',      pulse: '' },
+    { zone: 'ATTACK ISOLATION',    status: 'DOME ACTIVE',        pulse: 'alert' },
+    { zone: 'NIDS ENGINE',         status: '4-MODEL SCORING',    pulse: '' },
+    { zone: 'EXPLAINABLE AI',      status: 'SHAP ATTRIBUTION',   pulse: 'ml' },
+    { zone: 'NIDS CONSOLE',        status: 'MONITORING',         pulse: '' }
   ];
 
   const stageEl = document.getElementById('spatial-stage');
@@ -244,7 +311,8 @@
 
   function initThreeCyberWorld() {
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xf9f9ff, 0.0155);
+    scene.background = new THREE.Color(0xf9f9ff);
+    scene.fog = null;
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
     camera.position.set(-7.6, 6.2, 24.5);
@@ -254,10 +322,14 @@
       alpha: true,
       powerPreference: 'high-performance'
     });
+    const isLowPower = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+    const maxDpr = isLowPower ? 1 : (window.innerWidth > 1600 ? 1.5 : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(maxDpr);
+    renderer.shadowMap.enabled = false;
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.opacity = '1';
     stageEl.appendChild(renderer.domElement);
 
     /* --- ARCHITECTURAL STUDIO LIGHTING & DEPTH SHADOWS --- */
@@ -266,7 +338,7 @@
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 0.82);
     keyLight.position.set(16, 28, 18);
-    keyLight.castShadow = true;
+    keyLight.castShadow = false;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 2;
     keyLight.shadow.camera.far = 85;
@@ -320,6 +392,19 @@
     gridMajor.material.transparent = true;
     gridMajor.material.opacity = 0.65;
     scene.add(gridMajor);
+
+    // Engineering tick marks along floor grid edges
+    const tickVerts = [];
+    for (let t = -24; t <= 24; t += 4) {
+      tickVerts.push(t, 0.01, -24.6, t, 0.01, -24.0);
+      tickVerts.push(t, 0.01, 24.0, t, 0.01, 24.6);
+      tickVerts.push(-24.6, 0.01, t, -24.0, 0.01, t);
+      tickVerts.push(24.0, 0.01, t, 24.6, 0.01, t);
+    }
+    const tickGeo = new THREE.BufferGeometry();
+    tickGeo.setAttribute('position', new THREE.Float32BufferAttribute(tickVerts, 3));
+    const tickMat = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.45 });
+    scene.add(new THREE.LineSegments(tickGeo, tickMat));
 
     // Subtle concentric range rings engraved on the floor around Core-NIDS-Engine
     [4.2, 8.6, 13.5, 19.0].forEach((radius, idx) => {
@@ -393,9 +478,9 @@
     const nodeObjects = {};
     const raycastTargets = [];
 
-    const navyMat = new THREE.MeshStandardMaterial({ color: 0x0f2540, roughness: 0.36, metalness: 0.22 });
-    const rackShellMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.35, metalness: 0.24 });
-    const slateSteelMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.38, metalness: 0.25 });
+    const navyMat = new THREE.MeshStandardMaterial({ color: 0x0f2540, roughness: 0.48, metalness: 0.18 });
+    const rackShellMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.46, metalness: 0.20 });
+    const slateSteelMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45, metalness: 0.22 });
     const plinthMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65, metalness: 0.06 });
 
     function buildServerRackTower(key, info) {
@@ -518,30 +603,28 @@
         edgeCage.position.y = 0.22 + h * 0.5;
         group.add(edgeCage);
 
-        // Precision recessed blade LED bars (clean offset past chassis face, no coplanar z-fighting)
+        // Instanced blade LED bars (1 draw call per tower)
         const bladeCount = Math.max(4, Math.floor(h / 0.48));
         const accentMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 });
+        const bladeGeo = new THREE.BoxGeometry(1.16, 0.05, 1.16);
+        const bladeInstMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 });
+        const bladeInst = new THREE.InstancedMesh(bladeGeo, bladeInstMat, bladeCount);
+        const bladeInitCol = new THREE.Color(0x38bdf8);
+        for (let b = 0; b < bladeCount; b++) bladeInst.setColorAt(b, bladeInitCol);
+        if (bladeInst.instanceColor) bladeInst.instanceColor.needsUpdate = true;
+        const bDummy = new THREE.Object3D();
         for (let b = 0; b < bladeCount; b++) {
-          const strip = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.05, 1.16), accentMat);
-          strip.position.y = 0.44 + b * ((h - 0.42) / bladeCount);
-          group.add(strip);
+          bDummy.position.set(0, 0.44 + b * ((h - 0.42) / bladeCount), 0);
+          bDummy.updateMatrix();
+          bladeInst.setMatrixAt(b, bDummy.matrix);
         }
+        bladeInst.instanceMatrix.needsUpdate = true;
+        group.add(bladeInst);
 
-        // Top optical transceiver cap + halo ring
+        // Top optical transceiver cap
         const crown = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.16, 0.68), slateSteelMat);
         crown.position.y = 0.22 + h + 0.08;
         group.add(crown);
-
-        // Isolation Shield Dome (elevated crimson wireframe containment dome when attacked)
-        const domeMat = new THREE.MeshBasicMaterial({
-          color: 0xdc2626,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.0
-        });
-        const dome = new THREE.Mesh(new THREE.SphereGeometry(1.55, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.65), domeMat);
-        dome.position.y = 0.2;
-        group.add(dome);
 
         const hitBox = new THREE.Mesh(
           new THREE.BoxGeometry(1.6, h + 0.6, 1.6),
@@ -556,10 +639,11 @@
           group,
           bodyMat,
           beaconMat: baseGlowMat,
+          bladeInst,
+          bladeCount,
           accentMat,
           edgeMat,
-          shieldDomeMat: domeMat,
-          shieldDome: dome
+
         };
       }
 
@@ -567,6 +651,202 @@
     }
 
     Object.keys(NETWORK_NODES).forEach((k) => buildServerRackTower(k, NETWORK_NODES[k]));
+
+
+    /* --- ORGANIZED DATA-CENTER DEVICE LAYER (RIGHT HALF & BACK OF FLOOR) --- */
+    const deviceGroup = new THREE.Group();
+    scene.add(deviceGroup);
+
+    const devLightMat = new THREE.MeshBasicMaterial({ color: 0x1d4ed8, transparent: true, opacity: 0.85 });
+    const devCyanMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+    const upsMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.55, metalness: 0.10 });
+    const coolingMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.50, metalness: 0.15 });
+    const trayMat = new THREE.MeshBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.68 });
+    const devEdgeMat = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.34 });
+    const firewallEdgeMat = new THREE.LineBasicMaterial({ color: 0xdc2626, transparent: true, opacity: 0.22 });
+
+    const devDummy = new THREE.Object3D();
+    const staticEdgePositions = [];
+    const firewallEdgePositions = [];
+
+    function appendBoxEdges(targetArr, geo, posX, posY, posZ) {
+      const eGeo = new THREE.EdgesGeometry(geo);
+      const posAttr = eGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        targetArr.push(
+          posAttr.getX(i) + posX,
+          posAttr.getY(i) + posY,
+          posAttr.getZ(i) + posZ
+        );
+      }
+      eGeo.dispose();
+    }
+
+    // 1. Rack Cabinets (18 devices in 2 organized rows on right side, 3-unit walkway)
+    const rackCoords = [
+      [11.5, -6.0], [11.5, -4.0], [11.5, -2.0], [11.5, 0.0], [11.5, 2.0], [11.5, 4.0], [11.5, 6.0], [11.5, 8.0],
+      [14.5, -6.0], [14.5, -4.0], [14.5, -2.0], [14.5, 0.0], [14.5, 2.0], [14.5, 4.0], [14.5, 6.0], [14.5, 8.0],
+      [8.5, -10.0], [10.5, -10.0]
+    ];
+    const dcRackGeo = new THREE.BoxGeometry(0.95, 2.1, 0.95);
+    const dcRackInst = new THREE.InstancedMesh(dcRackGeo, navyMat, rackCoords.length);
+    const dcRackStripGeo = new THREE.BoxGeometry(0.98, 0.045, 0.98);
+    const dcRackStripInst = new THREE.InstancedMesh(dcRackStripGeo, devLightMat, rackCoords.length * 3);
+    rackCoords.forEach(([rx, rz], i) => {
+      devDummy.position.set(rx, 1.05, rz);
+      devDummy.scale.set(1, 1, 1);
+      devDummy.updateMatrix();
+      dcRackInst.setMatrixAt(i, devDummy.matrix);
+      appendBoxEdges(staticEdgePositions, dcRackGeo, rx, 1.05, rz);
+      for (let s = 0; s < 3; s++) {
+        devDummy.position.set(rx, 0.45 + s * 0.62, rz);
+        devDummy.updateMatrix();
+        dcRackStripInst.setMatrixAt(i * 3 + s, devDummy.matrix);
+      }
+    });
+    dcRackInst.instanceMatrix.needsUpdate = true;
+    dcRackStripInst.instanceMatrix.needsUpdate = true;
+    dcRackInst.matrixAutoUpdate = false;
+    dcRackStripInst.matrixAutoUpdate = false;
+    deviceGroup.add(dcRackInst, dcRackStripInst);
+
+    // 2. Core Switches (8 devices: short, wide, flat in slate #334155 with cyan port lights)
+    const switchCoords = [
+      [9.6, -1.0], [9.6, 1.5], [9.6, 7.5], [13.0, -8.2],
+      [13.0, 9.8], [6.0, -11.5], [13.0, 0.0], [13.0, 4.0]
+    ];
+    const swGeo = new THREE.BoxGeometry(1.8, 0.25, 0.9);
+    const swInst = new THREE.InstancedMesh(swGeo, slateSteelMat, switchCoords.length);
+    const swPortGeo = new THREE.BoxGeometry(0.08, 0.05, 0.05);
+    const swPortInst = new THREE.InstancedMesh(swPortGeo, devCyanMat, switchCoords.length * 6);
+    switchCoords.forEach(([sx, sz], i) => {
+      devDummy.position.set(sx, 0.125, sz);
+      devDummy.updateMatrix();
+      swInst.setMatrixAt(i, devDummy.matrix);
+      appendBoxEdges(staticEdgePositions, swGeo, sx, 0.125, sz);
+      for (let p = 0; p < 6; p++) {
+        devDummy.position.set(sx - 0.65 + p * 0.26, 0.16, sz + 0.46);
+        devDummy.updateMatrix();
+        swPortInst.setMatrixAt(i * 6 + p, devDummy.matrix);
+      }
+    });
+    swInst.instanceMatrix.needsUpdate = true;
+    swPortInst.instanceMatrix.needsUpdate = true;
+    swInst.matrixAutoUpdate = false;
+    swPortInst.matrixAutoUpdate = false;
+    deviceGroup.add(swInst, swPortInst);
+
+    // 3. Firewalls (6 devices toward right perimeter with faint red-tinted edge)
+    const fwCoords = [
+      [17.2, -4.0], [17.2, -2.0], [17.2, 0.0], [17.2, 2.0], [17.2, 4.0], [17.2, 6.0]
+    ];
+    const fwGeo = new THREE.BoxGeometry(1.0, 1.45, 0.9);
+    const fwInst = new THREE.InstancedMesh(fwGeo, navyMat, fwCoords.length);
+    fwCoords.forEach(([fx, fz], i) => {
+      devDummy.position.set(fx, 0.725, fz);
+      devDummy.updateMatrix();
+      fwInst.setMatrixAt(i, devDummy.matrix);
+      appendBoxEdges(firewallEdgePositions, fwGeo, fx, 0.725, fz);
+    });
+    fwInst.instanceMatrix.needsUpdate = true;
+    fwInst.matrixAutoUpdate = false;
+    deviceGroup.add(fwInst);
+
+    // 4. Routers (6 devices: flat boxes + small antenna cylinder + blue edge light)
+    const routerCoords = [
+      [10.0, 10.2], [12.0, 10.2], [14.0, 10.2], [16.0, 10.2], [17.2, -6.5], [17.2, 8.2]
+    ];
+    const rtrGeo = new THREE.BoxGeometry(1.1, 0.28, 0.8);
+    const rtrInst = new THREE.InstancedMesh(rtrGeo, rackShellMat, routerCoords.length);
+    const rtrAntGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.42, 8);
+    const rtrAntInst = new THREE.InstancedMesh(rtrAntGeo, slateSteelMat, routerCoords.length);
+    const rtrLightGeo = new THREE.BoxGeometry(1.12, 0.04, 0.05);
+    const rtrLightInst = new THREE.InstancedMesh(rtrLightGeo, devLightMat, routerCoords.length);
+    routerCoords.forEach(([rx, rz], i) => {
+      devDummy.position.set(rx, 0.14, rz);
+      devDummy.updateMatrix();
+      rtrInst.setMatrixAt(i, devDummy.matrix);
+      appendBoxEdges(staticEdgePositions, rtrGeo, rx, 0.14, rz);
+
+      devDummy.position.set(rx + 0.36, 0.49, rz - 0.22);
+      devDummy.updateMatrix();
+      rtrAntInst.setMatrixAt(i, devDummy.matrix);
+
+      devDummy.position.set(rx, 0.18, rz + 0.41);
+      devDummy.updateMatrix();
+      rtrLightInst.setMatrixAt(i, devDummy.matrix);
+    });
+    rtrInst.instanceMatrix.needsUpdate = true;
+    rtrAntInst.instanceMatrix.needsUpdate = true;
+    rtrLightInst.instanceMatrix.needsUpdate = true;
+    rtrInst.matrixAutoUpdate = false;
+    rtrAntInst.matrixAutoUpdate = false;
+    rtrLightInst.matrixAutoUpdate = false;
+    deviceGroup.add(rtrInst, rtrAntInst, rtrLightInst);
+
+    // 5. UPS & Battery Cabinets (6 devices at back row)
+    const upsCoords = [
+      [7.5, -13.0], [9.8, -13.0], [12.1, -13.0], [14.4, -13.0], [16.7, -13.0], [-9.2, -11.5]
+    ];
+    const upsGeo = new THREE.BoxGeometry(1.5, 0.85, 0.95);
+    const upsInst = new THREE.InstancedMesh(upsGeo, upsMat, upsCoords.length);
+    upsCoords.forEach(([ux, uz], i) => {
+      devDummy.position.set(ux, 0.425, uz);
+      devDummy.updateMatrix();
+      upsInst.setMatrixAt(i, devDummy.matrix);
+      appendBoxEdges(staticEdgePositions, upsGeo, ux, 0.425, uz);
+    });
+    upsInst.instanceMatrix.needsUpdate = true;
+    upsInst.matrixAutoUpdate = false;
+    deviceGroup.add(upsInst);
+
+    // 6. Cooling Units (4 low units along far-right edge)
+    const coolCoords = [
+      [19.2, -5.0], [19.2, -1.0], [19.2, 3.0], [19.2, 7.0]
+    ];
+    const coolGeo = new THREE.BoxGeometry(1.2, 1.15, 1.2);
+    const coolInst = new THREE.InstancedMesh(coolGeo, coolingMat, coolCoords.length);
+    coolCoords.forEach(([cx, cz], i) => {
+      devDummy.position.set(cx, 0.575, cz);
+      devDummy.updateMatrix();
+      coolInst.setMatrixAt(i, devDummy.matrix);
+      appendBoxEdges(staticEdgePositions, coolGeo, cx, 0.575, cz);
+    });
+    coolInst.instanceMatrix.needsUpdate = true;
+    coolInst.matrixAutoUpdate = false;
+    deviceGroup.add(coolInst);
+
+    // 7. Overhead Cable Trays connecting rack rows
+    const trayZGeo = new THREE.BoxGeometry(0.45, 0.08, 15.0);
+    const trayZInst = new THREE.InstancedMesh(trayZGeo, trayMat, 2);
+    [11.5, 14.5].forEach((tx, i) => {
+      devDummy.position.set(tx, 2.38, 1.0);
+      devDummy.updateMatrix();
+      trayZInst.setMatrixAt(i, devDummy.matrix);
+    });
+    trayZInst.instanceMatrix.needsUpdate = true;
+    trayZInst.matrixAutoUpdate = false;
+    deviceGroup.add(trayZInst);
+
+    const trayXGeo = new THREE.BoxGeometry(4.2, 0.08, 0.45);
+    const trayXInst = new THREE.InstancedMesh(trayXGeo, trayMat, 2);
+    [-2.0, 4.0].forEach((tz, i) => {
+      devDummy.position.set(13.0, 2.38, tz);
+      devDummy.updateMatrix();
+      trayXInst.setMatrixAt(i, devDummy.matrix);
+    });
+    trayXInst.instanceMatrix.needsUpdate = true;
+    trayXInst.matrixAutoUpdate = false;
+    deviceGroup.add(trayXInst);
+
+    // Single merged LineSegments for all static device outlines + 1 for firewall edges
+    const staticEdgesGeo = new THREE.BufferGeometry();
+    staticEdgesGeo.setAttribute('position', new THREE.Float32BufferAttribute(staticEdgePositions, 3));
+    deviceGroup.add(new THREE.LineSegments(staticEdgesGeo, devEdgeMat));
+
+    const fwEdgesGeo = new THREE.BufferGeometry();
+    fwEdgesGeo.setAttribute('position', new THREE.Float32BufferAttribute(firewallEdgePositions, 3));
+    deviceGroup.add(new THREE.LineSegments(fwEdgesGeo, firewallEdgeMat));
 
     /* --- CUSTOM GLSL FIBER-OPTIC PATHWAYS & ELEVATED NETWORK BRIDGES --- */
     const sharedUniforms = {
@@ -596,17 +876,17 @@
       const curve = new THREE.CatmullRomCurve3([pA, mid, pB]);
 
       // Architectural translucent outer conduit sleeve
-      const sleeveGeo = new THREE.TubeGeometry(curve, 52, rt.radius * 1.9, 8, false);
+      const sleeveGeo = new THREE.TubeGeometry(curve, 48, rt.radius * 1.55, 8, false);
       const sleeveMat = new THREE.MeshBasicMaterial({
         color: 0xcbd5e1,
         transparent: true,
-        opacity: 0.34,
+        opacity: 0.24,
         wireframe: false
       });
       scene.add(new THREE.Mesh(sleeveGeo, sleeveMat));
 
       // Inner GLSL animated fiber signal rail
-      const railGeo = new THREE.TubeGeometry(curve, 52, rt.radius, 8, false);
+      const railGeo = new THREE.TubeGeometry(curve, 48, rt.radius * 0.85, 8, false);
       const railMat = new THREE.ShaderMaterial({
         transparent: true,
         uniforms: {
@@ -657,28 +937,35 @@
       const mesh = new THREE.Mesh(railGeo, railMat);
       scene.add(mesh);
 
-      return { mesh, curve, nodes: [rt.from, rt.to] };
+      const spacedPoints = curve.getSpacedPoints(128);
+      return { mesh, curve, spacedPoints, nodes: [rt.from, rt.to] };
     });
 
-    /* --- 140 INSTANCED DIRECTIONAL DATA PACKET CAPSULES ON NETWORK ROUTES --- */
+    /* --- 140 INSTANCED DIRECTIONAL DATA PACKET CAPSULES + TRAILS --- */
     const PACKETS_PER_ROUTE = 14;
     const totalPackets = conduits.length * PACKETS_PER_ROUTE;
-    const pktGeo = new THREE.BoxGeometry(0.11, 0.11, 0.32);
+    const pktGeo = new THREE.BoxGeometry(0.08, 0.08, 0.24);
     const pktMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const pktMesh = new THREE.InstancedMesh(pktGeo, pktMat, totalPackets);
     pktMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+    const trailGeo = new THREE.BoxGeometry(0.045, 0.045, 0.26);
+    const trailMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 });
+    const trailMesh = new THREE.InstancedMesh(trailGeo, trailMat, totalPackets);
+    trailMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
     const pktData = [];
     for (let r = 0; r < conduits.length; r++) {
       for (let p = 0; p < PACKETS_PER_ROUTE; p++) {
         pktData.push({
           routeIdx: r,
-          offset: p / PACKETS_PER_ROUTE,
+          t: p / PACKETS_PER_ROUTE,
           speed: 0.16 + (p % 3) * 0.035
         });
       }
     }
     scene.add(pktMesh);
+    scene.add(trailMesh);
 
     const cHealthyBlue = new THREE.Color(0x1d4ed8);
     const cHealthyCyan = new THREE.Color(0x38bdf8);
@@ -725,50 +1012,160 @@
     scanPlane.position.set(0, 2.8, 2.5);
     scene.add(scanPlane);
 
-    /* --- INTELLIGENT ANALYSIS: 4 FROSTED SLATES + 3D SHAP ATTRIBUTION BARS (z = -9..-16) --- */
+    /* --- SHARED RED ISOLATION DOME (CREATED ONCE, HIDDEN BY DEFAULT) --- */
+    const isoDomeGroup = new THREE.Group();
+    isoDomeGroup.visible = false;
+    scene.add(isoDomeGroup);
+
+    const isoUnitSphereGeo = new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2);
+    const isoShellMat = new THREE.MeshBasicMaterial({
+      color: 0xdc2626,
+      transparent: true,
+      opacity: 0.0,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const isoShellMesh = new THREE.Mesh(isoUnitSphereGeo, isoShellMat);
+
+    const isoWireMat = new THREE.MeshBasicMaterial({
+      color: 0xdc2626,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.0
+    });
+    const isoWireMesh = new THREE.Mesh(isoUnitSphereGeo, isoWireMat);
+
+    const isoBaseGeo = new THREE.RingGeometry(0.95, 1.02, 64);
+    const isoBaseMat = new THREE.MeshBasicMaterial({
+      color: 0xdc2626,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.0
+    });
+    const isoBaseRing = new THREE.Mesh(isoBaseGeo, isoBaseMat);
+    isoBaseRing.rotation.x = -Math.PI / 2;
+    isoBaseRing.position.y = 0.025;
+
+    const isoScanMat = new THREE.MeshBasicMaterial({
+      color: 0xdc2626,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.0
+    });
+    const isoScanRing = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.022, 10, 64), isoScanMat);
+    isoScanRing.rotation.x = Math.PI / 2;
+    isoScanRing.position.y = 0.2;
+
+    isoDomeGroup.add(isoShellMesh, isoWireMesh, isoBaseRing, isoScanRing);
+    let isoCurrentOpacity = 0.0;
+    let isoActiveRadius = 4.0;
+
+    /* --- MOVING 3D NETWORK-OPERATIONS STRIP (z = -11.5, SOLID & OPAQUE) --- */
     const mlGroup = new THREE.Group();
     mlGroup.position.set(1.6, 0.0, -11.5);
     scene.add(mlGroup);
 
-    const mlSlates = [];
-    for (let i = 0; i < 4; i++) {
-      const sGeo = new THREE.BoxGeometry(4.4, 2.7, 0.07);
-      const sMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.78,
-        roughness: 0.22
-      });
-      const slate = new THREE.Mesh(sGeo, sMat);
-      slate.position.set((i - 1.5) * 0.65, 2.1 + (1.5 - i) * 0.18, 2.5 - i * 1.75);
-      const edgesMat = new THREE.LineBasicMaterial({ color: 0x1d4ed8 });
-      slate.add(new THREE.LineSegments(new THREE.EdgesGeometry(sGeo), edgesMat));
-      mlGroup.add(slate);
-      mlSlates.push({ slate, sMat, edgesMat });
-    }
+    const OPS_MOD_COUNT = 7;
+    const opsModGeo = new THREE.BoxGeometry(0.62, 1.1, 0.62);
+    const opsModInst = new THREE.InstancedMesh(opsModGeo, navyMat, OPS_MOD_COUNT);
+    const opsLedGeo = new THREE.BoxGeometry(0.42, 0.06, 0.65);
+    const opsLedMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const opsLedInst = new THREE.InstancedMesh(opsLedGeo, opsLedMat, OPS_MOD_COUNT);
 
-    // 5 Dynamic 3D SHAP Feature Columns rising behind ML Slates
-    const shap3DBars = [];
-    for (let b = 0; b < 5; b++) {
-      const barGeo = new THREE.BoxGeometry(0.46, 1.0, 0.46);
-      const barMat = new THREE.MeshStandardMaterial({
-        color: b < 3 ? 0xdc2626 : 0x1d4ed8,
-        transparent: true,
-        opacity: 0.85,
-        roughness: 0.3
-      });
-      const bar = new THREE.Mesh(barGeo, barMat);
-      bar.position.set((b - 2) * 0.92, 0.5, -5.2);
-      mlGroup.add(bar);
-      shap3DBars.push({ mesh: bar, mat: barMat, targetScaleY: 2.2 - b * 0.28 });
+    const opsDummy = new THREE.Object3D();
+    const opsEdgeVerts = [];
+    const opsModBoxEdges = new THREE.EdgesGeometry(opsModGeo);
+    const opsModPosAttr = opsModBoxEdges.attributes.position;
+    const opsCurves = [];
+
+    for (let m = 0; m < OPS_MOD_COUNT; m++) {
+      const mx = (m - (OPS_MOD_COUNT - 1) * 0.5) * 1.15;
+      opsDummy.position.set(mx, 0.55, 0);
+      opsDummy.scale.set(1, 1, 1);
+      opsDummy.updateMatrix();
+      opsModInst.setMatrixAt(m, opsDummy.matrix);
+
+      opsDummy.position.set(mx, 0.92, 0);
+      opsDummy.updateMatrix();
+      opsLedInst.setMatrixAt(m, opsDummy.matrix);
+      opsLedInst.setColorAt(m, cHealthyBlue);
+
+      for (let v = 0; v < opsModPosAttr.count; v++) {
+        opsEdgeVerts.push(
+          opsModPosAttr.getX(v) + mx,
+          opsModPosAttr.getY(v) + 0.55,
+          opsModPosAttr.getZ(v)
+        );
+      }
+
+      if (m < OPS_MOD_COUNT - 1) {
+        const nextMx = (m + 1 - (OPS_MOD_COUNT - 1) * 0.5) * 1.15;
+        const cCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(mx, 1.15, 0),
+          new THREE.Vector3((mx + nextMx) * 0.5, 1.55, 0),
+          new THREE.Vector3(nextMx, 1.15, 0)
+        ]);
+        const cPts = cCurve.getSpacedPoints(32);
+        opsCurves.push(cPts);
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(cPts);
+        mlGroup.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 })));
+      }
     }
+    opsModBoxEdges.dispose();
+    opsModInst.instanceMatrix.needsUpdate = true;
+    opsLedInst.instanceMatrix.needsUpdate = true;
+    if (opsLedInst.instanceColor) opsLedInst.instanceColor.needsUpdate = true;
+
+    const opsEdgeGeo = new THREE.BufferGeometry();
+    opsEdgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(opsEdgeVerts, 3));
+    mlGroup.add(new THREE.LineSegments(opsEdgeGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 })));
+    mlGroup.add(opsModInst, opsLedInst);
+
+    const OPS_PKT_COUNT = opsCurves.length * 3;
+    const opsPktGeo = new THREE.BoxGeometry(0.08, 0.08, 0.22);
+    const opsPktMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const opsPktInst = new THREE.InstancedMesh(opsPktGeo, opsPktMat, OPS_PKT_COUNT);
+    opsPktInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    const opsPktData = [];
+    for (let cIdx = 0; cIdx < opsCurves.length; cIdx++) {
+      for (let p = 0; p < 3; p++) {
+        opsPktData.push({ curveIdx: cIdx, t: p / 3, speed: 0.32 });
+      }
+    }
+    mlGroup.add(opsPktInst);
+
+    const opsScanGeo = new THREE.BoxGeometry(0.08, 1.4, 1.2);
+    const opsScanMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 });
+    const opsScanBar = new THREE.Mesh(opsScanGeo, opsScanMat);
+    opsScanBar.position.set(0, 0.7, 0);
+    mlGroup.add(opsScanBar);
+
+    // Soft outward cyan scan sweep ring on the floor around Core-NIDS-Engine
+    const floorSweepGeo = new THREE.RingGeometry(0.92, 1.0, 64);
+    const floorSweepMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.0
+    });
+    const floorSweepRing = new THREE.Mesh(floorSweepGeo, floorSweepMat);
+    floorSweepRing.rotation.x = -Math.PI / 2;
+    floorSweepRing.position.set(1.6, 0.03, 0.0);
+    scene.add(floorSweepRing);
+
+    /* --- ENTRY SHIELD INTRO (PLAYS ONCE PER SESSION) --- */
+    const entryIntro = createEntryShieldIntro(scene, camera, nodeObjects);
 
     /* --- RAYCASTING FOR HOVER & CLICK ON ANY SERVER RACK OR CORE --- */
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
 
+    let pointerClientX = 0;
+    let pointerClientY = 0;
+    let pointerNeedsPick = false;
+
     function handlePointer(clientX, clientY, isClick) {
-      if (state.loginActive) return;
+      if (state.loginActive || state.introActive || state.activeScene === 6) return;
       pointer.x = (clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
@@ -796,53 +1193,128 @@
     window.addEventListener('pointermove', (e) => {
       state.mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
       state.mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-      handlePointer(e.clientX, e.clientY, false);
+      pointerClientX = e.clientX;
+      pointerClientY = e.clientY;
+      pointerNeedsPick = true;
     }, { passive: true });
 
     stageEl.addEventListener('click', (e) => {
       handlePointer(e.clientX, e.clientY, true);
     });
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+    function updateRendererViewport() {
+      const w = window.innerWidth || document.documentElement.clientWidth;
+      const h = window.innerHeight || document.documentElement.clientHeight;
+      if (!w || !h) return;
+      const lowPower = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+      const targetDpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      camera.aspect = w / Math.max(1, h);
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+      renderer.setPixelRatio(targetDpr);
+      renderer.setSize(w, h, false);
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+    }
 
-    /* --- 60FPS CINEMATIC RENDER LOOP --- */
+    let resizeRaf1 = null;
+    let resizeRaf2 = null;
+    function scheduleViewportUpdate() {
+      if (resizeRaf1) cancelAnimationFrame(resizeRaf1);
+      if (resizeRaf2) cancelAnimationFrame(resizeRaf2);
+      resizeRaf1 = requestAnimationFrame(() => {
+        updateRendererViewport();
+        resizeRaf2 = requestAnimationFrame(updateRendererViewport);
+      });
+    }
+
+    window.addEventListener('resize', scheduleViewportUpdate, { passive: true });
+    document.addEventListener('fullscreenchange', scheduleViewportUpdate);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleViewportUpdate, { passive: true });
+    }
+    if ('ResizeObserver' in window) {
+      const stageResizeObs = new ResizeObserver(scheduleViewportUpdate);
+      stageResizeObs.observe(stageEl);
+    }
+
+    /* --- 60FPS CINEMATIC RENDER LOOP (PAUSED WHEN HIDDEN OR OFF-SCREEN) --- */
     let isTabVisible = !document.hidden;
+
+    const depthEl = document.getElementById('hud-depth');
+    let lastDepthLabel = '';
+
+    const targetPos = new THREE.Vector3();
+    const targetLook = new THREE.Vector3();
+    const loginTargetPos = new THREE.Vector3(1.6, 2.55, 4.4);
+    const loginTargetLook = new THREE.Vector3(1.6, 2.55, -8.0);
+    const towerScaleVec = new THREE.Vector3(1, 1, 1);
+    const trailObj = new THREE.Object3D();
+    const tempBladeColor = new THREE.Color();
+    const routeThreatCache = new Array(conduits.length).fill(null);
+
+    for (let i = 0; i < pktData.length; i++) {
+      const rIdx = pktData[i].routeIdx;
+      const col = rIdx % 2 === 0 ? cHealthyCyan : cHealthyBlue;
+      pktMesh.setColorAt(i, col);
+      trailMesh.setColorAt(i, col);
+    }
+    if (pktMesh.instanceColor) pktMesh.instanceColor.needsUpdate = true;
+    if (trailMesh.instanceColor) trailMesh.instanceColor.needsUpdate = true;
+
+    function syncLoopState() {
+      if (isTabVisible) {
+        if (!state.rafId) {
+          prevTime = performance.now();
+          state.rafId = requestAnimationFrame(animate);
+        }
+      } else if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+    }
+
     document.addEventListener('visibilitychange', () => {
       isTabVisible = !document.hidden;
+      syncLoopState();
     });
 
     let prevTime = performance.now();
     function animate(now) {
-      state.rafId = requestAnimationFrame(animate);
       if (!isTabVisible) {
-        prevTime = now;
+        state.rafId = null;
         return;
       }
+      state.rafId = requestAnimationFrame(animate);
 
-      const dt = Math.min((now - prevTime) / 1000, 0.05);
+      const dt = Math.max(0, Math.min((now - prevTime) / 1000, 0.05));
       prevTime = now;
+
+      updateScrollProgress();
+
+      if (pointerNeedsPick) {
+        pointerNeedsPick = false;
+        handlePointer(pointerClientX, pointerClientY, false);
+      }
 
       if (!prefersReducedMotion) {
         sharedUniforms.uTime.value += dt;
       }
 
-      // Login portal zoom acceleration into Core-NIDS-Engine aperture
+      if (entryIntro && state.introActive) {
+        entryIntro.update(dt);
+      }
+
       state.loginBoost += ((state.loginActive ? 2.9 : 1.0) - state.loginBoost) * 0.09;
       sharedUniforms.uSpeedBoost.value = state.loginBoost;
 
-      let targetPos, targetLook;
       if (state.loginActive) {
-        targetPos = new THREE.Vector3(1.6, 2.55, 4.4);
-        targetLook = new THREE.Vector3(1.6, 2.55, -8.0);
+        targetPos.copy(loginTargetPos);
+        targetLook.copy(loginTargetLook);
       } else {
         const t = Math.max(0, Math.min(1, state.scrollT));
-        targetPos = cameraSpline.getPointAt(t);
-        targetLook = lookAtSpline.getPointAt(t);
-        if (!prefersReducedMotion) {
+        cameraSpline.getPointAt(t, targetPos);
+        lookAtSpline.getPointAt(t, targetLook);
+        if (!prefersReducedMotion && !state.introActive) {
           targetPos.x += state.mouseX * 0.55 + Math.sin(now * 0.00035) * 0.25;
           targetPos.y += -state.mouseY * 0.32 + Math.cos(now * 0.0004) * 0.14;
         }
@@ -855,14 +1327,15 @@
       state.lookAt.z += (targetLook.z - state.lookAt.z) * damp;
       camera.lookAt(state.lookAt.x, state.lookAt.y, state.lookAt.z);
 
-      // Update Depth Telemetry HUD
-      const zVal = camera.position.z;
-      const depthEl = document.getElementById('hud-depth');
       if (depthEl) {
-        depthEl.textContent = `DEPTH Z${zVal >= 0 ? '+' : ''}${zVal.toFixed(1)}`;
+        const zStr = camera.position.z.toFixed(1);
+        const nextLabel = `DEPTH Z${camera.position.z >= 0 ? '+' : ''}${zStr}`;
+        if (nextLabel !== lastDepthLabel) {
+          lastDepthLabel = nextLabel;
+          depthEl.textContent = nextLabel;
+        }
       }
 
-      // Core-NIDS Gimbal Rings & Crystalline Tensor Motion
       const coreObj = nodeObjects.core;
       if (coreObj && !prefersReducedMotion) {
         coreObj.coreCrystal.rotation.y += dt * 0.55;
@@ -872,105 +1345,253 @@
         coreObj.gimbals[2].rotation.y -= dt * 0.32;
       }
 
-      // Ambient data dust drift
-      if (!prefersReducedMotion) {
-        for (let i = 0; i < dustBase.length; i++) {
-          const d = dustBase[i];
-          skyDummy.position.set(
-            d.x,
-            d.y + Math.sin(now * 0.001 * d.speed + d.phase) * 0.28,
-            d.z
-          );
-          skyDummy.scale.set(1, 1, 1);
-          skyDummy.updateMatrix();
-          dustMesh.setMatrixAt(i, skyDummy.matrix);
+      const inSc4 = state.activeScene === 3;
+      const nonCoreKeys = ['wan', 'tap', 'app', 'auth', 'hpc', 'vault', 'soc'];
+      const coreNodePos = NETWORK_NODES.core.pos;
+      let activeTargetKey = null;
+      if (inSc4) {
+        if (state.attackActive && state.attackTarget) {
+          activeTargetKey = state.attackTarget;
+        } else {
+          let nearestKey = 'wan';
+          let bestCamDist = Infinity;
+          for (let ci = 0; ci < nonCoreKeys.length; ci++) {
+            const cKey = nonCoreKeys[ci];
+            const cPos = NETWORK_NODES[cKey].pos;
+            const dx = camera.position.x - cPos[0];
+            const dy = camera.position.y;
+            const dz = camera.position.z - cPos[2];
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < bestCamDist) {
+              bestCamDist = d2;
+              nearestKey = cKey;
+            }
+          }
+          const nearPos = NETWORK_NODES[nearestKey].pos;
+          const mirX = 2 * coreNodePos[0] - nearPos[0];
+          const mirZ = 2 * coreNodePos[2] - nearPos[2];
+          let bestOppDist = Infinity;
+          for (let ci = 0; ci < nonCoreKeys.length; ci++) {
+            const cKey = nonCoreKeys[ci];
+            const cPos = NETWORK_NODES[cKey].pos;
+            const dx = mirX - cPos[0];
+            const dz = mirZ - cPos[2];
+            const d2 = dx * dx + dz * dz;
+            if (d2 < bestOppDist) {
+              bestOppDist = d2;
+              activeTargetKey = cKey;
+            }
+          }
         }
-        dustMesh.instanceMatrix.needsUpdate = true;
+      }
+      const isIsolation = Boolean(inSc4 && activeTargetKey);
+      const threatTarget = isIsolation ? 1.0 : 0.0;
+      const fadeAlpha = 0.06;
+      sharedUniforms.uThreatMix.value += (threatTarget - sharedUniforms.uThreatMix.value) * fadeAlpha;
+
+      // Update shared red dome position, radius, and 0.06 opacity lerp
+      if (isIsolation && activeTargetKey) {
+        const tInfo = NETWORK_NODES[activeTargetKey];
+        const tw = 1.12;
+        const th = tInfo.height;
+        const targetRadius = Math.sqrt((tw * 0.5) * (tw * 0.5) + (tw * 0.5) * (tw * 0.5) + (th + 0.5) * (th + 0.5)) + 0.6;
+        if (!isoDomeGroup.visible) {
+          isoDomeGroup.position.set(tInfo.pos[0], 0, tInfo.pos[2]);
+          isoActiveRadius = targetRadius;
+        } else {
+          isoDomeGroup.position.x += (tInfo.pos[0] - isoDomeGroup.position.x) * 0.12;
+          isoDomeGroup.position.z += (tInfo.pos[2] - isoDomeGroup.position.z) * 0.12;
+          isoActiveRadius += (targetRadius - isoActiveRadius) * 0.12;
+        }
+        isoShellMesh.scale.set(isoActiveRadius, isoActiveRadius, isoActiveRadius);
+        isoWireMesh.scale.set(isoActiveRadius + 0.015, isoActiveRadius + 0.015, isoActiveRadius + 0.015);
+        isoBaseRing.scale.set(isoActiveRadius, isoActiveRadius, 1);
       }
 
-      // Threat activity ramps cleanly across Scenes 04 (index 3) & 05 (index 4)
-      const isThreatScene = state.activeScene === 3 || state.activeScene === 4;
-      const threatTarget = state.activeScene === 3 ? 1.0 : (state.activeScene === 4 ? 0.72 : (state.activeScene === 5 ? 0.4 : 0.0));
-      sharedUniforms.uThreatMix.value += (threatTarget - sharedUniforms.uThreatMix.value) * 0.08;
+      const targetShellOp = isIsolation ? 0.12 : 0.0;
+      isoCurrentOpacity += (targetShellOp - isoCurrentOpacity) * 0.06;
+      if (isoCurrentOpacity < 0.01 && !isIsolation) {
+        isoDomeGroup.visible = false;
+      } else {
+        isoDomeGroup.visible = true;
+        isoShellMat.opacity = isoCurrentOpacity;
+        isoWireMat.opacity = isoCurrentOpacity * (0.28 / 0.12);
+        isoBaseMat.opacity = isoCurrentOpacity * (0.50 / 0.12);
+        isoScanMat.opacity = isoCurrentOpacity * (0.65 / 0.12);
+        if (!prefersReducedMotion) {
+          const scanCycle = ((now * 0.001) % 2.0) / 2.0;
+          const sy = 0.1 + scanCycle * (isoActiveRadius * 0.9);
+          const sr = Math.sqrt(Math.max(0.04, isoActiveRadius * isoActiveRadius - sy * sy));
+          isoScanRing.position.y = sy;
+          isoScanRing.scale.set(sr, sr, 1);
+        }
+      }
 
-      // Volumetric Monitoring Plane sweeps across racks in Scenes 04–05
-      if (isThreatScene && !prefersReducedMotion) {
+      if (isIsolation && !prefersReducedMotion) {
+        firewallEdgeMat.opacity = 0.24 + 0.18 * (0.5 + 0.5 * Math.sin(now * 0.004));
         scanMat.uniforms.uActive.value += (1.0 - scanMat.uniforms.uActive.value) * 0.08;
         scanPlane.position.z = Math.sin(now * 0.0014) * 7.5 + 1.5;
       } else {
+        firewallEdgeMat.opacity += (0.22 - firewallEdgeMat.opacity) * 0.1;
         scanMat.uniforms.uActive.value += (0.0 - scanMat.uniforms.uActive.value) * 0.1;
       }
 
-      // Update Conduits & Packet Capsules
+      if (!prefersReducedMotion) {
+        const sweepCycle = (sharedUniforms.uTime.value % 6.0) / 6.0;
+        const sweepR = 1.0 + sweepCycle * 19.0;
+        floorSweepRing.scale.set(sweepR, sweepR, 1);
+        floorSweepMat.opacity = Math.sin(sweepCycle * Math.PI) * 0.36;
+      } else {
+        floorSweepMat.opacity = 0.0;
+      }
+
       const activeScen = ATTACK_SCENARIOS[state.activeScenario];
-      conduits.forEach((c, idx) => {
-        const isThreatPath = idx === activeScen.conduitIndex;
+      const introConduitBoost = entryIntro && state.introActive ? entryIntro.getConduitBoost() : 0.0;
+      const introPktMult = entryIntro && state.introActive ? entryIntro.getPacketSpeedMult() : 1.0;
+
+      for (let idx = 0; idx < conduits.length; idx++) {
+        const c = conduits[idx];
+        const activeConduitIdx = activeTargetKey === 'tap' ? 0 : (activeTargetKey === 'app' ? 1 : (activeTargetKey === 'hpc' ? 2 : (activeTargetKey === 'auth' ? 3 : (activeTargetKey === 'vault' ? 7 : (activeTargetKey === 'soc' ? 8 : -1)))));
+        const isThreatPath = isIsolation && idx === activeConduitIdx;
         c.mesh.material.uniforms.uIsThreat.value = isThreatPath ? 1.0 : 0.0;
-        const focusNode = state.hoveredNode || state.selectedNode;
-        const active = focusNode && c.nodes.includes(focusNode);
-        c.mesh.material.uniforms.uHighlight.value += ((active ? 1.0 : 0.0) - c.mesh.material.uniforms.uHighlight.value) * 0.12;
-      });
+        const focusNode = isIsolation ? 'soc' : (state.hoveredNode || state.selectedNode);
+        const active = focusNode && c.nodes.includes(focusNode) && !isThreatPath;
+        const targetHighlight = Math.min(1.0, (active ? 1.0 : 0.0) + introConduitBoost);
+        c.mesh.material.uniforms.uHighlight.value += (targetHighlight - c.mesh.material.uniforms.uHighlight.value) * 0.12;
+      }
+
+      let colorDirty = false;
+      for (let r = 0; r < conduits.length; r++) {
+        const activeConduitIdx2 = activeTargetKey === 'tap' ? 0 : (activeTargetKey === 'app' ? 1 : (activeTargetKey === 'hpc' ? 2 : (activeTargetKey === 'auth' ? 3 : (activeTargetKey === 'vault' ? 7 : (activeTargetKey === 'soc' ? 8 : -1)))));
+        const isThreatNow = isIsolation && r === activeConduitIdx2;
+        if (routeThreatCache[r] !== isThreatNow) {
+          routeThreatCache[r] = isThreatNow;
+          colorDirty = true;
+          const col = isThreatNow ? cThreatRed : (r % 2 === 0 ? cHealthyCyan : cHealthyBlue);
+          const baseIdx = r * PACKETS_PER_ROUTE;
+          for (let p = 0; p < PACKETS_PER_ROUTE; p++) {
+            pktMesh.setColorAt(baseIdx + p, col);
+            trailMesh.setColorAt(baseIdx + p, col);
+          }
+        }
+      }
+      if (colorDirty) {
+        if (pktMesh.instanceColor) pktMesh.instanceColor.needsUpdate = true;
+        if (trailMesh.instanceColor) trailMesh.instanceColor.needsUpdate = true;
+      }
+
+      const targetTowerObj = isIsolation && activeTargetKey ? nodeObjects[activeTargetKey] : null;
+      const targetTowerPos = targetTowerObj ? targetTowerObj.group.position : null;
+      const targetDomeR2 = isoActiveRadius * isoActiveRadius;
 
       for (let i = 0; i < pktData.length; i++) {
         const pd = pktData[i];
-        const route = conduits[pd.routeIdx];
-        const isThreatRoute = pd.routeIdx === activeScen.conduitIndex && sharedUniforms.uThreatMix.value > 0.35;
-        const mult = isThreatRoute ? 1.9 : 1.0;
-        const u = ((prefersReducedMotion ? 0 : sharedUniforms.uTime.value * pd.speed * mult * state.loginBoost) + pd.offset) % 1;
-        const uNext = Math.min(0.999, u + 0.02);
+        const pts = conduits[pd.routeIdx].spacedPoints;
+        const maxIdx = pts.length - 1;
+        const isThreatRoute = routeThreatCache[pd.routeIdx];
+        let mult = (isThreatRoute ? 1.85 : 1.0) * introPktMult;
 
-        route.curve.getPointAt(u, tempPos);
-        route.curve.getPointAt(uNext, tempLook);
+        const curIdx = Math.max(0, Math.min(maxIdx - 1, Math.floor(pd.t * maxIdx)));
+        tempPos.copy(pts[curIdx]);
+        if (isThreatRoute && targetTowerPos) {
+          const dx = tempPos.x - targetTowerPos.x;
+          const dz = tempPos.z - targetTowerPos.z;
+          if (dx * dx + tempPos.y * tempPos.y + dz * dz < targetDomeR2) {
+            mult = 0.42 * introPktMult;
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          pd.t = ((pd.t + dt * pd.speed * mult * state.loginBoost) % 1 + 1) % 1;
+        }
+        const u = pd.t;
+        const ptIdx = Math.max(0, Math.min(maxIdx - 1, Math.floor(u * maxIdx)));
+        const trailIdx = Math.max(0, ptIdx - 2);
+
+        tempPos.copy(pts[ptIdx]);
+        tempLook.copy(pts[ptIdx + 1]);
         tempPktObj.position.copy(tempPos);
         tempPktObj.lookAt(tempLook);
-        const sLen = isThreatRoute ? 1.45 : 1.0;
-        tempPktObj.scale.set(1, 1, sLen);
+        const edgeSmooth = Math.min(1, u / 0.08) * Math.min(1, (1 - u) / 0.08);
+        const sLen = (isThreatRoute ? 1.45 : 1.0) * (0.45 + 0.55 * edgeSmooth);
+        const sRad = 0.5 + 0.5 * edgeSmooth;
+        tempPktObj.scale.set(sRad, sRad, sLen);
         tempPktObj.updateMatrix();
         pktMesh.setMatrixAt(i, tempPktObj.matrix);
 
-        if (isThreatRoute) {
-          pktMesh.setColorAt(i, cThreatRed);
-        } else {
-          pktMesh.setColorAt(i, pd.routeIdx % 2 === 0 ? cHealthyCyan : cHealthyBlue);
-        }
+        trailObj.position.copy(pts[trailIdx]);
+        trailObj.lookAt(tempPos);
+        trailObj.scale.set(sRad * 0.85, sRad * 0.85, sLen * 0.9);
+        trailObj.updateMatrix();
+        trailMesh.setMatrixAt(i, trailObj.matrix);
       }
       pktMesh.instanceMatrix.needsUpdate = true;
-      if (pktMesh.instanceColor) pktMesh.instanceColor.needsUpdate = true;
+      trailMesh.instanceMatrix.needsUpdate = true;
 
-      // Update Server Towers highlight & threat shield domes
-      Object.keys(nodeObjects).forEach((key) => {
+      const towerKeyList = Object.keys(nodeObjects);
+      for (let k = 0; k < towerKeyList.length; k++) {
+        const key = towerKeyList[k];
         const obj = nodeObjects[key];
         const isFocus = state.hoveredNode === key || state.selectedNode === key;
-        const s = isFocus ? 1.09 : 1.0;
-        obj.group.scale.lerp(new THREE.Vector3(s, s, s), 0.12);
+        const introPulse = entryIntro && state.introActive ? entryIntro.getTowerPulse(key) : 0.0;
+        const s = (isFocus ? 1.09 : 1.0) + introPulse * 0.14;
+        towerScaleVec.set(s, s, s);
+        obj.group.scale.lerp(towerScaleVec, 0.12);
 
-        const isTarget = key === activeScen.targetNode && sharedUniforms.uThreatMix.value > 0.35;
+        const isTarget = isIsolation && key === activeTargetKey;
         if (key === 'core') {
-          obj.accentMat.color.setHex(sharedUniforms.uThreatMix.value > 0.5 ? 0xd97706 : 0x1d4ed8);
+          obj.accentMat.color.setHex(0x1d4ed8);
         } else {
+          if (obj.bladeInst && obj.bladeCount && !prefersReducedMotion) {
+            const seqPhase = (sharedUniforms.uTime.value * 2.4 + k * 0.5) % obj.bladeCount;
+            for (let b = 0; b < obj.bladeCount; b++) {
+              const dist = Math.abs(b - seqPhase);
+              const boost = Math.max(0, 1 - dist);
+              if (isTarget) {
+                obj.bladeInst.setColorAt(b, cThreatRed);
+              } else {
+                tempBladeColor.copy(cHealthyCyan).lerp(cHealthyBlue, 0.35 * (1 - boost));
+                obj.bladeInst.setColorAt(b, tempBladeColor);
+              }
+            }
+            if (obj.bladeInst.instanceColor) obj.bladeInst.instanceColor.needsUpdate = true;
+          }
           obj.accentMat.color.setHex(isTarget ? 0xdc2626 : 0x38bdf8);
           if (obj.edgeMat) obj.edgeMat.color.setHex(isTarget ? 0xdc2626 : (isFocus ? 0x1d4ed8 : 0x38bdf8));
           obj.beaconMat.color.setHex(isTarget ? 0xdc2626 : 0x1d4ed8);
-          if (obj.shieldDomeMat) {
-            const targetOp = isTarget ? 0.38 : 0.0;
-            obj.shieldDomeMat.opacity += (targetOp - obj.shieldDomeMat.opacity) * 0.1;
-            if (!prefersReducedMotion && isTarget) obj.shieldDome.rotation.y += dt * 0.55;
-          }
         }
-      });
+      }
 
-      // Highlight active ML Slate & smoothly morph 3D SHAP Columns
-      mlSlates.forEach((item, i) => {
-        const isSel = state.activeMlStage === i;
-        item.edgesMat.color.setHex(isSel ? 0x38bdf8 : 0x1d4ed8);
-        item.sMat.opacity = isSel ? 0.94 : 0.68;
-      });
+      // Animate moving 3D network-operations strip (LEDs, packets, 6s scan bar)
+      if (!prefersReducedMotion) {
+        const opsPhase = (sharedUniforms.uTime.value * 1.8) % OPS_MOD_COUNT;
+        for (let m = 0; m < OPS_MOD_COUNT; m++) {
+          const dist = Math.abs(m - opsPhase);
+          const pulse = Math.max(0, 1 - dist * 0.8);
+          tempBladeColor.copy(cHealthyBlue).lerp(cHealthyCyan, pulse);
+          opsLedInst.setColorAt(m, tempBladeColor);
+        }
+        if (opsLedInst.instanceColor) opsLedInst.instanceColor.needsUpdate = true;
 
-      shap3DBars.forEach((b, idx) => {
-        const tgtH = 0.6 + (activeScen.shapHeights[idx] || 0.4) * 2.8;
-        b.mesh.scale.y += (tgtH - b.mesh.scale.y) * 0.1;
-        b.mesh.position.y = b.mesh.scale.y * 0.5;
-      });
+        for (let i = 0; i < opsPktData.length; i++) {
+          const op = opsPktData[i];
+          op.t = (op.t + dt * op.speed) % 1;
+          const pts = opsCurves[op.curveIdx];
+          const pIdx = Math.max(0, Math.min(pts.length - 2, Math.floor(op.t * (pts.length - 1))));
+          tempPos.copy(pts[pIdx]);
+          tempLook.copy(pts[pIdx + 1]);
+          opsDummy.position.copy(tempPos);
+          opsDummy.lookAt(tempLook);
+          opsDummy.scale.set(1, 1, 1);
+          opsDummy.updateMatrix();
+          opsPktInst.setMatrixAt(i, opsDummy.matrix);
+        }
+        opsPktInst.instanceMatrix.needsUpdate = true;
+
+        const opsScanP = (sharedUniforms.uTime.value % 6.0) / 6.0;
+        opsScanBar.position.x = -3.8 + opsScanP * 7.6;
+        opsScanMat.opacity = Math.sin(opsScanP * Math.PI) * 0.35;
+      }
 
       renderer.render(scene, camera);
     }
@@ -978,6 +1599,7 @@
     state.rafId = requestAnimationFrame(animate);
     window.addEventListener('pagehide', () => {
       if (state.rafId) cancelAnimationFrame(state.rafId);
+      if (endActiveIntro) endActiveIntro();
       renderer.dispose();
     }, { once: true });
   }
@@ -1100,17 +1722,21 @@
     state.scrollT = docHeight > 0 ? Math.max(0, Math.min(1, window.scrollY / docHeight)) : 0;
   }
 
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
   function setActiveScene(idx) {
     state.activeScene = idx;
+    if (idx !== 3 && state.attackActive) {
+      clearAttackScenario();
+    }
+
     const meta = SCENE_META[idx] || SCENE_META[0];
     if (hudZone) hudZone.textContent = meta.zone;
     if (hudState) hudState.textContent = meta.status;
     if (hudPulse) hudPulse.className = 'hud-pulse' + (meta.pulse ? ` ${meta.pulse}` : '');
 
-    document.body.classList.toggle('scene-platform', idx >= 5);
+    document.body.classList.toggle('scene-hero', idx === 0);
+    document.body.classList.toggle('scene-platform', idx === 6);
     railBtns.forEach((b, i) => b.setAttribute('aria-current', i === idx ? 'true' : 'false'));
   }
 
@@ -1127,6 +1753,7 @@
   );
   sceneBands.forEach((b) => sceneObserver.observe(b));
   if (sceneBands[0]) sceneBands[0].classList.add('is-inview');
+  document.body.classList.add('scene-hero');
 
   railBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1158,7 +1785,6 @@
 
     document.getElementById('insp-node-name').textContent = info.id;
     document.getElementById('insp-node-cidr').textContent = info.cidr;
-    document.getElementById('insp-node-pps').textContent = info.pps;
     document.getElementById('insp-node-proto').textContent = info.proto;
     const stEl = document.getElementById('insp-node-status');
     stEl.textContent = info.status;
@@ -1210,36 +1836,29 @@
 
   function updateMlDetailPanel() {
     const scen = ATTACK_SCENARIOS[state.activeScenario];
-    const refEl = document.getElementById('ml-active-alert-ref');
-    if (refEl) refEl.textContent = scen.id;
-
     const stageConfigs = [
       {
-        badge: 'STAGE 01 // HEADER SANITIZATION',
-        title: '64-Byte Header Truncation & Lock-Free Ring Buffer',
-        desc: 'Optical-SPAN-Tap slices L2–L4 headers at 64 bytes and strips all application payloads before writing to the Core-NIDS ring buffer, guaranteeing zero PII exposure.',
-        bars: [
-          { label: 'header_truncation_limit', val: '64 Bytes', pct: 14, cls: '' },
-          { label: 'payload_pii_retained', val: '0.0%', pct: 2, cls: 'safe' },
-          { label: 'ring_buffer_ingest', val: '248.6 kpps', pct: 76, cls: '' }
-        ]
+        badge: 'Capture · Header sanitization',
+        title: 'Header sanitization',
+        desc: '64-byte header capture with payloads removed.',
+        bars: scen.shapDrivers
       },
       {
-        badge: 'STAGE 02 // 41-FEATURE VECTOR EXTRACTION',
-        title: 'Sliding 2-Second Flow Window & Flag Vectorization',
-        desc: `Extracts duration, protocol_type, src_bytes, serror_rate, dst_host_srv_count, and syn_ack_ratio for ${scen.id} (${scen.conduitLabel}).`,
-        bars: scen.shapDrivers.map((d) => ({ label: d.label.split(' ')[0], val: 'Extracted', pct: d.pct, cls: '' }))
+        badge: 'Features // Flow feature extraction',
+        title: 'Flow feature extraction',
+        desc: 'Builds flow features and balances the classes for training.',
+        bars: scen.shapDrivers
       },
       {
-        badge: 'STAGE 03 // HYBRID ENSEMBLE INFERENCE',
-        title: 'Random Forest + XGBoost + LSTM Scoring (< 12ms)',
-        desc: `Calibrated multi-model ensemble evaluates extracted feature vectors for ${scen.id} against normal institutional baseline distributions.`,
+        badge: 'Detection // Model ensemble',
+        title: 'Model ensemble',
+        desc: 'Random Forest and XGBoost, with LSTM and Transformer models for deep detection.',
         bars: scen.ensembleScores
       },
       {
-        badge: 'STAGE 04 // SHAP FEATURE ATTRIBUTION',
-        title: `Auditable SHAP Risk Drivers for ${scen.id}`,
-        desc: 'Shapley additive explanations quantify exact per-feature contributions so SOC operators can verify the model verdict before containment.',
+        badge: 'Explanation // SHAP attribution',
+        title: 'SHAP attribution',
+        desc: 'Shows which features drove each verdict.',
         bars: scen.shapDrivers
       }
     ];
@@ -1252,16 +1871,47 @@
   }
 
   const scenarioBtns = Array.from(document.querySelectorAll('.scenario-btn'));
+  const clearScenBtn = document.getElementById('clear-scenario-btn');
+
+  function clearAttackScenario() {
+    state.attackActive = false;
+    state.attackTarget = null;
+    scenarioBtns.forEach((b) => b.classList.remove('active'));
+    const vBadge = document.getElementById('sim-vector-badge');
+    vBadge.textContent = 'Select a scenario above';
+    vBadge.className = 'badge badge-blue';
+    document.getElementById('sim-conduit-label').textContent = 'None';
+    const tMetric = document.getElementById('sim-telemetry-metric');
+    tMetric.textContent = 'No active isolation';
+    tMetric.style.color = 'var(--ink-secondary)';
+  }
+
+  if (clearScenBtn) {
+    clearScenBtn.addEventListener('click', clearAttackScenario);
+  }
+
   scenarioBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.scenario;
-      state.activeScenario = key;
       const scen = ATTACK_SCENARIOS[key];
+      const wasActive = state.attackActive && state.attackTarget === scen.targetNode;
+      if (wasActive) {
+        clearAttackScenario();
+        return;
+      }
+
+      state.activeScenario = key;
+      state.attackActive = true;
+      state.attackTarget = scen.targetNode;
       scenarioBtns.forEach((b) => b.classList.toggle('active', b === btn));
 
-      document.getElementById('sim-vector-badge').textContent = scen.badge;
-      document.getElementById('sim-conduit-label').textContent = scen.conduitLabel;
-      document.getElementById('sim-telemetry-metric').textContent = scen.metric;
+      const vBadge = document.getElementById('sim-vector-badge');
+      vBadge.textContent = scen.badge;
+      vBadge.className = 'badge badge-critical';
+      document.getElementById('sim-conduit-label').textContent = NETWORK_NODES[scen.targetNode].id;
+      const tMetric = document.getElementById('sim-telemetry-metric');
+      tMetric.textContent = scen.metric;
+      tMetric.style.color = 'var(--status-alert)';
       updateMlDetailPanel();
     });
   });
@@ -1285,13 +1935,32 @@
   const catBtns = Array.from(document.querySelectorAll('.cat-btn'));
   const dashRows = Array.from(document.querySelectorAll('#dash-alert-tbody tr'));
 
+  let selectedFlowId = 'ALT-9408';
+
   function selectDashboardFlow(flowId) {
     const info = FLOW_DRAWER_DATA[flowId];
     if (!info) return;
+    selectedFlowId = flowId;
     dashRows.forEach((r) => r.classList.toggle('selected', r.dataset.flow === flowId));
-    document.getElementById('drawer-flow-id').textContent = flowId;
-    document.getElementById('drawer-flow-title').textContent = info.title;
-    document.getElementById('drawer-flow-desc').textContent = info.desc;
+    document.getElementById('drawer-flow-title').textContent = info.header;
+    const badgeEl = document.getElementById('drawer-class-badge');
+    badgeEl.textContent = info.badge;
+    badgeEl.className = `badge ${info.badgeCls} badge-class-pill`;
+
+    const setField = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = val;
+        el.title = val;
+      }
+    };
+    setField('drawer-src', info.src);
+    setField('drawer-dst', info.dst);
+    setField('drawer-proto', info.proto);
+    setField('drawer-verdict', info.verdict);
+    setField('drawer-conf', info.conf);
+    setField('drawer-prio', info.prio);
+    setField('drawer-status', info.status);
     renderBarList('drawer-shap-bars', info.bars);
   }
 
@@ -1299,10 +1968,17 @@
     row.addEventListener('click', () => selectDashboardFlow(row.dataset.flow));
   });
 
-  document.querySelectorAll('.inspect-shap-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      selectDashboardFlow(btn.dataset.flow);
+  document.querySelectorAll('.drawer-action-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const info = FLOW_DRAWER_DATA[selectedFlowId];
+      if (!info) return;
+      info.status = btn.dataset.action;
+      if (btn.dataset.action === 'Benign') {
+        info.verdict = 'Normal';
+        info.badge = 'Normal';
+        info.badgeCls = 'badge-solid-safe';
+      }
+      selectDashboardFlow(selectedFlowId);
     });
   });
 
@@ -1316,7 +1992,7 @@
     });
   });
 
-  selectDashboardFlow('ALT-9402');
+  selectDashboardFlow('ALT-9408');
 
   /* ========================================================================
      7. 750MS SPATIAL PORTAL LOGIN TRANSITION & REAL NIDS AUTH
@@ -1339,6 +2015,9 @@
   }
 
   function openLoginPortal(triggerEl) {
+    if (state.introActive && endActiveIntro) {
+      endActiveIntro();
+    }
     lastTriggerEl = triggerEl || document.activeElement;
     state.savedScrollY = window.scrollY;
     closeTelemetryCard();
@@ -1353,6 +2032,15 @@
       if (operatorInput) operatorInput.focus();
     }, prefersReducedMotion ? 10 : 480);
   }
+
+  if (window.location.hash === '#signin') {
+    setTimeout(() => openLoginPortal(), 120);
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#signin' && !state.loginActive) {
+      openLoginPortal();
+    }
+  });
 
   function closeLoginPortal() {
     state.loginActive = false;
@@ -1370,7 +2058,7 @@
 
   const isAlreadyLoggedIn = !!(window.NidsAuth && window.NidsAuth.isLoggedIn());
 
-  ['nav-signin-btn', 'hero-signin-btn', 'cta-console-btn'].forEach((id) => {
+  ['nav-signin-btn', 'mobile-signin-btn'].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
     if (isAlreadyLoggedIn) {
@@ -1455,12 +2143,14 @@
         return;
       }
 
-      if (res.data && res.data.otpRequired) {
-        window.NidsAuth.setPendingOtp(res.data.tempToken, res.data.user);
+      const otpToken = res.data && (res.data.otpSessionToken || res.data.tempToken);
+      if (otpToken || (res.data && res.data.otpRequired)) {
+        const emailAddr = res.data.email || (res.data.user && res.data.user.email) || opVal;
+        window.NidsAuth.setPendingOtp(otpToken, emailAddr, res.data.setup || null);
         if (mfaToggle && mfaToggle.checked && /^\d{6}$/.test(mfaVal)) {
           authStatus.textContent = 'Verifying 6-digit authenticator token...';
-          const otpRes = await window.NidsApi.verifyOtp(res.data.tempToken, mfaVal);
-          if (!otpRes || !otpRes.ok) {
+          const otpRes = await window.NidsApi.verifyOtp(otpToken, mfaVal);
+          if (!otpRes || !otpRes.ok || !otpRes.data || !otpRes.data.token) {
             if (portalSubmitBtn) portalSubmitBtn.disabled = false;
             authStatus.textContent = (otpRes && otpRes.error) || 'Invalid 6-digit verification code.';
             authStatus.classList.add('visible', 'error');
@@ -1476,9 +2166,305 @@
         return;
       }
 
+      if (!res.data || !res.data.token) {
+        if (portalSubmitBtn) portalSubmitBtn.disabled = false;
+        authStatus.textContent = 'OTP verification is required before entering the console.';
+        authStatus.classList.add('visible', 'error');
+        return;
+      }
+
       window.NidsAuth.setSession(res.data.token, res.data.user, res.data.expiresAt);
       window.location.href = 'pages/overview.html';
     });
+  }
+
+
+  /* Walkthrough request form validation (preview only) */
+  const wtForm = document.getElementById('walkthrough-form');
+  if (wtForm) {
+    const wtName = document.getElementById('wt-name');
+    const wtEmail = document.getElementById('wt-email');
+    const wtNameErr = document.getElementById('wt-name-error');
+    const wtEmailErr = document.getElementById('wt-email-error');
+    const wtConfirm = document.getElementById('wt-confirm');
+
+    wtForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      const nameVal = wtName.value.trim();
+      const emailVal = wtEmail.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+      wtNameErr.classList.toggle('visible', !nameVal);
+      wtName.classList.toggle('invalid', !nameVal);
+      if (!nameVal) valid = false;
+
+      wtEmailErr.classList.toggle('visible', !emailOk);
+      wtEmail.classList.toggle('invalid', !emailOk);
+      if (!emailOk) valid = false;
+
+      wtConfirm.classList.remove('visible');
+      if (!valid) {
+        if (!nameVal) wtName.focus();
+        else wtEmail.focus();
+        return;
+      }
+
+      // Preview only: in production, POST form payload to /api/walkthrough
+      wtConfirm.textContent = 'Thank you. We have received your request and will contact you soon.';
+      wtConfirm.classList.add('visible');
+      wtForm.reset();
+    });
+  }
+
+  /* ========================================================================
+     8. ENTRY SHIELD INTRO
+     ======================================================================== */
+  function createEntryShieldIntro(scene, camera, nodeObjects) {
+    if (prefersReducedMotion) return null;
+
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem('nids-intro-seen') === '1';
+    } catch (err) {
+      alreadySeen = false;
+    }
+    if (alreadySeen) return null;
+
+    state.introActive = true;
+
+    const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const viewDir = new THREE.Vector3(1.2, 1.5, 0.8).sub(camera.position).normalize();
+    const shieldStartPos = camera.position.clone().addScaledVector(viewDir, 8.5);
+    const corePos = new THREE.Vector3(1.6, 2.52, 0.0);
+
+    const shieldGroup = new THREE.Group();
+    shieldGroup.position.copy(shieldStartPos);
+
+    const shieldGeo = new THREE.OctahedronGeometry(0.42, 0);
+    const shieldMat = new THREE.MeshStandardMaterial({
+      color: 0x1d4ed8,
+      emissive: 0x1d4ed8,
+      emissiveIntensity: 0.32,
+      roughness: 0.25,
+      metalness: 0.28,
+      transparent: true,
+      opacity: 0.92
+    });
+    const shieldCore = new THREE.Mesh(shieldGeo, shieldMat);
+    shieldGroup.add(shieldCore);
+
+    const ringGeo = new THREE.TorusGeometry(0.68, 0.022, 12, 64);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.82
+    });
+    const shieldRing = new THREE.Mesh(ringGeo, ringMat);
+    shieldGroup.add(shieldRing);
+
+    const outerRingGeo = new THREE.TorusGeometry(0.84, 0.014, 10, 64);
+    const outerRingMat = new THREE.MeshBasicMaterial({
+      color: 0x1d4ed8,
+      transparent: true,
+      opacity: 0.42
+    });
+    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+    outerRing.rotation.x = Math.PI / 3;
+    shieldGroup.add(outerRing);
+
+    scene.add(shieldGroup);
+
+    // Larger blue protective dome: cobalt-to-cyan shell (10-14% fill) + finer wireframe + faint bright base outline
+    const domeGroup = new THREE.Group();
+    domeGroup.position.set(1.6, 0, 0);
+    domeGroup.scale.setScalar(0.01);
+    domeGroup.visible = false;
+
+    const domeShellGeo = new THREE.SphereGeometry(1, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.5);
+    const domeShellMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uOpacity: { value: 0.0 },
+        uBaseColor: { value: new THREE.Color(0x1d4ed8) },
+        uTopColor: { value: new THREE.Color(0x38bdf8) }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uOpacity;
+        uniform vec3 uBaseColor;
+        uniform vec3 uTopColor;
+        varying vec2 vUv;
+        void main() {
+          vec3 col = mix(uBaseColor, uTopColor, smoothstep(0.0, 1.0, vUv.y));
+          gl_FragColor = vec4(col, uOpacity);
+        }
+      `
+    });
+    const domeShellMesh = new THREE.Mesh(domeShellGeo, domeShellMat);
+
+    const domeWireGeo = new THREE.SphereGeometry(1.003, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.5);
+    const domeWireMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.0
+    });
+    const domeWireMesh = new THREE.Mesh(domeWireGeo, domeWireMat);
+
+    const domeBaseGeo = new THREE.RingGeometry(0.992, 1.008, 72);
+    const domeBaseMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.0
+    });
+    const domeBaseMesh = new THREE.Mesh(domeBaseGeo, domeBaseMat);
+    domeBaseMesh.rotation.x = -Math.PI / 2;
+    domeBaseMesh.position.y = 0.005;
+
+    domeGroup.add(domeShellMesh);
+    domeGroup.add(domeWireMesh);
+    domeGroup.add(domeBaseMesh);
+    scene.add(domeGroup);
+
+    const DOME_MAX_RADIUS = 23.5;
+    const towerKeys = Object.keys(nodeObjects);
+    let elapsed = 0;
+    let cleanedUp = false;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'intro-skip-overlay';
+    overlay.setAttribute('aria-label', 'Skip intro animation');
+
+    const skipHint = document.createElement('div');
+    skipHint.className = 'intro-skip-hint';
+    skipHint.innerHTML = '<span class="hero-interact-dot" aria-hidden="true"></span><span>Click to skip</span>';
+    overlay.appendChild(skipHint);
+    document.body.appendChild(overlay);
+
+    function cleanup() {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      state.introActive = false;
+      endActiveIntro = null;
+      if (stageEl && stageEl.firstElementChild) stageEl.firstElementChild.style.opacity = '1';
+
+      try {
+        window.sessionStorage.setItem('nids-intro-seen', '1');
+      } catch (err) {
+        // Ignore storage errors
+      }
+
+      overlay.removeEventListener('click', onSkip);
+      overlay.removeEventListener('touchstart', onSkip);
+      window.removeEventListener('keydown', onSkip);
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+
+      scene.remove(shieldGroup);
+      scene.remove(domeGroup);
+      shieldGeo.dispose();
+      shieldMat.dispose();
+      ringGeo.dispose();
+      ringMat.dispose();
+      outerRingGeo.dispose();
+      outerRingMat.dispose();
+      domeShellGeo.dispose();
+      domeShellMat.dispose();
+      domeWireGeo.dispose();
+      domeWireMat.dispose();
+      domeBaseGeo.dispose();
+      domeBaseMat.dispose();
+    }
+
+    function onSkip() {
+      cleanup();
+    }
+
+    overlay.addEventListener('click', onSkip);
+    overlay.addEventListener('touchstart', onSkip, { passive: true });
+    window.addEventListener('keydown', onSkip);
+    endActiveIntro = cleanup;
+
+    return {
+      update(dt) {
+        if (cleanedUp) return;
+        elapsed += dt;
+
+        if (elapsed < 0.8) {
+          const appearT = easeOutQuart(Math.min(1, elapsed / 0.35));
+          const pulse = 1 + Math.sin(elapsed * 7.0) * 0.06;
+          shieldGroup.position.copy(shieldStartPos);
+          shieldGroup.scale.setScalar(appearT * pulse);
+          shieldCore.rotation.y += dt * 1.4;
+          shieldRing.rotation.x += dt * 0.9;
+          outerRing.rotation.y -= dt * 0.7;
+        } else if (elapsed < 2.2) {
+          const p = (elapsed - 0.8) / 1.4;
+          const e = easeOutQuart(p);
+
+          shieldGroup.position.lerpVectors(shieldStartPos, corePos, e);
+          shieldGroup.scale.setScalar(Math.max(0.001, 1 - e));
+          shieldMat.opacity = 0.92 * (1 - e);
+          ringMat.opacity = 0.82 * (1 - e);
+          outerRingMat.opacity = 0.42 * (1 - e);
+          shieldCore.rotation.y += dt * 2.0;
+
+          domeGroup.visible = true;
+          domeGroup.scale.setScalar(0.5 + (DOME_MAX_RADIUS - 0.5) * e);
+          domeShellMat.uniforms.uOpacity.value = 0.125 * e;
+          domeWireMat.opacity = 0.28 * e;
+          domeBaseMat.opacity = 0.55 * e;
+          domeGroup.rotation.y += dt * 0.08;
+        } else if (elapsed < 3.4) {
+          shieldGroup.visible = false;
+          domeGroup.visible = true;
+          domeGroup.scale.setScalar(DOME_MAX_RADIUS);
+          domeShellMat.uniforms.uOpacity.value = 0.125;
+          domeWireMat.opacity = 0.28;
+          domeBaseMat.opacity = 0.55;
+          domeGroup.rotation.y += dt * 0.1;
+        } else if (elapsed < 4.4) {
+          const p = (elapsed - 3.4) / 1.0;
+          const e = easeInOutCubic(p);
+          domeShellMat.uniforms.uOpacity.value = 0.125 * (1 - e);
+          domeWireMat.opacity = 0.28 * (1 - e);
+          domeBaseMat.opacity = 0.55 * (1 - e);
+          domeGroup.rotation.y += dt * 0.1;
+        } else {
+          cleanup();
+        }
+      },
+      getTowerPulse(key) {
+        if (elapsed < 2.2 || elapsed >= 3.4) return 0.0;
+        const idx = towerKeys.indexOf(key);
+        if (idx === -1) return 0.0;
+        const holdP = (elapsed - 2.2) / 1.2;
+        const center = (idx + 0.5) / towerKeys.length;
+        const dist = Math.abs(holdP - center);
+        return Math.max(0, 1 - dist * 5.5);
+      },
+      getConduitBoost() {
+        if (elapsed < 2.2 || elapsed >= 3.4) return 0.0;
+        const holdP = (elapsed - 2.2) / 1.2;
+        return 0.55 * Math.sin(holdP * Math.PI);
+      },
+      getPacketSpeedMult() {
+        if (elapsed < 2.2 || elapsed >= 3.4) return 1.0;
+        const holdP = (elapsed - 2.2) / 1.2;
+        return 1.0 + 0.5 * Math.sin(holdP * Math.PI);
+      }
+    };
   }
 
   bootSpatialWorld();

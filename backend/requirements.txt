@@ -1,0 +1,8 @@
+Flask>=3.0.0
+flask-cors>=4.0.0
+Werkzeug>=3.0.0
+pyotp>=2.9.0
+qrcode>=7.4
+psutil>=5.9.8
+scapy>=2.5.0
+pytest>=8.0.0

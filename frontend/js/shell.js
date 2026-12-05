@@ -9,6 +9,8 @@
 
   var PAGE_TITLES = {
     'overview': 'Overview',
+    'live-monitoring': 'Live Monitoring',
+    'monitor-coverage': 'Monitor Coverage',
     'alerts': 'Alerts',
     'alert-detail': 'Alert Detail',
     'incident-response': 'Incident Response',
@@ -17,6 +19,8 @@
     'sensor-fleet': 'Sensor Fleet',
     'reports': 'Reports & Compliance',
     'admin': 'Users & Audit',
+    'monitor-settings': 'Monitor Settings',
+    'demo-scenarios': 'Demo Scenarios',
     'settings': 'Settings',
     'profile': 'Profile & Security',
     'access-denied': 'Access Denied',
@@ -61,6 +65,8 @@
 
     var navItems = [
       { id: 'overview', href: 'overview.html', label: 'Overview', icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
+      { id: 'live-monitoring', href: 'live-monitoring.html', label: 'Live Monitoring', icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>' },
+      { id: 'monitor-coverage', href: 'monitor-coverage.html', label: 'Monitor Coverage', icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="12" x2="18" y2="6"/>' },
       { id: 'alerts', href: 'alerts.html', label: 'Alerts', badge: '<span class="hidden px-1.5 py-0.5 rounded-[3px] text-[12px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none" id="sidebar-alerts-count" aria-live="polite">0</span>', icon: '<path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>' },
       { id: 'incident-response', href: 'incident-response.html', label: 'Incident Response', icon: '<path d="M12 2l10 10h-3v8H5v-8H2L12 2z"/><path d="M12 10v4m0 2h.01"/>' },
       { id: 'analyse-file', href: 'analyse-file.html', label: 'Analyse File', icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/>' },
@@ -70,6 +76,8 @@
     ];
 
     var adminItems = [
+      { id: 'monitor-settings', href: 'monitor-settings.html', label: 'Monitor Settings', icon: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>' },
+      { id: 'demo-scenarios', href: 'demo-scenarios.html', label: 'Demo Scenarios', icon: '<polygon points="5 3 19 12 5 21 5 3"/>' },
       { id: 'admin', href: 'admin.html', label: 'Users &amp; Audit', icon: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>' },
       { id: 'settings', href: 'settings.html', label: 'Settings', icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>' },
     ];
@@ -151,10 +159,10 @@
           '</div>' +
         '</div>' +
         '<div class="flex items-center gap-4 shrink-0 overflow-visible">' +
-          '<div class="nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48] whitespace-nowrap">' +
-            '<span class="w-2 h-2 rounded-full bg-[#027A48] shrink-0"></span>' +
-            '<span class="text-[13px] font-semibold">Monitoring: Active</span>' +
-          '</div>' +
+          '<a href="live-monitoring.html" id="topbar-monitoring-pill" class="nids-topbar-monitoring hidden items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48] whitespace-nowrap no-underline">' +
+            '<span id="topbar-monitoring-dot" class="w-2 h-2 rounded-full bg-[#027A48] shrink-0"></span>' +
+            '<span id="topbar-monitoring-text" class="text-[13px] font-semibold">Monitoring: Active</span>' +
+          '</a>' +
           '<div class="relative overflow-visible shrink-0">' +
             '<button type="button" data-notifications-btn aria-label="Notifications" class="w-9 h-9 flex items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors">' +
               '<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>' +
@@ -178,8 +186,40 @@
     document.documentElement.classList.remove('nids-preload');
   }
 
-  window.NidsShell = { render: renderShell };
+  function updateTopbarMonitorStatus() {
+    var pill = document.getElementById('topbar-monitoring-pill');
+    var dot = document.getElementById('topbar-monitoring-dot');
+    var txt = document.getElementById('topbar-monitoring-text');
+    if (!pill || !dot || !txt || !window.NidsApi || typeof window.NidsApi.getMonitorStatus !== 'function') return;
+    if (window.NidsAuth && !window.NidsAuth.isLoggedIn()) return;
+
+    window.NidsApi.getMonitorStatus().then(function (res) {
+      if (!res || !res.ok || !res.data) {
+        pill.className = 'nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#FEF3F2] border border-[#FECDCA] text-[#B42318] whitespace-nowrap no-underline';
+        dot.className = 'w-2 h-2 rounded-full bg-[#B42318] shrink-0';
+        txt.textContent = 'Monitoring service unavailable';
+        return;
+      }
+      var st = res.data;
+      var mState = st.state || st.monitoring || 'stopped';
+      if (mState === 'running') {
+        pill.className = 'nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48] whitespace-nowrap no-underline';
+        dot.className = 'w-2 h-2 rounded-full bg-[#027A48] shrink-0';
+        txt.textContent = 'Monitoring: Active';
+      } else if (mState === 'error') {
+        pill.className = 'nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#FEF3F2] border border-[#FECDCA] text-[#B42318] whitespace-nowrap no-underline';
+        dot.className = 'w-2 h-2 rounded-full bg-[#B42318] shrink-0';
+        txt.textContent = 'Monitoring error';
+      } else {
+        pill.className = 'nids-topbar-monitoring hidden';
+      }
+    });
+  }
+
+  window.NidsShell = { render: renderShell, updateMonitorStatus: updateTopbarMonitorStatus };
   if (document.readyState === 'loading') {
     renderShell();
   }
+  document.addEventListener('DOMContentLoaded', updateTopbarMonitorStatus);
+  window.addEventListener('nids:monitor-updated', updateTopbarMonitorStatus);
 })();

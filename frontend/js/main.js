@@ -52,6 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
         window.NidsAuth.requireAuth();
         return;
       }
+    } else if (currentPage !== 'access-denied' && currentPage !== 'not-found' && window.NidsApi && typeof window.NidsApi.getMe === 'function') {
+      window.NidsApi.getMe();
     }
 
     var user = window.NidsAuth.getCurrentUser();
@@ -142,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-logout-btn]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (window.NidsAuth) window.NidsAuth.logout();
-      else window.location.replace('login.html');
+      else window.location.replace('../index.html#signin');
     });
   });
 
@@ -169,7 +171,7 @@ window.addEventListener('pageshow', function (event) {
   var currentPage = document.body ? document.body.dataset.page : '';
   if (sidebar && window.NidsAuth && currentPage !== 'access-denied' && currentPage !== 'not-found') {
     if (!window.NidsAuth.isLoggedIn() || event.persisted && !window.NidsAuth.isLoggedIn()) {
-      window.location.replace('login.html');
+      window.location.replace('../index.html#signin');
     }
   }
 });

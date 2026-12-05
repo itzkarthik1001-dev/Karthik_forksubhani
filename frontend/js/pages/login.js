@@ -107,17 +107,14 @@ document.addEventListener('DOMContentLoaded', function () {
     setLoading(false);
 
     if (!res || !res.ok) {
-      failedAttempts += 1;
-      if (failedAttempts >= 3) {
-        startLockout(60);
-      } else {
-        showError(((res && res.error) || 'Incorrect email or password.') + ' (' + failedAttempts + '/3 attempts)');
-      }
+      showError((res && res.error) || 'Invalid credentials');
       return;
     }
 
-    if (res.data && res.data.otpRequired) {
-      window.NidsAuth.setPendingOtp(res.data.tempToken, res.data.user);
+    if (res.data && (res.data.otpSessionToken || res.data.otpRequired)) {
+      var otpTok = res.data.otpSessionToken || res.data.tempToken;
+      var emailAddr = res.data.email || (res.data.user && res.data.user.email) || email;
+      window.NidsAuth.setPendingOtp(otpTok, emailAddr, res.data.setup || null);
       window.location.href = 'otp.html';
       return;
     }
