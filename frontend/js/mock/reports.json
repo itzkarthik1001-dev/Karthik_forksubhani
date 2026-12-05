@@ -1,0 +1,104 @@
+{
+  "reports": [
+    {
+      "id": "RPT-310",
+      "title": "Weekly Threat & Traffic Summary",
+      "type": "Threat Summary",
+      "range": "Last 7 days",
+      "format": "PDF",
+      "size": "1.4 MB",
+      "createdAt": "2026-11-27T08:00:00Z",
+      "createdBy": "Administrator"
+    },
+    {
+      "id": "RPT-309",
+      "title": "NSL-KDD Evaluation Compliance Log",
+      "type": "Compliance",
+      "range": "Last 30 days",
+      "format": "CSV",
+      "size": "840 KB",
+      "createdAt": "2026-11-26T17:30:00Z",
+      "createdBy": "Analyst 02"
+    },
+    {
+      "id": "RPT-308",
+      "title": "DoS Containment Effectiveness Audit",
+      "type": "Incident Audit",
+      "range": "Last 14 days",
+      "format": "PDF",
+      "size": "2.1 MB",
+      "createdAt": "2026-11-25T15:00:00Z",
+      "createdBy": "Administrator"
+    },
+    {
+      "id": "RPT-307",
+      "title": "Campus Border Sensor Health Digest",
+      "type": "Sensor Health",
+      "range": "Last 7 days",
+      "format": "CSV",
+      "size": "420 KB",
+      "createdAt": "2026-11-24T09:00:00Z",
+      "createdBy": "Analyst 01"
+    },
+    {
+      "id": "RPT-306",
+      "title": "Monthly SOC Triage SLA Report",
+      "type": "Compliance",
+      "range": "Last 30 days",
+      "format": "PDF",
+      "size": "1.9 MB",
+      "createdAt": "2026-11-23T12:15:00Z",
+      "createdBy": "Administrator"
+    },
+    {
+      "id": "RPT-305",
+      "title": "Probe & Reconnaissance Trends",
+      "type": "Threat Summary",
+      "range": "Last 14 days",
+      "format": "CSV",
+      "size": "610 KB",
+      "createdAt": "2026-11-22T10:45:00Z",
+      "createdBy": "Analyst 02"
+    },
+    {
+      "id": "RPT-304",
+      "title": "R2L & U2R Escalation Review",
+      "type": "Incident Audit",
+      "range": "Last 30 days",
+      "format": "PDF",
+      "size": "1.2 MB",
+      "createdAt": "2026-11-21T14:20:00Z",
+      "createdBy": "Administrator"
+    },
+    {
+      "id": "RPT-303",
+      "title": "Ensemble Model Drift & Precision Log",
+      "type": "Model Metrics",
+      "range": "Last 30 days",
+      "format": "JSON",
+      "size": "310 KB",
+      "createdAt": "2026-11-20T08:30:00Z",
+      "createdBy": "Administrator"
+    },
+    {
+      "id": "RPT-302",
+      "title": "CS Lab Subnet Traffic Baseline",
+      "type": "Sensor Health",
+      "range": "Last 7 days",
+      "format": "CSV",
+      "size": "520 KB",
+      "createdAt": "2026-11-19T16:00:00Z",
+      "createdBy": "Analyst 03"
+    },
+    {
+      "id": "RPT-301",
+      "title": "Quarterly Access & Audit Trail",
+      "type": "Compliance",
+      "range": "Last 90 days",
+      "format": "PDF",
+      "size": "3.6 MB",
+      "createdAt": "2026-11-18T11:10:00Z",
+      "createdBy": "Administrator"
+    }
+  ]
+}

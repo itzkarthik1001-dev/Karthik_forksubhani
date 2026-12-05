@@ -1,606 +1,627 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="shell-type" content="web_standard" />
-  <title>NIDS — Enterprise Network Intrusion Detection</title>
+  <title>NIDS Platform — 3D Network Intrusion Detection Observatory</title>
+  <meta name="description" content="Enter the NIDS 3D cybersecurity infrastructure: multi-tier server topology, live packet routing, anomaly isolation, explainable SHAP ML inference, and operator console." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/nids-logo.svg" />
+
+  <!-- Brand Typography: Inter + IBM Plex Mono (with offline system fallbacks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="js/tailwind-config.js"></script>
-</head>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-<body class="bg-surface font-body-md text-body-md text-on-surface">
-  <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-    <div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-lg"><a
-        class="flex items-center gap-space-sm shrink-0" data-path="platform" href="index.html"><span
-          class="material-symbols-outlined text-primary text-[22px]">shield</span><span
-          class="font-headline-sm text-headline-sm tracking-tight uppercase text-on-surface">NIDS</span></a>
-      <nav class="hidden md:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold"><a
-          aria-current="page" class="transition-colors text-primary font-semibold" data-path="platform"
-          href="index.html">Platform</a><a
-          class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="capabilities" href="pages/capabilities.html">Capabilities</a><a
-          class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="architecture" href="pages/architecture.html">Architecture</a><a
-          class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="compliance" href="pages/compliance.html">Compliance</a><a
-          class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="models" href="pages/ml-models.html">Models</a></nav>
-      <div class="flex items-center gap-space-sm shrink-0"><a
-          class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors"
-          href="pages/login.html">Sign In</a><a
-          class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors"
-          href="pages/request-demo.html">Request Demo</a>
-        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span
-            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
-      </div>
+  <!-- Three.js (r128) with automatic offline 3D-isometric Canvas fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Dedicated Platform Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       PERSISTENT 3D CYBERSECURITY SERVER INFRASTRUCTURE & OBSERVATORY STAGE
+       ======================================================================== -->
+  <div id="spatial-stage" aria-hidden="true"></div>
+  <div class="spatial-scrim" aria-hidden="true"></div>
+  <div class="node-hover-tag" id="node-hover-tag" role="tooltip"></div>
+
+  <!-- Right-Side 7-Chapter Spatial Journey Rail -->
+  <nav class="waypoint-rail" aria-label="Spatial journey waypoints">
+    <button type="button" data-target="scene-01" aria-current="true">
+      <span class="waypoint-label">01 Environment</span>
+      <span class="waypoint-pip"></span>
+    </button>
+    <button type="button" data-target="scene-02">
+      <span class="waypoint-label">02 Infrastructure</span>
+      <span class="waypoint-pip"></span>
+    </button>
+    <button type="button" data-target="scene-03">
+      <span class="waypoint-label">03 Data Streams</span>
+      <span class="waypoint-pip"></span>
+    </button>
+    <button type="button" data-target="scene-04">
+      <span class="waypoint-label">04 Threat Activity</span>
+      <span class="waypoint-pip"></span>
+    </button>
+    <button type="button" data-target="scene-05">
+      <span class="waypoint-label">05 NIDS Core</span>
+      <span class="waypoint-pip"></span>
+    </button>
+    <button type="button" data-target="scene-06">
+      <span class="waypoint-label">06 SHAP ML</span>
+      <span class="waypoint-pip"></span>
+    </button>
+    <button type="button" data-target="scene-07">
+      <span class="waypoint-label">07 Platform</span>
+      <span class="waypoint-pip"></span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       FIXED TOP NAVIGATION BAR & MOBILE DRAWER
+       ======================================================================== -->
+  <header class="top-nav">
+    <a href="#scene-01" class="brand-mark">
+      <span class="brand-emblem" aria-hidden="true">
+        <span class="brand-emblem-dot"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </span>
+      <span>NIDS <span style="font-weight: 500; color: var(--ink-muted);">Platform</span></span>
+    </a>
+
+    <nav aria-label="Primary site navigation">
+      <ul class="nav-links">
+        <li><a href="#scene-01" aria-current="page">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="walkthrough.html">Project walkthrough</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <button type="button" class="btn btn-primary" id="nav-signin-btn">
+        <span>Sign In</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+        </svg>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
     </div>
   </header>
-  <main class="w-full pt-16 bg-surface">
-    <div class="flex flex-col w-full">
-      <!-- 1. HERO SECTION (2-column asymmetric split) -->
-      <section class="w-full bg-surface py-space-2xl">
-        <div class="max-w-7xl mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
-          <!-- Left Column -->
-          <div class="lg:col-span-6 flex flex-col items-start min-w-0">
-            <div
-              class="inline-flex items-center gap-space-sm px-space-md py-space-xs rounded bg-surface-container-low text-primary font-code-sm text-code-sm uppercase tracking-wider mb-space-lg">
-              <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-              <span>ENTERPRISE NETWORK TELEMETRY • v2.4 ENSEMBLE</span>
-            </div>
-            <h1 class="font-headline-lg text-headline-lg text-on-surface mb-space-md">
-              Real-Time Network Intrusion Detection &amp; Explainable Traffic Analysis
-            </h1>
-            <p class="font-body-md text-body-md text-on-surface-variant mb-space-xl">
-              Inspect 10GbE campus and enterprise border traffic at line rate using an ensemble of Random Forest,
-              XGBoost, and Bi-LSTM models with sub-millisecond SHAP explainability.
-            </p>
-            <div class="flex flex-wrap items-center gap-space-md mb-space-xl">
-              <a class="inline-flex items-center gap-space-sm px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary transition-colors"
-                data-path="platform" href="pages/overview.html">
-                <span class="material-symbols-outlined text-[18px]">terminal</span>
-                <span>Launch Live Console</span>
-              </a>
-              <a class="inline-flex items-center gap-space-sm px-space-lg py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors"
-                href="#benchmarks">
-                <span class="material-symbols-outlined text-[18px]">analytics</span>
-                <span>View Model Benchmarks</span>
-              </a>
-            </div>
-            <div
-              class="flex flex-wrap items-center gap-x-space-xl gap-y-space-sm pt-space-md bg-surface-container-low px-space-md py-space-sm rounded-lg w-full">
-              <div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface">
-                <span class="material-symbols-outlined text-primary text-[16px]">verified</span>
-                <span>99.42% Accuracy</span>
-              </div>
-              <div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface">
-                <span class="material-symbols-outlined text-primary text-[16px]">speed</span>
-                <span>1.42ms Inference Latency</span>
-              </div>
-              <div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface">
-                <span class="material-symbols-outlined text-primary text-[16px]">shield</span>
-                <span>0.24% False Positive Rate</span>
-              </div>
-            </div>
-          </div>
-          <!-- Right Column: Embedded UI Preview Card -->
-          <div class="lg:col-span-6 min-w-0">
-            <div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
-              <!-- Preview Header -->
-              <div
-                class="bg-inverse-surface text-inverse-on-surface px-space-lg py-space-md flex items-center justify-between gap-space-sm">
-                <div class="flex items-center gap-space-sm min-w-0">
-                  <span class="w-2 h-2 rounded-full bg-primary-fixed-dim shrink-0"></span>
-                  <span class="font-code-md text-code-md truncate">Campus Border Gateway (eth0) • Monitoring:
-                    Active</span>
-                </div>
-                <span
-                  class="font-code-sm text-code-sm px-space-sm py-space-xxs rounded bg-tertiary text-on-tertiary shrink-0">10GbE
-                  SPAN</span>
-              </div>
-              <!-- Mini 4-Metric Strip -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm p-space-md bg-surface-container-low">
-                <div class="bg-surface-container-lowest p-space-sm rounded-lg">
-                  <div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Flows/hr</div>
-                  <div class="font-code-table text-code-table text-on-surface mt-space-xxs" id="live-flows-counter">
-                    48,426</div>
-                </div>
-                <div class="bg-surface-container-lowest p-space-sm rounded-lg">
-                  <div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Ingress</div>
-                  <div class="font-code-table text-code-table text-on-surface mt-space-xxs">842.6 Mbps</div>
-                </div>
-                <div class="bg-surface-container-lowest p-space-sm rounded-lg">
-                  <div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Alerts</div>
-                  <div class="font-code-table text-code-table text-error mt-space-xxs">14</div>
-                </div>
-                <div class="bg-surface-container-lowest p-space-sm rounded-lg">
-                  <div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Containment</div>
-                  <div class="font-code-table text-code-table text-primary mt-space-xxs">99.4%</div>
-                </div>
-              </div>
-              <!-- Mini Throughput Sparkline -->
-              <div class="px-space-md pt-space-md pb-space-sm bg-surface-container-lowest">
-                <div class="flex items-center justify-between mb-space-xs">
-                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Ingress Packet Velocity
-                    (kpps)</span>
-                  <span class="font-code-sm text-code-sm text-primary">eBPF Ring Buffer: 0% Drop</span>
-                </div>
-                <svg class="w-full h-12 text-primary" fill="none" viewBox="0 0 400 48"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <polyline
-                    points="0,36 25,34 50,38 75,28 100,31 125,22 150,26 175,14 200,19 225,24 250,16 275,12 300,20 325,15 350,22 375,18 400,14"
-                    stroke="currentColor" stroke-linejoin="round" stroke-width="2"></polyline>
-                  <polyline points="0,44 50,42 100,43 150,40 200,41 250,39 300,42 350,40 400,38" stroke="#747686"
-                    stroke-dasharray="3 3" stroke-width="1"></polyline>
-                </svg>
-              </div>
-              <!-- Compact Live Alert Feed Table -->
-              <div class="p-space-md bg-surface-container-lowest">
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse">
-                    <thead>
-                      <tr
-                        class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
-                        <th class="py-space-xs px-space-sm rounded-l">Alert ID</th>
-                        <th class="py-space-xs px-space-sm">Vector</th>
-                        <th class="py-space-xs px-space-sm">Source IP</th>
-                        <th class="py-space-xs px-space-sm text-right">Conf.</th>
-                        <th class="py-space-xs px-space-sm text-center rounded-r">Severity</th>
-                      </tr>
-                    </thead>
-                    <tbody class="font-code-table text-code-table">
-                      <tr class="hover:bg-surface-container-low transition-colors">
-                        <td class="py-space-sm px-space-sm text-on-surface">ALT-9402</td>
-                        <td class="py-space-sm px-space-sm text-on-surface-variant">DoS • neptune</td>
-                        <td class="py-space-sm px-space-sm text-on-surface">192.168.14.82</td>
-                        <td class="py-space-sm px-space-sm text-right text-on-surface">99.1%</td>
-                        <td class="py-space-sm px-space-sm text-center">
-                          <span
-                            class="inline-block px-space-sm py-space-xxs rounded bg-error-container text-on-error-container font-label-sm text-label-sm uppercase">High</span>
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-surface-container-low transition-colors">
-                        <td class="py-space-sm px-space-sm text-on-surface">ALT-9401</td>
-                        <td class="py-space-sm px-space-sm text-on-surface-variant">R2L • guess_passwd</td>
-                        <td class="py-space-sm px-space-sm text-on-surface">10.42.8.119</td>
-                        <td class="py-space-sm px-space-sm text-right text-on-surface">91.3%</td>
-                        <td class="py-space-sm px-space-sm text-center">
-                          <span
-                            class="inline-block px-space-sm py-space-xxs rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase">Medium</span>
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-surface-container-low transition-colors">
-                        <td class="py-space-sm px-space-sm text-on-surface">ALT-9398</td>
-                        <td class="py-space-sm px-space-sm text-on-surface-variant">Probe • portsweep</td>
-                        <td class="py-space-sm px-space-sm text-on-surface">172.16.4.205</td>
-                        <td class="py-space-sm px-space-sm text-right text-on-surface">94.7%</td>
-                        <td class="py-space-sm px-space-sm text-center">
-                          <span
-                            class="inline-block px-space-sm py-space-xxs rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase">Low</span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- 2. KEY METRICS & SLA BAR (4-column grid) -->
-      <section class="w-full bg-surface-container-low py-space-xl">
-        <div class="max-w-7xl mx-auto px-margin grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
-          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
-            <div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-space-xs">Throughput Capacity
-            </div>
-            <div class="font-headline-lg text-headline-lg text-on-surface font-code-table">48,210+</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Flows Analysed / Hour</div>
-          </div>
-          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
-            <div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-space-xs">Detection Precision
-            </div>
-            <div class="font-headline-lg text-headline-lg text-primary font-code-table">99.42%</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Ensemble Accuracy (NSL-KDD &amp;
-              Campus-2026)</div>
-          </div>
-          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
-            <div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-space-xs">Inference Speed</div>
-            <div class="font-headline-lg text-headline-lg text-on-surface font-code-table">1.42 ms</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Mean Per-Flow Inference Latency
-            </div>
-          </div>
-          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
-            <div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-space-xs">Privacy Architecture
-            </div>
-            <div class="font-headline-lg text-headline-lg text-on-surface font-code-table">64-Byte</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">L2/L3 Header Truncation (Zero PII
-              Retention)</div>
-          </div>
-        </div>
-      </section>
-      <!-- 3. CORE CAPABILITIES (6-card 3x2 grid) -->
-      <section class="w-full bg-surface py-space-2xl">
-        <div class="max-w-7xl mx-auto px-margin">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
-            <div>
-              <span class="font-code-sm text-code-sm uppercase text-primary tracking-wider">01 / OPERATIONAL
-                CAPABILITIES</span>
-              <h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">Engineered for High-Density
-                Campus &amp; Enterprise NOCs</h2>
-            </div>
-            <span class="font-code-sm text-code-sm text-on-surface-variant">LINE-RATE TELEMETRY • ZERO BLIND
-              SPOTS</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
-            <!-- Card 1 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div
-                  class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center mb-space-md">
-                  <span class="material-symbols-outlined">memory</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Real-Time Packet Ingestion
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Zero-copy AF_PACKET &amp; eBPF ring buffers capturing 10GbE border traffic without packet drops.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-space-xs rounded font-code-sm text-code-sm text-on-surface-variant">
-                NIC: eth0 • RING: 4096-SLOT
-              </div>
-            </div>
-            <!-- Card 2 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div
-                  class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center mb-space-md">
-                  <span class="material-symbols-outlined">radar</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">5-Class Attack Classification
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Granular detection across Normal, DoS, Probe, R2L, and U2R vectors using calibrated ensemble
-                  thresholds.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-space-xs rounded font-code-sm text-code-sm text-on-surface-variant">
-                CLASSES: NORMAL | DOS | PROBE | R2L | U2R
-              </div>
-            </div>
-            <!-- Card 3 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div
-                  class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center mb-space-md">
-                  <span class="material-symbols-outlined">hub</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">SHAP Feature Explainability
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  TreeSHAP attribution on every flagged alert showing exact contributing features (serror_rate, count,
-                  dst_host_srv_count).
-                </p>
-              </div>
-              <div
-                class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-space-xs rounded font-code-sm text-code-sm text-on-surface-variant">
-                EXPLAINER: TREESHAP • &lt;0.8ms OVERHEAD
-              </div>
-            </div>
-            <!-- Card 4 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div
-                  class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center mb-space-md">
-                  <span class="material-symbols-outlined">bolt</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Automated Incident Playbooks
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  One-click eBPF XDP ingress drops, iptables rate-limiting, and VLAN sandbox isolation with
-                  Jira/ServiceNow sync.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-space-xs rounded font-code-sm text-code-sm text-on-surface-variant">
-                MITIGATION: XDP_DROP • IPTABLES
-              </div>
-            </div>
-            <!-- Card 5 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div
-                  class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center mb-space-md">
-                  <span class="material-symbols-outlined">manage_search</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Offline PCAP &amp; CSV
-                  Forensics</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Batch ingestion up to 500 MB for retrospective threat hunting and downloadable executive PDF/CSV
-                  reports.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-space-xs rounded font-code-sm text-code-sm text-on-surface-variant">
-                MAX BATCH: 500MB • EXPORT: PDF / CSV
-              </div>
-            </div>
-            <!-- Card 6 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div
-                  class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center mb-space-md">
-                  <span class="material-symbols-outlined">verified_user</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Tamper-Evident Audit Ledger
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Immutable WORM operational logs with RFC-3161 cryptographic timestamps and RBAC access control.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-space-xs rounded font-code-sm text-code-sm text-on-surface-variant">
-                STORAGE: WORM • RFC-3161 TSA
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- 4. ML ENSEMBLE & BENCHMARK TRANSPARENCY (2-column split) -->
-      <section class="w-full bg-surface-container-low py-space-2xl" id="benchmarks">
-        <div class="max-w-7xl mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-start">
-          <!-- Left Column -->
-          <div class="lg:col-span-5 min-w-0">
-            <span class="font-code-sm text-code-sm uppercase text-primary tracking-wider">02 / MODEL ARCHITECTURE</span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs mb-space-md">
-              Transparent, Reproducible Detection Models
-            </h2>
-            <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
-              Our hybrid ensemble combines Random Forest, XGBoost, and Bi-LSTM architectures to capture both tabular
-              flow statistics and temporal packet sequences.
-            </p>
-            <div class="space-y-space-md">
-              <div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
-                <div class="font-title-md text-title-md text-on-surface mb-space-xxs">SMOTE Minority-Class Balancing
-                </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant">
-                  Synthetic oversampling during training ensures high recall on rare U2R (User-to-Root) and R2L
-                  (Remote-to-Local) exploits without inflating false positives.
-                </p>
-              </div>
-              <div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
-                <div class="font-title-md text-title-md text-on-surface mb-space-xxs">RobustScaler Feature Normalization
-                </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant">
-                  Median and interquartile range scaling across all 41 NSL-KDD features prevents volumetric DoS spikes
-                  from distorting model decision boundaries.
-                </p>
-              </div>
-            </div>
-          </div>
-          <!-- Right Column: Benchmark Comparison Table -->
-          <div class="lg:col-span-7 min-w-0">
-            <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
-              <div class="px-space-lg py-space-md bg-surface-container flex items-center justify-between">
-                <span class="font-headline-sm text-headline-sm text-on-surface">Model Benchmark Comparison (NSL-KDD
-                  &amp; Campus-2026)</span>
-                <span class="font-code-sm text-code-sm text-primary">ONNX RUNTIME</span>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
-                      <th class="py-space-sm px-space-lg">Model Architecture</th>
-                      <th class="py-space-sm px-space-md text-right">Accuracy</th>
-                      <th class="py-space-sm px-space-md text-right">F1-Score</th>
-                      <th class="py-space-sm px-space-lg text-right">False Positive Rate</th>
-                    </tr>
-                  </thead>
-                  <tbody class="font-code-table text-code-table">
-                    <tr class="hover:bg-surface-container-low transition-colors">
-                      <td class="py-space-md px-space-lg text-on-surface">Random Forest (n=200)</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface">98.84%</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface-variant">0.9881</td>
-                      <td class="py-space-md px-space-lg text-right text-on-surface-variant">0.51%</td>
-                    </tr>
-                    <tr class="hover:bg-surface-container-low transition-colors">
-                      <td class="py-space-md px-space-lg text-on-surface">XGBoost (max_depth=8)</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface">99.12%</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface-variant">0.9909</td>
-                      <td class="py-space-md px-space-lg text-right text-on-surface-variant">0.38%</td>
-                    </tr>
-                    <tr class="hover:bg-surface-container-low transition-colors">
-                      <td class="py-space-md px-space-lg text-on-surface">Bi-LSTM (2-Layer)</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface">97.65%</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface-variant">0.9760</td>
-                      <td class="py-space-md px-space-lg text-right text-on-surface-variant">0.89%</td>
-                    </tr>
-                    <tr class="hover:bg-surface-container-low transition-colors">
-                      <td class="py-space-md px-space-lg text-on-surface">Transformer (4-Head)</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface">98.15%</td>
-                      <td class="py-space-md px-space-md text-right text-on-surface-variant">0.9811</td>
-                      <td class="py-space-md px-space-lg text-right text-on-surface-variant">0.64%</td>
-                    </tr>
-                    <tr class="bg-primary-fixed text-on-primary-fixed font-semibold">
-                      <td class="py-space-md px-space-lg flex items-center gap-space-sm">
-                        <span class="w-2 h-2 rounded-full bg-primary"></span>
-                        <span>Ensemble (Active)</span>
-                      </td>
-                      <td class="py-space-md px-space-md text-right">99.42%</td>
-                      <td class="py-space-md px-space-md text-right">0.9941</td>
-                      <td class="py-space-md px-space-lg text-right">0.24%</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- 5. SENSOR FLEET & DEPLOYMENT ARCHITECTURE (3-column horizontal flow) -->
-      <section class="w-full bg-surface py-space-2xl">
-        <div class="max-w-7xl mx-auto px-margin">
-          <div class="mb-space-xl">
-            <span class="font-code-sm text-code-sm uppercase text-primary tracking-wider">03 / DEPLOYMENT
-              PIPELINE</span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">Sensor Fleet &amp; Telemetry
-              Architecture</h2>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
-            <!-- Step 1 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="font-code-sm text-code-sm text-primary uppercase mb-space-sm">01 / Edge Capture (eBPF &amp;
-                  AF_PACKET)</div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Line-Rate SPAN/TAP Ingestion
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Mirroring SPAN/TAP traffic on <span class="font-code-sm text-code-sm text-on-surface">gateway-core-01
-                    (eth0)</span> with 64-byte privacy truncation at the kernel boundary.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg flex items-center justify-between font-code-sm text-code-sm text-on-surface-variant bg-surface-container-low px-space-sm py-space-xs rounded">
-                <span>STAGE: INGEST</span>
-                <span class="material-symbols-outlined text-[16px] text-primary">arrow_forward</span>
-              </div>
-            </div>
-            <!-- Step 2 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="font-code-sm text-code-sm text-primary uppercase mb-space-sm">02 / Feature Extraction &amp;
-                  Inference</div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">41-Feature Vectorization</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Real-time NSL-KDD flow aggregation and TensorRT/ONNX ensemble scoring in <span
-                    class="font-code-sm text-code-sm text-on-surface">1.42ms</span> per flow.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg flex items-center justify-between font-code-sm text-code-sm text-on-surface-variant bg-surface-container-low px-space-sm py-space-xs rounded">
-                <span>STAGE: INFERENCE</span>
-                <span class="material-symbols-outlined text-[16px] text-primary">arrow_forward</span>
-              </div>
-            </div>
-            <!-- Step 3 -->
-            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="font-code-sm text-code-sm text-primary uppercase mb-space-sm">03 / Triage, SHAP &amp;
-                  Containment</div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Automated Mitigation &amp;
-                  SIEM</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Analyst verification console, automated eBPF XDP mitigation, and SIEM/Syslog RFC-5424 dispatch.
-                </p>
-              </div>
-              <div
-                class="mt-space-lg flex items-center justify-between font-code-sm text-code-sm text-on-surface-variant bg-surface-container-low px-space-sm py-space-xs rounded">
-                <span>STAGE: CONTAINMENT</span>
-                <span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- 6. COMPLIANCE & PRIVACY CALLOUT BANNER (Deep Navy Surface) -->
-      <section class="w-full bg-inverse-surface text-inverse-on-surface py-space-2xl">
-        <div
-          class="max-w-7xl mx-auto px-margin flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-xl">
-          <div class="max-w-2xl">
-            <div class="font-code-sm text-code-sm uppercase text-primary-fixed-dim mb-space-xs">GOVERNANCE &amp; DATA
-              PROTECTION</div>
-            <h2 class="font-headline-lg text-headline-lg text-inverse-on-surface mb-space-sm">
-              Built for Academic &amp; Enterprise Governance
-            </h2>
-            <p class="font-body-md text-body-md text-on-tertiary-container">
-              Engineered for FERPA &amp; ISO-27001 compliance with mandatory 64-byte payload truncation, zero PII
-              retention, and 256-bit TLS encrypted analyst sessions.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-space-md shrink-0">
-            <a class="px-space-lg py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors"
-              data-path="compliance" href="pages/compliance.html">
-              Explore Compliance Docs
-            </a>
-            <a class="px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors"
-              data-path="platform" href="index.html">
-              Sign In to Console
-            </a>
-          </div>
-        </div>
-      </section>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#scene-01" aria-current="page">Home</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="walkthrough.html">Project walkthrough</a>
+    <button type="button" class="btn btn-primary" id="mobile-signin-btn" style="width: 100%; margin-top: 4px;">Sign In</button>
+  </nav>
+
+  <!-- ========================================================================
+       DOCKED SPATIAL NODE TELEMETRY INSPECTOR CARD
+       ======================================================================== -->
+  <aside class="telemetry-popover" id="telemetry-popover" role="dialog" aria-labelledby="insp-node-name" aria-hidden="true">
+    <div class="popover-head">
+      <span class="popover-title" id="insp-node-name">Core-NIDS-Engine</span>
+      <button type="button" class="popover-close" id="popover-close-btn" aria-label="Dismiss telemetry card">&times;</button>
     </div>
-  </main>
-  <footer class="w-full bg-surface-container-low py-space-2xl">
-    <div class="max-w-7xl mx-auto px-margin">
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-space-xl pb-space-xl">
-        <div class="md:col-span-1">
-          <div class="flex items-center gap-space-sm mb-space-md"><span
-              class="material-symbols-outlined text-primary text-[20px]">shield</span><span
-              class="font-headline-sm text-headline-sm uppercase text-on-surface">NIDS</span></div>
-          <p class="font-body-sm text-body-sm text-on-surface-variant">Network Intrusion Detection &amp; Traffic
-            Analysis for Campus NOCs and Academic Security Teams.</p>
+    <div class="popover-grid">
+      <div class="popover-cell">
+        <span class="popover-cell-label">SUBNET CIDR</span>
+        <span class="popover-cell-val mono" id="insp-node-cidr">10.24.0.0/24</span>
+      </div>
+
+      <div class="popover-cell">
+        <span class="popover-cell-label">PROTOCOL MIX</span>
+        <span class="popover-cell-val mono" id="insp-node-proto">TCP 68% / TLS 24%</span>
+      </div>
+      <div class="popover-cell">
+        <span class="popover-cell-label">INSPECTION STATUS</span>
+        <span class="popover-cell-val mono" id="insp-node-status" style="color: var(--status-safe);">SPAN Active</span>
+      </div>
+    </div>
+    <p class="popover-role" id="insp-node-role">
+      Central hybrid ML inference tower computing live SHAP feature attributions.
+    </p>
+  </aside>
+
+  <!-- ========================================================================
+       CONTINUOUS 7-CHAPTER CONNECTED 3D STORYTELLING JOURNEY
+       ======================================================================== -->
+  <main class="scroll-journey" id="scroll-journey">
+
+    <!-- 01 — DIGITAL NETWORK ENVIRONMENT (HERO) -->
+    <section class="scene-band" id="scene-01" data-scene="0">
+      <div class="glass-panel">
+        <h1>Intelligent defense across every network route.</h1>
+        <p class="lead">
+          Detect and classify intrusions with machine learning and deep learning, then explain every alert so analysts can act on the most serious threats first.
+        </p>
+        <div class="cta-group">
+          <a href="walkthrough.html" class="btn btn-primary">Project walkthrough</a>
         </div>
-        <div>
-          <h3 class="font-label-sm text-label-sm uppercase text-on-surface mb-space-md">Platform</h3>
-          <ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-            <li><a class="hover:text-on-surface transition-colors" data-path="platform" href="index.html">Overview</a>
-            </li>
-            <li><a class="hover:text-on-surface transition-colors" data-path="capabilities"
-                href="pages/capabilities.html">Capabilities</a></li>
-            <li><a class="hover:text-on-surface transition-colors" data-path="architecture"
-                href="pages/architecture.html">Architecture</a></li>
-            <li><a class="hover:text-on-surface transition-colors" data-path="models"
-                href="pages/ml-models.html">Detection Models</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="font-label-sm text-label-sm uppercase text-on-surface mb-space-md">Security &amp; Compliance</h3>
-          <ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-            <li><a class="hover:text-on-surface transition-colors" data-path="compliance"
-                href="pages/compliance.html">FERPA &amp; ISO-27001</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Data Privacy</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Audit Logs</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Incident Response</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="font-label-sm text-label-sm uppercase text-on-surface mb-space-md">Documentation</h3>
-          <ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-            <li><a class="hover:text-on-surface transition-colors" href="#">API Reference</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Sensor Deployment</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Packet Schema</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Release Notes</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="font-label-sm text-label-sm uppercase text-on-surface mb-space-md">Organization</h3>
-          <ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-            <li><a class="hover:text-on-surface transition-colors" href="#">NOC Operations</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Research &amp; Telemetry</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">Contact Security</a></li>
-            <li><a class="hover:text-on-surface transition-colors" href="#">System Status</a></li>
-          </ul>
+        <div class="metric-strip">
+          <div>
+            <div class="metric-val mono">5 classes</div>
+            <div class="metric-lbl">Normal, DoS, Probe, R2L, U2R</div>
+          </div>
+          <div>
+            <div class="metric-val mono">41 features</div>
+            <div class="metric-lbl">NSL-KDD feature set</div>
+          </div>
+          <div>
+            <div class="metric-val mono">SHAP</div>
+            <div class="metric-lbl">Explainable alerts</div>
+          </div>
         </div>
       </div>
-      <div
-        class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
-        <span><br></span><span>FERPA &amp; ISO-27001 Compliant • 256-bit TLS</span></div>
-    </div>
-  </footer>
+    </section>
 
+    <!-- 02 — MOVE THROUGH THE SERVER INFRASTRUCTURE -->
+    <section class="scene-band" id="scene-02" data-scene="1">
+      <div class="glass-panel">
+        <h2>Eight modular clusters linked by fiber pathways.</h2>
+        <p class="lead">
+          Border routers, web proxies, identity vaults, and compute racks. Select a cluster to see its profile.
+        </p>
+        <div class="node-chips" role="group" aria-label="Inspect network hardware node">
+          <button type="button" class="node-chip active" data-node="core"><span class="chip-dot"></span> Core-NIDS-Engine</button>
+          <button type="button" class="node-chip" data-node="wan"><span class="chip-dot"></span> WAN-Edge-01</button>
+          <button type="button" class="node-chip" data-node="tap"><span class="chip-dot"></span> Optical-SPAN-Tap</button>
+          <button type="button" class="node-chip" data-node="app"><span class="chip-dot"></span> App-Gateway-02</button>
+          <button type="button" class="node-chip" data-node="auth"><span class="chip-dot"></span> Auth-Directory-DB</button>
+          <button type="button" class="node-chip" data-node="hpc"><span class="chip-dot"></span> Subnets-HPC-A</button>
+          <button type="button" class="node-chip" data-node="vault"><span class="chip-dot"></span> Storage-Vault-01</button>
+          <button type="button" class="node-chip" data-node="soc"><span class="chip-dot"></span> SOC-Relay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — LIVE TRAFFIC CAPTURE -->
+    <section class="scene-band" id="scene-03" data-scene="2">
+      <div class="glass-panel">
+        <h2>Capture headers without slowing production traffic.</h2>
+        <p class="lead">
+          An optical tap copies 64-byte L2–L4 headers to the detection engine. Application payloads are not stored.
+        </p>
+        <div class="threat-box">
+          <div class="threat-row">
+            <span class="mono" style="color: var(--ink-muted);">MIRROR BUS</span>
+            <span class="mono" style="font-weight: 600;">Optical-SPAN-Tap &rarr; Core-NIDS-Engine</span>
+          </div>
+          <div class="threat-row">
+            <span class="mono" style="color: var(--ink-muted);">HEADER COPY</span>
+            <span class="mono" style="color: var(--accent-blue); font-weight: 600;">64 bytes (L2–L4)</span>
+          </div>
+          <div class="threat-row">
+            <span class="mono" style="color: var(--ink-muted);">PAYLOAD STORAGE</span>
+            <span class="badge badge-verified">Not stored</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — INTRODUCE SUSPICIOUS NETWORK ACTIVITY -->
+    <section class="scene-band" id="scene-04" data-scene="3">
+      <div class="glass-panel">
+        <h2>Isolate attacks without halting clean traffic.</h2>
+        <p class="lead">
+          Each flow is scored as Normal or as one of four attack types. Suspicious traffic is flagged and isolated while normal traffic continues.
+        </p>
+
+        <div class="scenario-switcher" role="group" aria-label="Attack Vector Simulator">
+          <button type="button" class="scenario-btn" data-scenario="syn">
+            <span class="scenario-btn-code">DoS</span>
+            <span class="scenario-btn-name">SYN flood</span>
+          </button>
+          <button type="button" class="scenario-btn" data-scenario="probe">
+            <span class="scenario-btn-code">Probe</span>
+            <span class="scenario-btn-name">Stealth port scan</span>
+          </button>
+          <button type="button" class="scenario-btn" data-scenario="ssh">
+            <span class="scenario-btn-code">R2L</span>
+            <span class="scenario-btn-name">SSH brute-force</span>
+          </button>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <button type="button" class="btn btn-secondary" id="clear-scenario-btn" style="width: 100%; font-size: 13px;">Clear scenario</button>
+        </div>
+
+        <div class="threat-box">
+          <div class="threat-row">
+            <span class="mono" style="color: var(--ink-muted);">ACTIVE VECTOR</span>
+            <span class="badge badge-blue" id="sim-vector-badge">Select a scenario above</span>
+          </div>
+          <div class="threat-row">
+            <span class="mono" style="color: var(--ink-muted);">ISOLATED SERVER</span>
+            <span class="mono" id="sim-conduit-label">None</span>
+          </div>
+          <div class="threat-row">
+            <span class="mono" style="color: var(--ink-muted);">KEY TELEMETRY</span>
+            <span class="mono" id="sim-telemetry-metric" style="color: var(--ink-secondary); font-weight: 600;">No active isolation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — CENTRAL DETECTION ENGINE -->
+    <section class="scene-band" id="scene-05" data-scene="4">
+      <div class="glass-panel">
+        <h2>One engine, several models, one priority score.</h2>
+        <p class="lead">
+          Random Forest, XGBoost, LSTM, and Transformer models analyse flow features. Each alert is ranked by severity &times; confidence, so the most serious threats reach analysts first.
+        </p>
+        <div class="metric-strip">
+          <div>
+            <div class="metric-val mono">4 models</div>
+            <div class="metric-lbl">Random Forest · XGBoost · LSTM · Transformer</div>
+          </div>
+          <div>
+            <div class="metric-val mono">5 classes</div>
+            <div class="metric-lbl">Normal, DoS, Probe, R2L, U2R</div>
+          </div>
+          <div>
+            <div class="metric-val mono">Priority</div>
+            <div class="metric-lbl">Severity &times; confidence ranking</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — EXPLAINABLE AI -->
+    <section class="scene-band" id="scene-06" data-scene="5">
+      <div class="glass-panel glass-panel-wide">
+        <h2>Every alert comes with its reasons.</h2>
+        <p class="lead">
+          SHAP and DeepLIFT show which features pushed each verdict, so analysts can check it before responding.
+        </p>
+
+        <div class="ml-grid" role="tablist" aria-label="4-Stage ML Pipeline">
+          <button type="button" class="ml-card active" role="tab" aria-selected="true" data-mlstage="0">
+            <div class="ml-card-idx">Capture</div>
+            <div class="ml-card-title">Header sanitization</div>
+            <div class="ml-card-sub">64-byte header capture with payloads removed.</div>
+          </button>
+          <button type="button" class="ml-card" role="tab" aria-selected="false" data-mlstage="1">
+            <div class="ml-card-idx">Features</div>
+            <div class="ml-card-title">Flow feature extraction</div>
+            <div class="ml-card-sub">Builds flow features and balances the classes for training.</div>
+          </button>
+          <button type="button" class="ml-card" role="tab" aria-selected="false" data-mlstage="2">
+            <div class="ml-card-idx">Detection</div>
+            <div class="ml-card-title">Model ensemble</div>
+            <div class="ml-card-sub">Random Forest and XGBoost, with LSTM and Transformer models for deep detection.</div>
+          </button>
+          <button type="button" class="ml-card" role="tab" aria-selected="false" data-mlstage="3">
+            <div class="ml-card-idx">Explanation</div>
+            <div class="ml-card-title">SHAP attribution</div>
+            <div class="ml-card-sub">Shows which features drove each verdict.</div>
+          </button>
+        </div>
+
+        <div class="ml-detail" id="ml-detail-panel">
+          <div>
+            <span class="badge badge-blue" id="ml-stage-badge" style="margin-bottom: 8px;">Capture · Header sanitization</span>
+            <h3 id="ml-stage-title" style="font-size: 16.5px; margin-bottom: 6px;">Header sanitization</h3>
+            <p id="ml-stage-desc" style="font-size: 13.5px; color: var(--ink-secondary);">
+              64-byte header capture with payloads removed.
+            </p>
+          </div>
+          <div class="shap-list" id="ml-stage-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 — ANALYST DASHBOARD -->
+    <section class="scene-band" id="scene-07" data-scene="6">
+      <div class="platform-stack">
+        <div>
+          <h2>A single view of live traffic, attacks, and trends.</h2>
+        </div>
+
+        <div class="dash-frame">
+          <div class="dash-header">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span class="mono" style="font-size: 13px; font-weight: 700; color: var(--ink-primary);">NIDS Console</span>
+              <span class="status-pill-live"><span class="status-pill-live-dot" aria-hidden="true"></span>Monitoring</span>
+            </div>
+            <div class="cat-filters" role="group" aria-label="Filter alerts by class">
+              <button type="button" class="cat-btn active" data-cat="All">All</button>
+              <button type="button" class="cat-btn" data-cat="DoS">DoS</button>
+              <button type="button" class="cat-btn" data-cat="Probe">Probe</button>
+              <button type="button" class="cat-btn" data-cat="R2L">R2L</button>
+              <button type="button" class="cat-btn" data-cat="Normal">Normal</button>
+            </div>
+          </div>
+
+          <div class="dash-content">
+            <div class="table-scroll-wrap">
+              <table class="telemetry-table">
+                <thead>
+                  <tr>
+                    <th>Alert ID</th>
+                    <th>Time</th>
+                    <th>Source &rarr; Destination</th>
+                    <th>Class</th>
+                    <th>Confidence</th>
+                    <th>Priority</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-alert-tbody">
+                  <tr data-flow="ALT-9402" data-cat="DoS">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9402</td>
+                    <td class="mono cell-nowrap">14:22:08</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.14</span> &rarr; <span class="ip-nowrap">10.24.12.10</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-critical badge-class-pill">DoS</span></td>
+                    <td class="mono cell-nowrap">99.4%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-alert); font-weight: 600;">Critical</td>
+                  </tr>
+                  <tr class="selected" data-flow="ALT-9408" data-cat="Probe">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9408</td>
+                    <td class="mono cell-nowrap">14:21:54</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.27</span> &rarr; <span class="ip-nowrap">10.24.64.12</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-warn badge-class-pill">Probe</span></td>
+                    <td class="mono cell-nowrap">96.2%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-warn); font-weight: 600;">High</td>
+                  </tr>
+                  <tr data-flow="ALT-9415" data-cat="R2L">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9415</td>
+                    <td class="mono cell-nowrap">14:20:39</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.52</span> &rarr; <span class="ip-nowrap">10.24.20.14</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-critical badge-class-pill">R2L</span></td>
+                    <td class="mono cell-nowrap">98.1%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-alert); font-weight: 600;">High</td>
+                  </tr>
+                  <tr data-flow="ALT-9419" data-cat="DoS">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">ALT-9419</td>
+                    <td class="mono cell-nowrap">14:19:12</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">198.51.100.41</span> &rarr; <span class="ip-nowrap">10.24.12.10</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-critical badge-class-pill">DoS</span></td>
+                    <td class="mono cell-nowrap">97.6%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-alert); font-weight: 600;">High</td>
+                  </tr>
+                  <tr data-flow="FLW-9380" data-cat="Normal">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">FLW-9380</td>
+                    <td class="mono cell-nowrap">14:18:45</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">10.24.64.12</span> &rarr; <span class="ip-nowrap">10.24.80.14</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-safe badge-class-pill">Normal</span></td>
+                    <td class="mono cell-nowrap">99.8%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-safe); font-weight: 600;">Low</td>
+                  </tr>
+                  <tr data-flow="FLW-9384" data-cat="Normal">
+                    <td class="mono cell-nowrap" style="font-weight: 600;">FLW-9384</td>
+                    <td class="mono cell-nowrap">14:17:31</td>
+                    <td class="mono cell-route"><span class="ip-nowrap">10.24.12.10</span> &rarr; <span class="ip-nowrap">10.24.80.14</span></td>
+                    <td class="cell-nowrap"><span class="badge badge-solid-safe badge-class-pill">Normal</span></td>
+                    <td class="mono cell-nowrap">99.5%</td>
+                    <td class="mono cell-nowrap" style="color: var(--status-safe); font-weight: 600;">Low</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <aside class="dash-sidebar" aria-live="polite">
+              <div>
+                <div class="drawer-header-row">
+                  <h3 id="drawer-flow-title" style="font-size: 14.5px; line-height: 1.3; flex: 1; min-width: 0; overflow-wrap: anywhere;">ALT-9408 · Probe: Stealth Port Scan</h3>
+                  <span class="badge badge-solid-warn badge-class-pill" id="drawer-class-badge">Probe</span>
+                </div>
+
+                <div class="drawer-meta-list">
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Source</span>
+                    <span class="drawer-meta-val" id="drawer-src" title="198.51.100.27">198.51.100.27</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Destination</span>
+                    <span class="drawer-meta-val" id="drawer-dst" title="10.24.64.12">10.24.64.12</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Protocol</span>
+                    <span class="drawer-meta-val" id="drawer-proto" title="TCP">TCP</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Verdict</span>
+                    <span class="drawer-meta-val" id="drawer-verdict" title="Attack · Probe">Attack &middot; Probe</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Confidence</span>
+                    <span class="drawer-meta-val" id="drawer-conf" title="96.2%">96.2%</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Priority</span>
+                    <span class="drawer-meta-val" id="drawer-prio" title="High">High</span>
+                  </div>
+                  <div class="drawer-meta-row">
+                    <span class="drawer-meta-key">Status</span>
+                    <span class="drawer-meta-val" id="drawer-status" title="Open">Open</span>
+                  </div>
+                </div>
+
+                <div class="mono" style="font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-bottom: 8px; text-transform: uppercase;">Why it was flagged</div>
+                <div class="shap-list" id="drawer-shap-bars"></div>
+
+                <div class="drawer-actions">
+                  <button type="button" class="drawer-action-btn" data-action="Investigating">Acknowledge</button>
+                  <button type="button" class="drawer-action-btn" data-action="Isolated">Isolate source</button>
+                  <button type="button" class="drawer-action-btn" data-action="Benign">Mark as benign</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="nav-cards-grid">
+          <a href="#scene-02" class="pillar-card">
+            <div>
+              <h3>Features</h3>
+              <p>Real-time capture, five-class detection, explainable alerts, and alert prioritisation.</p>
+            </div>
+            <span class="pillar-arrow">View features &rarr;</span>
+          </a>
+
+          <a href="#scene-06" class="pillar-card">
+            <div>
+              <h3>Architecture</h3>
+              <p>Capture, feature extraction, ML and deep detectors, a decision layer, and a Flask + React dashboard.</p>
+            </div>
+            <span class="pillar-arrow">View architecture &rarr;</span>
+          </a>
+
+          <a href="#scene-04" class="pillar-card">
+            <div>
+              <h3>Problem</h3>
+              <p>Signature tools miss zero-day attacks, and anomaly tools raise too many false positives. This project addresses both.</p>
+            </div>
+            <span class="pillar-arrow">View detection &rarr;</span>
+          </a>
+
+
+        </div>
+
+        <div class="overview-band">
+          <div>
+            <div class="overview-band-kicker">PROJECT OVERVIEW</div>
+            <h3>Explainable intrusion detection for modern networks.</h3>
+            <p>Machine learning and deep learning models classify Normal, DoS, Probe, R2L, and U2R traffic, and SHAP and DeepLIFT explain every alert.</p>
+          </div>
+          <a href="walkthrough.html" class="btn btn-white">Project walkthrough</a>
+        </div>
+
+        <footer class="site-footer-grid-wrap">
+          <div class="site-footer-grid">
+            <div>
+              <div class="brand-mark" style="margin-bottom: 10px;">
+                <span class="brand-emblem" aria-hidden="true">
+                  <span class="brand-emblem-dot"></span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </span>
+                <span>NIDS</span>
+              </div>
+              <p style="font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5;">
+                Network intrusion detection and traffic analysis for modern networks.
+              </p>
+            </div>
+
+            <div>
+              <div class="footer-col-title">PLATFORM</div>
+              <ul class="footer-col-list">
+                <li><a href="#scene-01">Overview</a></li>
+                <li><a href="#scene-02">Capabilities</a></li>
+                <li><a href="#scene-06">Architecture</a></li>
+                <li><a href="#scene-05">Detection Models</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col-title">PROJECT</div>
+              <ul class="footer-col-list">
+                <li><a href="walkthrough.html#problem-statement">Problem Statement</a></li>
+                <li><a href="walkthrough.html#objectives">Objectives</a></li>
+                <li><a href="walkthrough.html#implementation-plan">Implementation Plan</a></li>
+                <li><a href="walkthrough.html#future-enhancements">Future Enhancements</a></li>
+              </ul>
+            </div>
+
+            <div id="contact">
+              <div class="footer-col-title">ORGANISATION</div>
+              <ul class="footer-col-list">
+                <li>Dr.ACS College of Engineering</li>
+                <li>Department of Cybersecurity and Artificial Intelligence</li>
+                <li>Bengaluru, Karnataka</li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       750MS SPATIAL PORTAL LOGIN OVERLAY
+       ======================================================================== -->
+  <section class="login-portal-overlay" id="login-portal-overlay" role="dialog" aria-modal="true" aria-labelledby="portal-login-title" aria-hidden="true">
+    <div class="login-portal-card" id="login-portal-card">
+      <div class="login-card-top">
+        <span class="brand-mark" style="font-size: 15px;">
+          <span class="brand-emblem" style="width: 28px; height: 28px;" aria-hidden="true">
+            <span class="brand-emblem-dot"></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <span>Core-NIDS Gateway</span>
+        </span>
+        <button type="button" class="return-btn" id="return-network-btn">&larr; Return to Network</button>
+      </div>
+
+      <h2 id="portal-login-title" style="font-size: 22px; margin-bottom: 6px;">Operator Authentication</h2>
+      <p style="font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 12px;">
+        Verify institutional credentials to enter the NIDS monitoring console.
+      </p>
+
+      <form id="portal-login-form" novalidate>
+        <div class="field-block">
+          <label for="portal-operator-id">Email or Operator ID</label>
+          <input type="text" id="portal-operator-id" name="operatorId" class="field-input" placeholder="you@campus.edu" required autocomplete="username" />
+        </div>
+
+        <div class="field-block">
+          <label for="portal-passphrase">Password</label>
+          <input type="password" id="portal-passphrase" name="passphrase" class="field-input" placeholder="••••••••••••" required autocomplete="current-password" />
+        </div>
+
+        <div class="mfa-toggle-row">
+          <label for="mfa-hardware-toggle" style="margin: 0; cursor: pointer;">Enter 6-Digit Authenticator OTP Now</label>
+          <input type="checkbox" id="mfa-hardware-toggle" style="width: 16px; height: 16px; accent-color: var(--accent-blue); cursor: pointer;" />
+        </div>
+
+        <div class="mfa-token-box" id="mfa-token-box">
+          <label for="portal-mfa-code" style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px;">6-Digit Authenticator Code</label>
+          <input type="text" id="portal-mfa-code" inputmode="numeric" maxlength="6" class="field-input mono" placeholder="000000" autocomplete="one-time-code" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+          Authenticate &amp; Enter Console
+        </button>
+
+        <div class="auth-status" id="portal-auth-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="portal-links-row">
+        <a href="pages/forgot-password.html">Forgot password?</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MODULAR SCRIPTS: CONFIG, AUTH, API & 3D OBSERVATORY
+       ======================================================================== -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/pages/landing.js"></script>
 </body>
-
 </html>

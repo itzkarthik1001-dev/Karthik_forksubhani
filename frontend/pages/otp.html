@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIDS – Two-factor verification</title>
+    <link rel="stylesheet" href="../css/tailwind.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body class="min-h-screen bg-[#F4F6F8] flex flex-col justify-between items-center py-8 px-4 text-[#101828]">
+
+    <main class="w-full flex flex-col items-center my-auto">
+      <div class="text-center mb-6">
+        <a href="../index.html" data-home-link class="inline-flex flex-col items-center no-underline">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-[6px] bg-[#0F2540] text-white mb-3 border border-[#0F2540]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h1 class="text-[24px] font-semibold text-[#101828] tracking-tight leading-none mb-1.5">NIDS</h1>
+        </a>
+        <p class="text-[14px] text-[#475467]">Network Intrusion Detection and Traffic Analysis</p>
+      </div>
+
+      <div class="w-full max-w-[400px] bg-white border border-[#D9DEE5] rounded-[6px] p-8 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
+        <div class="mb-6">
+          <h2 class="text-[20px] font-semibold text-[#101828] tracking-tight mb-1">Authenticator verification</h2>
+          <p class="text-[13px] text-[#475467] leading-relaxed" id="otp-subtitle">
+            Enter the 6-digit code from your authenticator app.
+          </p>
+        </div>
+
+        <div class="hidden items-start gap-2.5 p-3 mb-5 bg-[#FEF3F2] border-l-[3px] border-[#B42318] border border-[#FECDCA] rounded-r-[6px] text-[13px] text-[#B42318]" id="otp-error" role="alert" aria-live="polite">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+          </svg>
+          <span class="flex-1 font-medium leading-snug" id="otp-error-text">Invalid verification code.</span>
+        </div>
+
+        <div class="hidden mb-5 p-3.5 bg-[#F8FAFC] border border-[#D9DEE5] rounded-[6px] text-[12px] text-[#344054]" id="otp-setup-box">
+          <p class="font-semibold text-[#101828] mb-1">Scan QR Code in Google Authenticator</p>
+          <p class="text-[#475467] mb-2">Open Google Authenticator and scan this QR code, or enter the setup key below:</p>
+          <div class="flex justify-center bg-white border border-[#D9DEE5] rounded p-3 mb-2.5">
+            <img id="otp-qr-img" alt="Google Authenticator QR Code" class="w-40 h-40" />
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-white border border-[#D9DEE5] rounded px-2.5 py-1.5 mb-2">
+            <code id="otp-setup-secret" class="font-mono text-[13px] font-semibold text-[#0F2540] select-all break-all"></code>
+            <button type="button" id="copySecretBtn" class="text-[11px] font-semibold text-[#0F2540] hover:underline shrink-0">Copy</button>
+          </div>
+          <p class="text-[11px] text-[#667085] break-all">URI: <code id="otp-setup-uri" class="font-mono"></code></p>
+        </div>
+
+        <form id="otpForm" class="space-y-4" novalidate>
+          <div>
+            <label class="block text-[13px] font-semibold text-[#475467] tracking-[0.04em] mb-1.5" for="otp-code">
+              6-digit code
+            </label>
+            <input
+              id="otp-code"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              placeholder="000000"
+              class="nids-input font-mono text-center tracking-[0.25em] text-[16px]"
+              required
+            />
+          </div>
+
+          <button type="submit" id="otpSubmitBtn" class="nids-btn-primary w-full">
+            <span id="otpBtnText">Verify and continue</span>
+          </button>
+        </form>
+
+        <div class="mt-6 text-center">
+          <a href="../index.html#signin" id="otp-back-link" class="text-[13px] font-medium text-[#475467] hover:text-[#101828] transition-colors">
+            ← Use a different account
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="w-full text-center py-4 mt-8 border-t border-[#D9DEE5]">
+      <div class="max-w-xl mx-auto space-y-1">
+        <p class="text-[13px] font-medium text-[#4B5563]">Network Intrusion Detection and Traffic Analysis (NIDS)</p>
+        <p class="text-[13px] text-[#6B7280]">Authorised use only. Activity on this system is logged.</p>
+      </div>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/pages/otp.js"></script>
+  </body>
+</html>

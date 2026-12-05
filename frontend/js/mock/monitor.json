@@ -1,0 +1,48 @@
+{
+  "interfaces": [
+    { "name": "Ethernet", "friendly_name": "Ethernet – Lab Monitor", "ip": "192.168.1.40", "state": "Up" },
+    { "name": "eth0", "friendly_name": "Campus Border (eth0)", "ip": "10.0.1.40", "state": "Up" },
+    { "name": "Loopback", "friendly_name": "Loopback (Local)", "ip": "127.0.0.1", "state": "Up" }
+  ],
+  "settings": {
+    "interface": "Ethernet",
+    "interface_ip": "192.168.1.40",
+    "mode": "simulation",
+    "pcap_file": "",
+    "placement": "mirror",
+    "thresholds": {
+      "new_connections_10s": 20,
+      "distinct_ports_10s": 10,
+      "incomplete_ratio": 70,
+      "baseline_multiple": 4,
+      "repeat_windows": 2
+    },
+    "baseline": {
+      "status": "Not learned",
+      "learning_minutes": 5,
+      "started_at": null,
+      "normal_connections_10s": 3,
+      "normal_bytes_per_sec": 12500
+    },
+    "retention": {
+      "flow_days": 7,
+      "alert_days": 30
+    },
+    "known_hosts": [
+      { "id": "HOST-01", "label": "Test Source (System A)", "ip": "192.168.1.10", "role": "Other", "allowed_ports": "80, 443", "is_monitor": false, "last_seen": null, "packets_seen": 0 },
+      { "id": "HOST-02", "label": "Web Server (System B)", "ip": "192.168.1.20", "role": "Web server", "allowed_ports": "80, 443, 22", "is_monitor": false, "last_seen": null, "packets_seen": 0 },
+      { "id": "HOST-03", "label": "Normal User (System C)", "ip": "192.168.1.30", "role": "Normal user", "allowed_ports": "80, 443, 53", "is_monitor": false, "last_seen": null, "packets_seen": 0 },
+      { "id": "HOST-04", "label": "Monitor Node (System D)", "ip": "192.168.1.40", "role": "Monitor", "allowed_ports": "5000", "is_monitor": true, "last_seen": null, "packets_seen": 0 }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "started_at": "2026-12-03T10:00:00Z",
+      "ended_at": null,
+      "reason": "Initial startup",
+      "expected_flow": "Lab subnet traffic",
+      "explanation": "Monitoring starts in Stopped state until an administrator clicks Start Monitoring."
+    }
+  ]
+}

@@ -1,122 +1,128 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const loginForm = document.getElementById('loginForm');
-  const usernameInput = document.getElementById('username');
-  const passwordInput = document.getElementById('password');
-  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-  const submitBtn = document.getElementById('submitBtn');
-  const btnSpinner = document.getElementById('btnSpinner');
-  const btnText = document.getElementById('btnText');
-  const alertError = document.getElementById('alert-error');
-  const alertLocked = document.getElementById('alert-locked');
-  const stateButtons = document.querySelectorAll('.state-btn');
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.NidsAuth && window.NidsAuth.isLoggedIn()) {
+    window.location.replace(window.NidsAuth.homeUrl());
+    return;
+  }
+
+  if (window.NidsAuth && window.NidsUI) {
+    var flash = window.NidsAuth.consumeFlashToast();
+    if (flash && flash.msg) {
+      window.NidsUI.showToast(flash.msg, flash.type || 'info');
+    }
+  }
+
+  var loginForm = document.getElementById('loginForm');
+  var usernameInput = document.getElementById('username');
+  var passwordInput = document.getElementById('password');
+  var togglePasswordBtn = document.getElementById('togglePasswordBtn');
+  var submitBtn = document.getElementById('submitBtn');
+  var btnSpinner = document.getElementById('btnSpinner');
+  var btnText = document.getElementById('btnText');
+  var alertError = document.getElementById('alert-error');
+  var alertErrorText = document.getElementById('alert-error-text');
+  var alertLocked = document.getElementById('alert-locked');
+
+  var failedAttempts = 0;
+  var lockoutTimer = null;
 
   function togglePasswordVisibility() {
     if (!passwordInput || !togglePasswordBtn) return;
-    if (passwordInput.type === 'password') {
-      passwordInput.type = 'text';
-      togglePasswordBtn.textContent = 'Hide';
-    } else {
-      passwordInput.type = 'password';
-      togglePasswordBtn.textContent = 'Show';
-    }
+    var showing = passwordInput.type === 'text';
+    passwordInput.type = showing ? 'password' : 'text';
+    togglePasswordBtn.textContent = showing ? 'Show' : 'Hide';
+    togglePasswordBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
   }
 
-  function clearAllStates() {
-    alertError.classList.add('hidden');
-    alertLocked.classList.add('hidden');
-    btnSpinner.classList.add('hidden');
-    btnText.textContent = 'Sign in';
-    submitBtn.disabled = false;
-    usernameInput.disabled = false;
-    passwordInput.disabled = false;
-
-    usernameInput.classList.remove(
-      'ring-2',
-      'ring-[#1D4ED8]/20',
-      'border-[#1D4ED8]',
-      'border-[#B42318]'
-    );
-    passwordInput.classList.remove(
-      'ring-2',
-      'ring-[#1D4ED8]/20',
-      'border-[#1D4ED8]',
-      'border-[#B42318]'
-    );
+  function clearFeedback() {
+    if (alertError) alertError.classList.add('hidden');
+    if (alertLocked) alertLocked.classList.add('hidden');
+    if (usernameInput) usernameInput.classList.remove('border-[#B42318]');
+    if (passwordInput) passwordInput.classList.remove('border-[#B42318]');
   }
 
-  function setState(state) {
-    clearAllStates();
+  function setLoading(loading) {
+    if (btnSpinner) btnSpinner.classList.toggle('hidden', !loading);
+    if (btnText) btnText.textContent = loading ? 'Signing in...' : 'Sign in';
+    if (submitBtn) submitBtn.disabled = loading;
+  }
 
-    stateButtons.forEach((btn) =>
-      btn.classList.remove('active', 'bg-[#0F2540]', 'text-white', 'border-[#0F2540]')
-    );
-    const activeBtn = document.getElementById('btn-' + state);
-    if (activeBtn) {
-      activeBtn.classList.add('active', 'bg-[#0F2540]', 'text-white', 'border-[#0F2540]');
+  function showError(msg) {
+    clearFeedback();
+    if (alertError) {
+      if (alertErrorText) alertErrorText.textContent = msg;
+      alertError.classList.remove('hidden');
+      alertError.classList.add('flex');
     }
+    if (usernameInput) usernameInput.classList.add('border-[#B42318]');
+    if (passwordInput) passwordInput.classList.add('border-[#B42318]');
+  }
 
-    switch (state) {
-      case 'default':
-        usernameInput.value = 'sjenkins';
-        passwordInput.value = '••••••••••••';
-        break;
-      case 'focused':
-        usernameInput.value = 'sjenkins';
-        passwordInput.value = '••••••••••••';
-        usernameInput.focus();
-        usernameInput.classList.add('border-[#1D4ED8]', 'ring-2', 'ring-[#1D4ED8]/20');
-        break;
-      case 'loading':
-        btnSpinner.classList.remove('hidden');
-        btnText.textContent = 'Signing in...';
-        submitBtn.disabled = true;
-        break;
-      case 'error':
-        alertError.classList.remove('hidden');
-        usernameInput.classList.add('border-[#B42318]');
-        passwordInput.classList.add('border-[#B42318]');
-        break;
-      case 'locked':
+  function startLockout(seconds) {
+    clearFeedback();
+    var remaining = seconds;
+    if (submitBtn) submitBtn.disabled = true;
+    if (usernameInput) usernameInput.disabled = true;
+    if (passwordInput) passwordInput.disabled = true;
+
+    function updateLockedText() {
+      var countdown = document.getElementById('lock-countdown');
+      if (countdown) countdown.textContent = String(remaining);
+      if (alertLocked) {
         alertLocked.classList.remove('hidden');
-        submitBtn.disabled = true;
-        usernameInput.disabled = true;
-        passwordInput.disabled = true;
-        break;
+        alertLocked.classList.add('flex');
+      }
     }
+
+    updateLockedText();
+    window.clearInterval(lockoutTimer);
+    lockoutTimer = window.setInterval(function () {
+      remaining -= 1;
+      if (remaining <= 0) {
+        window.clearInterval(lockoutTimer);
+        failedAttempts = 0;
+        if (alertLocked) alertLocked.classList.add('hidden');
+        if (submitBtn) submitBtn.disabled = false;
+        if (usernameInput) usernameInput.disabled = false;
+        if (passwordInput) passwordInput.disabled = false;
+      } else {
+        updateLockedText();
+      }
+    }, 1000);
   }
 
-  function triggerSubmit() {
-    const username = usernameInput.value.trim();
-    const password = passwordInput.value;
-    if (!username || !password) {
-      setState('error');
+  async function handleSubmit(e) {
+    e.preventDefault();
+    clearFeedback();
+
+    var email = usernameInput ? usernameInput.value.trim() : '';
+    var password = passwordInput ? passwordInput.value : '';
+
+    if (!email || !password) {
+      showError('Please enter both your email address and password.');
       return;
     }
-    setState('loading');
-    window.setTimeout(() => {
-      if (window.NidsAuth) {
-        window.NidsAuth.goToOverview();
-      } else {
-        window.location.href = 'overview.html';
-      }
-    }, 500);
+
+    setLoading(true);
+    var res = await window.NidsApi.login(email, password);
+    setLoading(false);
+
+    if (!res || !res.ok) {
+      showError((res && res.error) || 'Invalid credentials');
+      return;
+    }
+
+    if (res.data && (res.data.otpSessionToken || res.data.otpRequired)) {
+      var otpTok = res.data.otpSessionToken || res.data.tempToken;
+      var emailAddr = res.data.email || (res.data.user && res.data.user.email) || email;
+      window.NidsAuth.setPendingOtp(otpTok, emailAddr, res.data.setup || null);
+      window.location.href = 'otp.html';
+      return;
+    }
+
+    window.NidsAuth.setSession(res.data.token, res.data.user, res.data.expiresAt);
+    window.location.href = window.NidsAuth.homeUrl();
   }
 
-  stateButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const state = btn.dataset.loginState;
-      if (state) setState(state);
-    });
-  });
-
-  if (togglePasswordBtn) {
-    togglePasswordBtn.addEventListener('click', togglePasswordVisibility);
-  }
-
-  if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      triggerSubmit();
-    });
-  }
+  if (togglePasswordBtn) togglePasswordBtn.addEventListener('click', togglePasswordVisibility);
+  if (loginForm) loginForm.addEventListener('submit', handleSubmit);
 });

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project walkthrough — NIDS Platform</title>
+  <meta name="description" content="Project walkthrough for Network Intrusion Detection and Traffic Analysis (NIDS)." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/nids-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <div id="spatial-stage" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <a href="index.html" class="brand-mark">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </span>
+      <span>NIDS <span style="font-weight: 500; color: var(--ink-muted);">Platform</span></span>
+    </a>
+
+    <nav aria-label="Primary site navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="walkthrough.html" aria-current="page">Project walkthrough</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <a href="index.html#signin" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">Sign In</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="walkthrough.html" aria-current="page">Project walkthrough</a>
+    <a href="index.html#signin" style="color: var(--accent);">Sign In</a>
+  </nav>
+
+  <main class="content-shell">
+    <header class="page-header">
+      <div class="page-kicker">Project Documentation</div>
+      <h1>Project walkthrough</h1>
+      <p class="page-subtitle">Network Intrusion Detection and Traffic Analysis</p>
+    </header>
+
+    <section class="content-card" id="overview">
+      <h2>1. Overview</h2>
+      <p>
+        Signature-based tools such as Snort and Suricata watch network traffic for known attack patterns. They miss new (zero-day) attacks and flood analysts with alerts. This project proposes an intelligent NIDS that captures network traffic, extracts flow features, and detects intrusions using Random Forest, XGBoost, LSTM, and Transformer models. Detected traffic is classified as Normal, DoS, Probe, R2L, or U2R. Each alert is ranked by priority and explained using SHAP or DeepLIFT. A Flask and React dashboard shows live traffic, attacks, and trends, so analysts can act on the most serious threats first.
+      </p>
+    </section>
+
+    <section class="content-card" id="introduction">
+      <h2>2. Introduction</h2>
+      <p>
+        A Network Intrusion Detection System (NIDS) monitors network traffic and raises an alert when it finds an attack or unusual activity. Traditional tools such as Snort and Suricata rely on human-written signatures. They miss new attacks and produce so many alerts that analysts cannot review them all. Modern networks, including IoT, industrial, and maritime systems, add new attack surfaces, and encrypted traffic makes simple packet inspection less useful. The aim of this project is to build an intelligent system that analyses network traffic, detects and classifies intrusions, and explains its alerts. The project belongs primarily to the Cybersecurity and Artificial Intelligence domain.
+      </p>
+    </section>
+
+    <section class="content-card" id="problem-statement">
+      <h2>3. Problem statement</h2>
+      <ul class="content-list">
+        <li>Signature-based IDS cannot detect unknown or zero-day attacks, because they only match known attack patterns.</li>
+        <li>Anomaly-based IDS raise many false positives, so analysts face an alert flood and cannot review every alert.</li>
+        <li>Existing alerts are black-box: they do not explain why traffic was flagged, which slows down investigation.</li>
+        <li>Encrypted traffic and new IoT, industrial, and maritime networks make simple packet inspection less effective.</li>
+      </ul>
+      <p style="margin-top: 12px;">
+        There is a need for one system that detects and classifies intrusions accurately, explains its alerts, and presents traffic analysis in a dashboard.
+      </p>
+    </section>
+
+    <section class="content-card" id="objectives">
+      <h2>4. Objectives</h2>
+      <ul class="content-list">
+        <li><strong>Analyse the existing system:</strong> study signature-based, anomaly-based, and machine-learning IDS approaches and identify their limitations.</li>
+        <li><strong>Design the proposed system:</strong> capture traffic, detect and classify intrusions (DoS, Probe, R2L, U2R), and explain alerts.</li>
+        <li><strong>Implement using suitable technologies:</strong> Python, Scikit-learn, and PyTorch models, with Flask and React for the analysis dashboard.</li>
+        <li><strong>Evaluate performance:</strong> accuracy, precision, recall, F1-score, and false-positive rate, for binary and multi-class detection.</li>
+      </ul>
+    </section>
+
+    <section class="content-card" id="existing-vs-proposed">
+      <h2>5. Existing system vs proposed system</h2>
+      <div class="two-col-grid">
+        <div class="sub-panel">
+          <h3>Existing system</h3>
+          <ul class="content-list">
+            <li><strong>Signature-based IDS (Snort, Suricata):</strong> matches known attack patterns. Limit: cannot detect zero-day attacks.</li>
+            <li><strong>Anomaly-based IDS:</strong> flags traffic that differs from normal behaviour. Limit: many false positives.</li>
+            <li><strong>Host-based IDS:</strong> monitors audit trails on a single machine. Limit: does not see network-wide traffic.</li>
+            <li><strong>Firewall and antivirus:</strong> prevention at the network edge. Limit: edge prevention only.</li>
+            <li><strong>Machine-learning classifiers (SVM, Random Forest):</strong> Limit: black-box models give no explanation, so analysts do not trust them.</li>
+          </ul>
+        </div>
+        <div class="sub-panel">
+          <h3>Proposed system</h3>
+          <ul class="content-list">
+            <li>Captures network traffic and extracts flow features.</li>
+            <li>Random Forest and XGBoost, and deep detectors (LSTM and Transformer), run in parallel.</li>
+            <li>Classifies Normal, DoS, Probe, R2L, and U2R.</li>
+            <li>Explains each alert with SHAP and DeepLIFT.</li>
+            <li>Ranks alerts by priority, so analysts see the top threats first.</li>
+            <li>Shows live traffic, attacks, and trends in a Flask and React dashboard.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card" id="architecture">
+      <h2>6. Architecture</h2>
+      <div class="arch-flow" aria-label="System architecture diagram">
+        <div class="arch-box">Network Traffic<small>Packets or flows</small></div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-box">Capture Module<small>Scapy or Wireshark</small></div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-box">Pre-processing and Feature Extraction</div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-box">Class Balancing and Feature Selection</div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-split">
+          <div class="arch-box">ML Detector<small>Random Forest, XGBoost</small></div>
+          <div class="arch-box">Deep Detector<small>LSTM, Transformer</small></div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-box">Decision Layer<small>Scoring and alert priority</small></div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-split">
+          <div class="arch-box">Attack<small>Alert and block</small></div>
+          <div class="arch-box">Normal<small>Allow</small></div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-split">
+          <div class="arch-box">Flask and React Dashboard<small>Live traffic, attacks, and trends</small></div>
+          <div class="arch-box">XAI Module<small>SHAP, DeepLIFT</small></div>
+        </div>
+      </div>
+      <p class="arch-caption">System architecture: Network Intrusion Detection and Traffic Analysis.</p>
+    </section>
+
+    <section class="content-card" id="system-requirements">
+      <h2>7. System requirements</h2>
+      <div class="two-col-grid">
+        <div class="sub-panel">
+          <h3>Hardware</h3>
+          <ul class="content-list">
+            <li>Processor: Intel Core i5 or equivalent</li>
+            <li>RAM: minimum 8 GB</li>
+            <li>Storage: minimum 20 GB free</li>
+            <li>64-bit computer or laptop</li>
+            <li>A network interface for packet capture</li>
+          </ul>
+        </div>
+        <div class="sub-panel">
+          <h3>Software</h3>
+          <ul class="content-list">
+            <li>Windows 10 or 11, or Linux</li>
+            <li>Python 3.x</li>
+            <li>Scikit-learn, XGBoost, PyTorch</li>
+            <li>Scapy, Wireshark</li>
+            <li>Pandas, NumPy</li>
+            <li>Flask and React; SHAP; dataset NSL-KDD</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top: 12px;">Internet connection needed for dataset download and package installation.</p>
+    </section>
+
+    <section class="content-card" id="implementation-plan">
+      <h2>8. Implementation plan</h2>
+      <div class="sub-panel" style="margin-bottom: 14px;">
+        <h3>Work done so far <span class="badge-done">Planning stage</span></h3>
+        <p>
+          Problem statement and objectives defined; literature survey of five intrusion detection papers (2022 to 2026); system architecture designed on paper; dataset (NSL-KDD) and technology stack identified. Implementation has not started yet.
+        </p>
+      </div>
+      <div class="timeline-grid">
+        <div class="timeline-phase">
+          <h3>Weeks 1 &amp; 2 <span class="badge-planned">Planned</span></h3>
+          <p>Data cleaning, encoding of categorical features, normalisation, and class balancing.</p>
+        </div>
+        <div class="timeline-phase">
+          <h3>Weeks 3 &amp; 4 <span class="badge-planned">Planned</span></h3>
+          <p>Train and evaluate Random Forest, XGBoost, LSTM, and Transformer for binary and five-class detection.</p>
+        </div>
+        <div class="timeline-phase">
+          <h3>Weeks 5 to 7 <span class="badge-planned">Planned</span></h3>
+          <p>SHAP explanations, live packet capture, Flask API, React dashboard, testing, and demo preparation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card" id="expected-results">
+      <h2>9. Expected results</h2>
+      <ul class="content-list">
+        <li>Review 0 is at the planning stage, so no results exist yet. Results will be reported in later reviews.</li>
+        <li><strong>Expected outcome:</strong> a system that detects and classifies Normal, DoS, Probe, R2L, and U2R traffic and explains each alert.</li>
+        <li><strong>Metrics to be measured on NSL-KDD:</strong> accuracy, precision, recall, F1-score, and false-positive rate.</li>
+        <li><strong>Reported in the literature (target, not achieved by this project):</strong> Transformer-KAN, 98.96% binary and 99.03% five-class accuracy; Graph Attention Network, 98% binary and 99.2% multi-class accuracy, with only 67% precision on rare U2R attacks.</li>
+        <li><strong>Alignment:</strong> UN SDG-9 (Innovation and Infrastructure) and SDG-16 (Safe digital communication).</li>
+      </ul>
+    </section>
+
+    <section class="content-card" id="future-enhancements">
+      <h2>10. Future enhancements</h2>
+      <ul class="content-list">
+        <li>Real-time inline deployment as an intrusion prevention system</li>
+        <li>Analysis of encrypted traffic without deep packet inspection</li>
+        <li>Graph-based detection using GNN and GAT models</li>
+        <li>Transformer-KAN models for higher accuracy with fewer parameters</li>
+        <li>Reinforcement learning for automatic threat response</li>
+        <li>Blockchain-assisted secure logging of alerts</li>
+        <li>Evaluation on CIC-IDS2017 and UNSW-NB15</li>
+        <li>Integration with SIEM and SOC tools, and cloud deployment</li>
+        <li>Federated learning for sharing threat knowledge across organisations</li>
+      </ul>
+    </section>
+
+    <section class="content-card" id="conclusion">
+      <h2>11. Conclusion</h2>
+      <ul class="content-list">
+        <li>The proposed NIDS combines machine learning and deep learning models to detect and classify Normal, DoS, Probe, R2L, and U2R traffic.</li>
+        <li>Explainable alerts (SHAP and DeepLIFT) and alert prioritisation reduce analyst workload and make detections easier to trust.</li>
+        <li>The dashboard gives a single view of live traffic, attacks, and trends.</li>
+        <li>At Review 0 the planning stage is complete: problem, objectives, literature survey, and architecture are defined. Implementation and results follow in the next reviews.</li>
+      </ul>
+    </section>
+
+    <section class="content-card" id="demonstration">
+      <h2>12. Project demonstration</h2>
+      <p style="font-size: 14.5px; color: var(--ink-secondary); line-height: 1.7; margin-bottom: 16px;">
+        Ready to explore the live NIDS platform? Sign in to the Operator Console to inspect real-time interface monitoring, alert triage, and explainable classification, or contact the project team to request a guided demonstration.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="index.html#signin" class="btn btn-primary">Open Operator Sign In</a>
+        <a href="contact.html" class="btn" style="background: rgba(15, 37, 64, 0.06); color: var(--ink-primary); border: 1px solid var(--border-subtle);">Request a Project Demonstration</a>
+      </div>
+    </section>
+
+    <div class="overview-band">
+      <div>
+        <div class="overview-band-kicker">PROJECT OVERVIEW</div>
+        <h3>Explainable intrusion detection for modern networks.</h3>
+        <p>Machine learning and deep learning models classify Normal, DoS, Probe, R2L, and U2R traffic, and SHAP and DeepLIFT explain every alert.</p>
+      </div>
+      <a href="walkthrough.html" class="btn btn-white">Project walkthrough</a>
+    </div>
+
+    <footer class="site-footer-grid-wrap">
+      <div class="site-footer-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom: 10px;">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span>NIDS</span>
+          </div>
+          <p style="font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5;">
+            Network intrusion detection and traffic analysis for modern networks.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PLATFORM</div>
+          <ul class="footer-col-list">
+            <li><a href="index.html#scene-01">Overview</a></li>
+            <li><a href="index.html#scene-02">Capabilities</a></li>
+            <li><a href="index.html#scene-06">Architecture</a></li>
+            <li><a href="index.html#scene-05">Detection Models</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PROJECT</div>
+          <ul class="footer-col-list">
+            <li><a href="walkthrough.html#problem-statement">Problem Statement</a></li>
+            <li><a href="walkthrough.html#objectives">Objectives</a></li>
+            <li><a href="walkthrough.html#implementation-plan">Implementation Plan</a></li>
+            <li><a href="walkthrough.html#future-enhancements">Future Enhancements</a></li>
+          </ul>
+        </div>
+
+        <div id="contact">
+          <div class="footer-col-title">ORGANISATION</div>
+          <ul class="footer-col-list">
+            <li>Dr.ACS College of Engineering</li>
+            <li>Department of Cybersecurity and Artificial Intelligence</li>
+            <li>Bengaluru, Karnataka</li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/pages/background.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "sensors": [
+    {
+      "id": "SNS-01",
+      "name": "Campus Border Sensor",
+      "interface": "eth0",
+      "gateway": "Campus Border Gateway",
+      "status": "Online",
+      "lastSeen": "2026-11-27T11:58:00Z",
+      "packetsPerSec": 1420,
+      "capturing": true
+    },
+    {
+      "id": "SNS-02",
+      "name": "Core Switch Mirror",
+      "interface": "eth1",
+      "gateway": "Core Switch Tap",
+      "status": "Online",
+      "lastSeen": "2026-11-27T11:57:55Z",
+      "packetsPerSec": 980,
+      "capturing": true
+    },
+    {
+      "id": "SNS-03",
+      "name": "Lab Subnet Probe",
+      "interface": "wlan0",
+      "gateway": "CS Lab Gateway",
+      "status": "Degraded",
+      "lastSeen": "2026-11-27T11:55:10Z",
+      "packetsPerSec": 210,
+      "capturing": true
+    },
+    {
+      "id": "SNS-04",
+      "name": "Data Centre Ingress",
+      "interface": "eth2",
+      "gateway": "DC Spine Router",
+      "status": "Online",
+      "lastSeen": "2026-11-27T11:58:02Z",
+      "packetsPerSec": 2310,
+      "capturing": true
+    },
+    {
+      "id": "SNS-05",
+      "name": "Library WiFi Tap",
+      "interface": "wlan1",
+      "gateway": "Library Edge AP",
+      "status": "Online",
+      "lastSeen": "2026-11-27T11:57:40Z",
+      "packetsPerSec": 640,
+      "capturing": true
+    },
+    {
+      "id": "SNS-06",
+      "name": "Admin VLAN Monitor",
+      "interface": "eth3",
+      "gateway": "Admin Core Switch",
+      "status": "Online",
+      "lastSeen": "2026-11-27T11:57:50Z",
+      "packetsPerSec": 415,
+      "capturing": false
+    },
+    {
+      "id": "SNS-07",
+      "name": "Research Cluster Tap",
+      "interface": "eth4",
+      "gateway": "HPC Gateway",
+      "status": "Online",
+      "lastSeen": "2026-11-27T11:57:30Z",
+      "packetsPerSec": 1890,
+      "capturing": true
+    },
+    {
+      "id": "SNS-08",
+      "name": "Dormitory Uplink Probe",
+      "interface": "eth5",
+      "gateway": "ResNet Border",
+      "status": "Offline",
+      "lastSeen": "2026-11-27T09:14:00Z",
+      "packetsPerSec": 0,
+      "capturing": false
+    }
+  ]
+}

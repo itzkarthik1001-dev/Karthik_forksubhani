@@ -1,62 +1,251 @@
+/* ==========================================================================
+   NIDS Component Library
+   Single source of truth for every reusable UI atom.
+   No page may define its own input / select / button style.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Card
+   -------------------------------------------------------------------------- */
 .nids-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xs);
+  font-variant-numeric: tabular-nums;
+  /* overflow:visible so that <select> dropdowns are never clipped */
+  overflow: visible;
 }
 
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
 .nids-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 16px;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
   background-color: var(--color-accent);
   color: #ffffff;
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.5;
   border: 1px solid var(--color-accent);
   box-shadow: var(--shadow-sm);
   transition: background-color 0.15s ease;
   cursor: pointer;
+  white-space: nowrap;
 }
-
-.nids-btn-primary:hover {
-  background-color: var(--color-accent-hover);
+.nids-btn-primary:hover  { background-color: var(--color-accent-hover); }
+.nids-btn-primary:active { background-color: var(--color-accent-active); }
+.nids-btn-primary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.nids-btn-primary:disabled,
+.nids-btn-primary[disabled] {
+  background-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .nids-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.5;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-xs);
   transition: background-color 0.15s ease;
   cursor: pointer;
+  white-space: nowrap;
+}
+.nids-btn-secondary:hover  { background-color: var(--color-surface-hover); }
+.nids-btn-secondary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.nids-btn-secondary:disabled,
+.nids-btn-secondary[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.nids-btn-secondary:hover {
-  background-color: var(--color-surface-hover);
+.nids-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-high);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid var(--color-high);
+  box-shadow: var(--shadow-xs);
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nids-btn-danger:hover { opacity: 0.92; }
+.nids-btn-danger:focus-visible { outline: 2px solid var(--color-high); outline-offset: 2px; }
+
+/* Small variant (pagination, row actions) – same baseline styles, reduced padding */
+.nids-btn-sm {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
 }
 
+/* --------------------------------------------------------------------------
+   Shared Form Controls
+   ALL inputs, selects and textareas across every page MUST use these classes.
+   Root cause of Bug 1: arbitrary h-[36px] / h-[32px] Tailwind utilities set a
+   fixed pixel height, cutting text in half at any zoom > 100%.  The fix:
+   • min-height instead of height so the control grows with content.
+   • 8px top + bottom padding gives text room to breathe.
+   • line-height 1.5 matches the body text rhythm.
+   • text-overflow: ellipsis prevents long options from rendering mid-glyph.
+   -------------------------------------------------------------------------- */
+.nids-input,
+.nids-select,
+.nids-textarea,
+.nids-control {
+  width: 100%;
+  min-height: 40px;
+  /* Never set height: 36px or height: 32px here – that is the root cause */
+  height: auto;
+  padding: 8px 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.nids-input::placeholder,
+.nids-control::placeholder { color: #98A2B3; }
+
+/* Select: extra right padding for the custom chevron */
+.nids-select {
+  padding: 8px 2.25rem 8px 12px !important;
+  /* Truncate long options with ellipsis – never cut mid-glyph */
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.nids-select-compact {
+  width: auto !important;
+  min-width: 76px;
+  padding: 8px 2.25rem 8px 12px !important;
+}
+
+.nids-select-icon {
+  padding-left: 2.5rem !important;
+}
+
+/* Input with left icon / prefix: never overlap placeholder */
+.nids-input-icon,
+.nids-input.pl-9,
+.nids-input.pl-10 {
+  padding-left: 2.5rem !important;
+}
+
+.nids-input.pl-14 {
+  padding-left: 3.5rem !important;
+}
+
+/* Textarea grows vertically, does not truncate */
+.nids-textarea {
+  min-height: 84px;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow: auto;
+}
+
+/* Focus ring (accessible, 2px offset) */
+.nids-input:focus,
+.nids-select:focus,
+.nids-textarea:focus,
+.nids-control:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+}
+
+/* Disabled state */
+.nids-input:disabled,
+.nids-select:disabled,
+.nids-textarea:disabled,
+.nids-control:disabled {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Legacy height-utility safeguard for form controls
+   -------------------------------------------------------------------------- */
+input[type="text"][class*="h-"],
+input[type="email"][class*="h-"],
+input[type="password"][class*="h-"],
+input[type="search"][class*="h-"],
+input[type="number"][class*="h-"],
+input[type="date"][class*="h-"],
+select[class*="h-"],
+textarea[class*="h-"] {
+  min-height: 40px !important;
+  height: auto !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  line-height: 1.5 !important;
+}
+
+select[class*="h-"] {
+  padding-right: 36px !important;
+}
+
+/* Table rows with fixed heights: let them size to content, min 40px */
+tr[class*="h-["] {
+  height: auto !important;
+  min-height: 40px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Badges
+   -------------------------------------------------------------------------- */
 .nids-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
+  gap: 4px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .nids-badge-high {
@@ -77,32 +266,211 @@
   border: 1px solid var(--color-low-border);
 }
 
-.nids-input {
-  height: 36px;
-  padding: 0 12px;
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+/* Role badges (Bug 5) */
+.nids-badge-analyst {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.nids-badge-admin {
+  background-color: #F5F3FF;
+  color: #6D28D9;
+  border: 1px solid #DDD6FE;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Table helpers
+   -------------------------------------------------------------------------- */
+.nids-table-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 #F8FAFC;
+  background:
+    linear-gradient(to left, rgba(15, 23, 42, 0.07), rgba(15, 23, 42, 0) 18px) right center / 18px 100% no-repeat scroll,
+    linear-gradient(to right, #FFFFFF 30%, rgba(255, 255, 255, 0)) left center / 24px 100% no-repeat local,
+    linear-gradient(to left, #FFFFFF 30%, rgba(255, 255, 255, 0)) right center / 24px 100% no-repeat local;
+}
+
+.nids-table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+.nids-table-wrap::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+.nids-table-wrap::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+.nids-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nids-table-wrap table th {
+  white-space: nowrap;
+  line-height: 1.35;
+  padding: 8px 12px;
   font-size: 13px;
 }
 
-.nids-input:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+.nids-table-wrap table td {
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
-.nids-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+.nids-id-cell {
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  vertical-align: middle;
 }
 
+.nids-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* System sans for KPI numbers & tabular alignment; mono ONLY for IPs, hashes, IDs */
+.nids-kpi-num,
+[data-kpi-value] {
+  font-family: var(--font-sans) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.nids-mono {
+  font-family: var(--font-mono);
+}
+
+/* --------------------------------------------------------------------------
+   Tab buttons
+   -------------------------------------------------------------------------- */
 .nids-tab-btn {
-  padding: 4px 10px;
+  min-height: 40px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
+  line-height: 1.5;
   transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Toast notifications
+   -------------------------------------------------------------------------- */
+#nids-toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.nids-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 280px;
+  max-width: 400px;
+  padding: 12px 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.12);
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: auto;
+  animation: nids-toast-in 0.2s ease;
+}
+
+.nids-toast-success { border-left: 4px solid var(--color-low); }
+.nids-toast-error   { border-left: 4px solid var(--color-high); }
+.nids-toast-info    { border-left: 4px solid var(--color-accent); }
+
+@keyframes nids-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   Modal
+   -------------------------------------------------------------------------- */
+.nids-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 37, 64, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.nids-modal {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(16, 24, 40, 0.18);
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  overflow: visible; /* don't clip selects inside modal */
+}
+
+/* --------------------------------------------------------------------------
+   Empty / Loading / Error states
+   -------------------------------------------------------------------------- */
+.nids-state-empty,
+.nids-state-loading,
+.nids-state-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.nids-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: nids-spin 0.7s linear infinite;
+}
+
+@keyframes nids-spin {
+  to { transform: rotate(360deg); }
 }

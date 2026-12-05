@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy &amp; Acceptable Use — NIDS Platform</title>
+  <meta name="description" content="Software Privacy Policy and Acceptable Use Policy for the NIDS platform." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/nids-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <div id="spatial-stage" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <a href="index.html" class="brand-mark">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </span>
+      <span>NIDS <span style="font-weight: 500; color: var(--ink-muted);">Platform</span></span>
+    </a>
+
+    <nav aria-label="Primary site navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="walkthrough.html">Project walkthrough</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <a href="index.html#signin" class="btn btn-primary">Sign In</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="walkthrough.html">Project walkthrough</a>
+    <a href="index.html#signin" class="btn btn-primary" style="margin-top: 4px;">Sign In</a>
+  </nav>
+
+  <main class="content-shell">
+    <header class="page-header">
+      <div class="page-kicker">Software Policy &amp; Governance</div>
+      <h1>Privacy Policy &amp; Acceptable Use Policy</h1>
+      <p class="page-subtitle mono">Software prototype policy · Not reviewed by legal counsel</p>
+    </header>
+
+    <div class="notice-box" role="note">
+      <strong>Legal Notice:</strong> This document describes the data handling and acceptable use rules of the NIDS software prototype. It has not been reviewed by legal counsel. Operators are responsible for ensuring compliance with applicable local laws and institutional network monitoring policies before deploying on any network.
+    </div>
+
+    <section class="content-card"><h2>1. Introduction</h2><p>This Privacy Policy and Acceptable Use Policy explains what information the Network Intrusion Detection System (NIDS) software collects, stores, and processes when operated by authorised administrators and analysts.</p></section>
+    <section class="content-card"><h2>2. Purpose and scope</h2><p>This policy applies to the NIDS web interface, Operator Authentication flow, Flask API backend, SQLite database, and passive packet-capture service.</p></section>
+    <section class="content-card"><h2>3. Information collected</h2><p>The software processes three categories of data: (a) network flow metadata observed during active monitoring, (b) operator account and authentication records, and (c) contact enquiries submitted through the Contact Us form.</p></section>
+    <section class="content-card"><h2>4. Network traffic metadata</h2><p>When live monitoring is started by an administrator, the capture service extracts L2–L4 header metadata: source IP addresses, destination IP addresses, source and destination ports, transport protocol, timestamps, packet counts, byte counts, flow duration, TCP flags, and generated detection alerts. Application-layer payloads are not stored.</p></section>
+    <section class="content-card"><h2>5. Account and authentication information</h2><p>Operator accounts store name, username, email address, role (Admin or Analyst), hashed password (via Werkzeug PBKDF2/scrypt), TOTP MFA secret, and last login timestamp. Plaintext passwords are never stored.</p></section>
+    <section class="content-card"><h2>6. Session and security information</h2><p>To protect access, the backend records active session IDs, client IP addresses, user-agent strings, idle/expiry timestamps, failed login attempt counts, account lockout timestamps, and security audit log entries (e.g. login success/failure, OTP enrolment, logout, password reset).</p></section>
+    <section class="content-card"><h2>7. Use of collected information</h2><p>Collected data is used strictly to authenticate authorised operators, aggregate network flows, detect suspicious traffic patterns via rule-based thresholds, present alerts in the dashboard, and maintain an audit trail of administrative actions.</p></section>
+    <section class="content-card"><h2>8. Data storage and retention</h2><p>Data is stored locally in the SQLite database (<code>backend/data/nids.db</code>). Password reset tokens expire after 30 minutes and are stored as SHA-256 hashes. Sessions expire after 30 minutes of inactivity or 12 hours maximum lifetime. Long-term alert and audit retention is managed by the system administrator.</p></section>
+    <section class="content-card"><h2>9. User permissions and access controls</h2><p>Access is role-based: Administrators can start/stop live capture, configure interfaces and thresholds, create Analyst accounts, and reset MFA/passwords; Analysts can view dashboards, alerts, and monitoring streams without modifying capture configuration.</p></section>
+    <section class="content-card"><h2>10. Data protection</h2><p>Passwords are salted and hashed; reset tokens are SHA-256 hashed; session tokens are HMAC-SHA256 signed; and TOTP codes use RFC 6238 replay protection. Note that local HTTP development servers (<code>http://127.0.0.1</code> / <code>localhost</code>) do not provide TLS transport encryption unless deployed behind an HTTPS reverse proxy.</p></section>
+    <section class="content-card"><h2>11. Information sharing</h2><p>The NIDS software does not sell, rent, or transmit captured metadata or operator records to external commercial parties.</p></section>
+    <section class="content-card"><h2>12. Third-party services</h2><p>The frontend optionally loads Inter and IBM Plex Mono fonts from Google Fonts and Three.js r128 from cdnjs when online. If SMTP is configured by an administrator for password reset emails, reset links are sent through that configured SMTP server.</p></section>
+    <section class="content-card"><h2>13. User responsibilities</h2><p>Operators must protect their passwords, authenticator secrets, and active browser sessions, and sign out when leaving a workstation unattended.</p></section>
+    <section class="content-card"><h2>14. Authorized network monitoring</h2><p>Packet capture must only be enabled on network interfaces, lab subnets, or SPAN/TAP ports for which the operator holds explicit written authorisation from the network owner.</p></section>
+    <section class="content-card"><h2>15. Acceptable Use Policy</h2><p>The software may be used only for defensive network visibility, intrusion detection research, academic evaluation, and authorised security operations.</p></section>
+    <section class="content-card"><h2>16. Prohibited activities</h2><p>Operators must not use this software to intercept unauthorised third-party communications, harvest credentials, launch denial-of-service or flooding attacks, or bypass access controls.</p></section>
+    <section class="content-card"><h2>17. Responsible security testing</h2><p>Controlled validation tests must be confined to isolated lab hosts or authorised loopback/test interfaces without disrupting production traffic.</p></section>
+    <section class="content-card"><h2>18. Data deletion requests</h2><p>Account disabling, session revocation, or deletion of stored alerts and contact enquiries can be requested through the system administrator or the <a href="contact.html">Contact Us</a> page.</p></section>
+    <section class="content-card"><h2>19. System limitations</h2><p>On ordinary switched networks without port mirroring (SPAN) or a network TAP, passive capture observes only traffic reaching the monitoring host. Rule-based detection can produce false positives and false negatives, and the four planned ML models are not yet trained.</p></section>
+    <section class="content-card"><h2>20. Policy updates</h2><p>This policy may be updated as new detection capabilities or deployment environments are added.</p></section>
+    <section class="content-card"><h2>21. Contact and support</h2><p>For questions, data requests, or technical enquiries, please use the <a href="contact.html">Contact Us</a> page.</p></section>
+
+    <div class="overview-band">
+      <div>
+        <div class="overview-band-kicker">PROJECT OVERVIEW</div>
+        <h3>Explainable intrusion detection for modern networks.</h3>
+        <p>Passive packet capture, flow aggregation, and rule-based detection operate today; four ML/DL models are planned for future integration.</p>
+      </div>
+      <a href="walkthrough.html" class="btn btn-white">Project walkthrough</a>
+    </div>
+
+    <footer class="site-footer-grid-wrap">
+      <div class="site-footer-grid" style="grid-template-columns: 1.5fr 1fr 1fr 1fr;">
+        <div>
+          <div class="brand-mark" style="margin-bottom: 10px;">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span>NIDS</span>
+          </div>
+          <p style="font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5;">
+            Network intrusion detection and traffic analysis for modern networks.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PLATFORM</div>
+          <ul class="footer-col-list">
+            <li><a href="index.html#scene-01">Overview</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+            <li><a href="index.html#scene-06">Architecture</a></li>
+            <li><a href="index.html#scene-05">Detection Models</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PROJECT</div>
+          <ul class="footer-col-list">
+            <li><a href="walkthrough.html#problem-statement">Problem Statement</a></li>
+            <li><a href="walkthrough.html#objectives">Objectives</a></li>
+            <li><a href="walkthrough.html#implementation-plan">Implementation Plan</a></li>
+            <li><a href="walkthrough.html#future-enhancements">Future Enhancements</a></li>
+          </ul>
+        </div>
+
+        <div id="contact">
+          <div class="footer-col-title">RESOURCES</div>
+          <ul class="footer-col-list">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/pages/background.js"></script>
+</body>
+</html>

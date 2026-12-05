@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIDS – Operator Onboarding &amp; Registration</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/nids-logo.svg" />
+    <link rel="stylesheet" href="../css/tailwind.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+  </head>
+  <body class="min-h-screen bg-[#F4F6F8] flex flex-col justify-between items-center py-8 px-4 text-[#101828]">
+
+    <main class="w-full flex flex-col items-center my-auto">
+
+      <!-- Branding -->
+      <div class="text-center mb-6">
+        <a href="../index.html" class="inline-flex flex-col items-center no-underline">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-[6px] bg-[#0F2540] text-white mb-3 shadow-[0_1px_2px_rgba(16,24,40,0.05)] border border-[#0F2540]">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h1 class="text-[24px] font-semibold text-[#101828] tracking-tight leading-none mb-1.5 flex items-center justify-center gap-2">
+            NIDS
+            <span class="text-[12px] font-medium px-2 py-0.5 rounded-[4px] bg-[#17335A] text-white">v1.0</span>
+          </h1>
+        </a>
+        <p class="text-[14px] text-[#475467] font-normal">Network Intrusion Detection and Traffic Analysis</p>
+      </div>
+
+      <!-- Registration Card -->
+      <div class="w-full max-w-[440px] bg-white border border-[#D9DEE5] rounded-[6px] p-8 shadow-[0_1px_2px_rgba(16,24,40,0.05)] nids-panel-enter">
+
+        <div class="mb-5">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-[20px] font-semibold text-[#101828] tracking-tight">Operator Onboarding</h2>
+            <span class="px-2 py-0.5 rounded-[4px] text-[11px] font-mono font-semibold bg-[#FFFAEB] text-[#B54708] border border-[#FEDF89]">Prototype Mode</span>
+          </div>
+          <p class="text-[13px] text-[#475467] leading-relaxed">
+            Register an Analyst account for this browser session (persisted locally via <code>sessionStorage</code> while <code>USE_MOCK = true</code>).
+          </p>
+        </div>
+
+        <!-- Error / Info Banner -->
+        <div class="hidden items-start gap-2.5 p-3 mb-4 bg-[#FEF3F2] border-l-[3px] border-[#B42318] border border-[#FECDCA] rounded-r-[6px] text-[13px] text-[#B42318]" id="reg-error" role="alert" aria-live="polite">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+          </svg>
+          <span id="reg-error-text" class="font-medium leading-snug">Please review your inputs.</span>
+        </div>
+
+        <form id="registerForm" class="space-y-4" novalidate>
+          <div>
+            <label class="block text-[13px] font-semibold text-[#475467] mb-1.5" for="reg-name">Full display name</label>
+            <input id="reg-name" type="text" required placeholder="e.g., Analyst 06" autocomplete="name" class="nids-input" />
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold text-[#475467] mb-1.5" for="reg-email">Institutional email</label>
+            <input id="reg-email" type="email" required placeholder="analyst06@campus.edu" autocomplete="email" class="nids-input" />
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold text-[#475467] mb-1.5" for="reg-shift">Assigned SOC shift</label>
+            <select id="reg-shift" class="nids-select">
+              <option value="Day Shift (08:00-16:00 UTC)">Day Shift (08:00–16:00 UTC)</option>
+              <option value="Evening Shift (16:00-00:00 UTC)">Evening Shift (16:00–00:00 UTC)</option>
+              <option value="Night Shift (00:00-08:00 UTC)">Night Shift (00:00–08:00 UTC)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-[13px] font-semibold text-[#475467]" for="reg-password">Password</label>
+              <button type="button" id="reg-toggle-pw" class="text-[13px] font-medium text-[#1D4ED8] hover:text-[#1E40AF]">Show</button>
+            </div>
+            <input id="reg-password" type="password" required placeholder="Minimum 8 characters" autocomplete="new-password" class="nids-input font-mono" />
+            <div class="mt-2 flex items-center justify-between text-[12px]">
+              <span class="text-[#475467]">Strength: <strong id="reg-strength-label" class="font-semibold text-[#475467]">—</strong></span>
+              <span class="text-[#64748B] font-mono">8+ chars · A-Z · a-z · 0-9</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[13px] font-semibold text-[#475467] mb-1.5" for="reg-confirm">Confirm password</label>
+            <input id="reg-confirm" type="password" required placeholder="Re-enter password" autocomplete="new-password" class="nids-input font-mono" />
+            <p id="reg-match-hint" class="hidden text-[12px] mt-1"></p>
+          </div>
+
+          <div class="p-3 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0] text-[12px] text-[#475467] leading-relaxed">
+            New accounts are provisioned with <strong>Analyst</strong> least-privilege access and require 6-digit authenticator verification on sign-in. In production mode, registration requires administrator approval.
+          </div>
+
+          <button type="submit" id="reg-submit-btn" class="nids-btn-primary w-full">
+            <span id="reg-btn-text">Create Analyst Account</span>
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-[#E4E7EC] flex items-center justify-between text-[13px]">
+          <span class="text-[#475467]">Already have an account?</span>
+          <a href="login.html" class="font-semibold text-[#1D4ED8] hover:text-[#1E40AF]">Sign in &rarr;</a>
+        </div>
+      </div>
+
+      <a href="../index.html" class="mt-5 text-[13px] font-medium text-[#475467] hover:text-[#101828] transition-colors">&larr; Back to home</a>
+    </main>
+
+    <footer class="w-full text-center py-4 mt-8 border-t border-[#D9DEE5]">
+      <div class="max-w-xl mx-auto space-y-1">
+        <p class="text-[13px] font-medium text-[#4B5563]">Network Intrusion Detection and Traffic Analysis (NIDS)</p>
+        <p class="text-[13px] text-[#6B7280]">Authorised use only. Activity on this system is logged.</p>
+      </div>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/pages/register.js"></script>
+  </body>
+</html>

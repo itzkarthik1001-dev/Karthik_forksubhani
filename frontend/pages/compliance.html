@@ -1,550 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="shell-type" content="web_standard" />
-    <title>NIDS — Compliance & Governance</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/variables.css" />
-    <link rel="stylesheet" href="../css/base.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
-  </head>
-<body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-code-md text-code-md font-semibold tracking-wider">NI</div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">NIDS</span><span class="font-code-sm text-code-sm bg-surface-container-low text-on-surface-variant px-space-xs py-space-xxs rounded">v4.2</span></div><span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block leading-none">Network Intrusion Detection &amp; Traffic Analysis</span></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="overview" href="../index.html">Overview</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="capabilities" href="capabilities.html">Capabilities</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="architecture" href="architecture.html">Architecture</a><a aria-current="page" class="py-space-xs transition-colors text-primary font-semibold border-b-2 border-primary" data-path="compliance" href="compliance.html">Compliance</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="models" href="ml-models.html">Models</a></nav><div class="flex items-center gap-space-sm"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" data-path="sign-in" href="login.html">Sign In</a><a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors shadow-sm" data-path="request-demo" href="request-demo.html">Request Demo</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
-<!-- Top Context Header Bar (Operational Sub-bar) -->
-<section class="w-full bg-surface-container-low">
-<div class="max-w-7xl mx-auto px-gutter py-space-md flex flex-wrap items-center justify-between gap-space-md">
-<div class="flex items-center gap-space-md">
-<span class="font-code-sm text-code-sm text-primary font-semibold tracking-wider flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>
-          AUDIT SUBSYSTEM : ONLINE
-        </span>
-<span class="text-outline-variant font-code-sm text-code-sm">/</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">LEDGER ROOT: <span class="font-code-table text-code-table text-on-surface">0x8F9B...4D19</span></span>
-<span class="text-outline-variant font-code-sm text-code-sm">/</span>
-<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-space-xs py-space-xxs rounded">RFC-3161 TIMESTAMP SYNCED</span>
-</div>
-<div class="flex items-center gap-space-sm">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Active Governance Policy:</span>
-<span class="font-code-sm text-code-sm bg-surface-container-lowest text-primary font-semibold px-space-sm py-space-xxs rounded shadow-sm">CAMPUS-ED-2026.4.v2</span>
-</div>
-</div>
-</section>
-<!-- Hero Header Section -->
-<section class="w-full bg-surface-container-lowest">
-<div class="max-w-7xl mx-auto px-gutter py-space-2xl">
-<div class="flex flex-col gap-space-md max-w-4xl">
-<div class="flex items-center gap-space-sm">
-<span class="font-code-sm text-code-sm text-primary tracking-widest uppercase font-semibold">03 // DATA PROTECTION &amp; STATUTORY COMPLIANCE</span>
-<span class="px-space-xs py-space-xxs font-label-sm text-label-sm rounded bg-surface-container text-on-surface-variant">SEC-LEVEL 4</span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold sm:text-[28px] sm:leading-[36px]">
-          Enterprise Intrusion Detection Built for Strict FERPA &amp; ISO-27001 Governance
-        </h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
-          Monitor multi-tenant campus networks and research enclaves without compromising user privacy. Zero student/faculty PII retention guaranteed by hardware-level packet truncation at the network interface card.
-        </p>
-<!-- Trust Badges Bar -->
-<div class="flex flex-wrap items-center gap-space-sm pt-space-sm">
-<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-label-sm text-label-sm text-on-surface">100% FERPA Compliant</span>
-</div>
-<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-label-sm text-label-sm text-on-surface">ISO/IEC 27001:2022 Certified</span>
-</div>
-<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">lock</span>
-<span class="font-label-sm text-label-sm text-on-surface">RFC-3161 WORM Audit Ledger</span>
-</div>
-<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">shield</span>
-<span class="font-label-sm text-label-sm text-on-surface">SOC-2 Type II Certified</span>
-</div>
-<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">key</span>
-<span class="font-label-sm text-label-sm text-on-surface">FIDO2 Hardware Attestation</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Live Verification Metrics Banner -->
-<section class="w-full bg-surface">
-<div class="max-w-7xl mx-auto px-gutter py-space-xl">
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-<!-- Metric 1 -->
-<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">L7 Payload Retention</span>
-<span class="font-code-sm text-code-sm bg-surface-container text-primary font-semibold px-space-xs py-space-xxs rounded">HARD STOP</span>
-</div>
-<div class="mt-space-md">
-<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">0.00 <span class="font-label-md text-label-md text-on-surface-variant font-normal">Bytes</span></div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Physical kernel strip prior to ring buffer copy</p>
-</div>
-</div>
-<!-- Metric 2 -->
-<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Merkle Node Roots</span>
-<span class="font-code-sm text-code-sm bg-surface-container text-primary font-semibold px-space-xs py-space-xxs rounded">EVERY 10 SEC</span>
-</div>
-<div class="mt-space-md">
-<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">142,891,040</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Immutable blocks anchored to hardware HSM</p>
-</div>
-</div>
-<!-- Metric 3 -->
-<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Shift Rotation Auth</span>
-<span class="font-code-sm text-code-sm bg-surface-container text-primary font-semibold px-space-xs py-space-xxs rounded">FIDO2 L2+</span>
-</div>
-<div class="mt-space-md">
-<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">100% Enforced</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Automatic 8-hour credential zeroization</p>
-</div>
-</div>
-<!-- Metric 4 -->
-<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">FERPA Breach Count</span>
-<span class="font-code-sm text-code-sm bg-surface-container text-primary font-semibold px-space-xs py-space-xxs rounded">HISTORIC</span>
-</div>
-<div class="mt-space-md">
-<div class="font-headline-lg text-headline-lg text-primary font-semibold tracking-tight">0 Incidents</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Across 42 institutional campus deployments</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Core Governance Pillars (3-Column Detailed Cards) -->
-<section class="w-full bg-surface">
-<div class="max-w-7xl mx-auto px-gutter py-space-xl">
-<div class="flex flex-col gap-space-xs mb-space-xl">
-<span class="font-code-sm text-code-sm text-primary uppercase font-semibold">ARCHITECTURAL ISOLATION</span>
-<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">The Three Non-Negotiable Governance Pillars</h2>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
-          NIDS enforces mathematical and hardware-level limits on sensor nodes, ensuring operator intent or software vulnerabilities cannot compromise student or staff privacy.
-        </p>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg items-stretch">
-<!-- Pillar 1 -->
-<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm flex flex-col justify-between">
-<div class="flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-primary font-semibold">PILLAR 01</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs py-space-xxs rounded">HARDWARE TRUNCATION</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Mandatory 64-Byte Payload Scrubbing</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed">
-                Immediate stripping of application payload (L7) directly at the kernel eBPF/XDP network interface buffer before memory allocation.
-              </p>
-</div>
-<div class="bg-surface-container-low p-space-sm rounded">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold block mb-space-xs">Preserved vs. Discarded Frame Data:</span>
-<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-space-xxs">
-<li class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">check</span>
-                  Preserved: L2 MAC, L3 IP Header, L4 TCP/UDP Flags
-                </li>
-<li class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">check</span>
-                  Preserved: Flow duration, bytes/packets, TCP window
-                </li>
-<li class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-error">close</span>
-                  Discarded: Passwords, HTTP headers, emails, POST bodies
-                </li>
-</ul>
-</div>
-<!-- Visual Frame Diagram -->
-<div class="flex flex-col gap-space-xxs mt-space-xs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">64-Byte Ingress Frame Map</span>
-<div class="flex w-full h-8 rounded overflow-hidden text-center text-[10px] font-code-sm font-semibold">
-<div class="bg-primary text-on-primary flex items-center justify-center w-[22%]" title="Ethernet Header (14B)">ETH (14B)</div>
-<div class="bg-secondary text-on-secondary flex items-center justify-center w-[31%]" title="IPv4/IPv6 Header (20B)">IP HDR (20B)</div>
-<div class="bg-primary-container text-on-primary flex items-center justify-center w-[47%]" title="TCP/UDP Header (30B)">TCP/UDP (30B)</div>
-</div>
-<div class="w-full bg-surface-container-high py-space-xs text-center rounded">
-<span class="font-code-sm text-code-sm text-error font-medium tracking-tight flex items-center justify-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px]">cancel</span>
-                  BYTES 65-1518: HARDWARE STRIPPED (0x00 ZEROED)
-                </span>
-</div>
-</div>
-</div>
-<div class="pt-space-md mt-space-md bg-surface-container-low/50 p-space-sm rounded">
-<span class="font-code-sm text-code-sm text-on-surface-variant block">eBPF Verification:</span>
-<span class="font-code-table text-code-table text-on-surface block truncate">bpf_skb_change_tail(skb, 64, 0) == OK</span>
-</div>
-</div>
-<!-- Pillar 2 -->
-<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm flex flex-col justify-between">
-<div class="flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-primary font-semibold">PILLAR 02</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs py-space-xxs rounded">RFC-3161 WORM LEDGER</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Tamper-Evident WORM Audit Trail</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed">
-                Write-Once-Read-Many cryptographic audit logging. No operator, developer, or root credential can delete or rewrite intrusion detection records.
-              </p>
-</div>
-<div class="bg-surface-container-low p-space-sm rounded">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold block mb-space-xs">Cryptographic Properties:</span>
-<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-space-xxs">
-<li class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
-                  Merkle Tree Chaining (Ed25519-SHA512 signatures)
-                </li>
-<li class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
-                  All triage notes, rules &amp; overrides hashed
-                </li>
-<li class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
-                  Hardware Security Module (HSM) Root of Trust
-                </li>
-</ul>
-</div>
-<!-- Live Attestation Snippet -->
-<div class="flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Signed Attestation Block (Current)</span>
-<div class="bg-inverse-surface p-space-sm rounded text-inverse-on-surface font-code-sm text-code-sm flex flex-col gap-space-xxs overflow-x-auto">
-<div class="text-tertiary-fixed-dim">-----BEGIN RFC3161 ATTESTATION-----</div>
-<div>ROOT: 8f9b3c41a2e79603b1de...e319</div>
-<div>LEAF: 4092-CAMPUS-GW-EAST-01</div>
-<div>TIME: 2026-03-31T09:41:22.083Z</div>
-<div>SIGN: Ed25519(SHA512(Leaf + PrevRoot))</div>
-<div class="text-tertiary-fixed-dim">-----END RFC3161 ATTESTATION-----</div>
-</div>
-</div>
-</div>
-<div class="pt-space-md mt-space-md bg-surface-container-low/50 p-space-sm rounded">
-<span class="font-code-sm text-code-sm text-on-surface-variant block">Auditor Verification:</span>
-<span class="font-code-table text-code-table text-on-surface block truncate">nids-verify-chain --root 0x8F9B --strict</span>
-</div>
-</div>
-<!-- Pillar 3 -->
-<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm flex flex-col justify-between">
-<div class="flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-primary font-semibold">PILLAR 03</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs py-space-xxs rounded">ROLE GOVERNANCE</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">RBAC &amp; Shift Boundary Auditing</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed">
-                Zero permanent administrative access. Shift boundaries are strictly managed through cryptographic hardware tokens and automatic permission expiry.
-              </p>
-</div>
-<div class="bg-surface-container-low p-space-sm rounded">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold block mb-space-xs">Separation of Duties Matrix:</span>
-<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-space-xxs">
-<li class="flex items-start gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary font-semibold min-w-16">ANALYST:</span>
-<span>Triage alerts, generate reports. Zero access to raw pcap or sensor daemons.</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary font-semibold min-w-16">SYSADMIN:</span>
-<span>Grid deployment, daemon health. Blind to specific telemetry IP mappings.</span>
-</li>
-<li class="flex items-start gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary font-semibold min-w-16">AUDITOR:</span>
-<span>Read-only cryptographic chain verification. Independent verification key.</span>
-</li>
-</ul>
-</div>
-<!-- Shift Credential Status Module -->
-<div class="bg-surface-container p-space-sm rounded flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">FIDO2 Hardware Key State</span>
-<span class="font-code-sm text-code-sm bg-surface-container-lowest text-primary px-space-xs rounded">HW TOKEN ACTIVE</span>
-</div>
-<div class="flex items-center gap-space-sm">
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-primary h-full rounded-full" style="width: 62%;"></div>
-</div>
-<span class="font-code-sm text-code-sm text-on-surface-variant shrink-0">4h 58m REMAINING</span>
-</div>
-</div>
-</div>
-<div class="pt-space-md mt-space-md bg-surface-container-low/50 p-space-sm rounded">
-<span class="font-code-sm text-code-sm text-on-surface-variant block">Access Standard:</span>
-<span class="font-code-table text-code-table text-on-surface block truncate">WebAuthn / NIST SP 800-63B AAL3</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Statutory Compliance Mapping Table -->
-<section class="w-full bg-surface-container-low">
-<div class="max-w-7xl mx-auto px-gutter py-space-2xl">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
-<div>
-<span class="font-code-sm text-code-sm text-primary uppercase font-semibold">LEGAL &amp; STATUTORY HARMONIZATION</span>
-<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Statutory Compliance Mapping Matrix</h2>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-space-xxs">
-            Continuous verification controls mapped against United States Federal Education Privacy statutes and international cybersecurity standards.
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Responsible Use | NIDS Platform</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/nids-logo.svg" />
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/public-pages.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="pub-body" data-pub-page="compliance">
+  <div id="public-spatial-stage" aria-hidden="true"></div>
+  <div class="pub-spatial-scrim" aria-hidden="true"></div>
+
+  <div class="pub-shell-wrap">
+    <div id="pub-nav-root"></div>
+
+    <main class="pub-main">
+      <!-- Chapter Hero -->
+      <section class="pub-hero">
+        <div class="pub-container">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+            <span class="pub-pill pub-pill-safe">Chapter 04 // Trust, Privacy &amp; Governance</span>
+            <span class="pub-status-badge pub-status-mock">Academic Prototype · No Compliance Certification Claimed</span>
+          </div>
+          <h1 class="text-[32px] sm:text-[42px] font-bold text-[#0f2540] tracking-tight leading-tight max-w-3xl mb-3">
+            Privacy Boundaries, Access Controls &amp; Responsible Use
+          </h1>
+          <p class="text-[16px] text-[#334155] max-w-3xl leading-relaxed">
+            Visualizing exactly how NIDS handles connection metadata, authentication, role separation, CSV file validation, audit logging, and honest system boundaries without inventing unsupported certifications.
           </p>
-</div>
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm text-on-surface-variant">MATRIX REVISION:</span>
-<span class="font-code-table text-code-table bg-surface-container-lowest text-primary px-space-xs py-space-xxs rounded shadow-sm">2026.Q1-VERIFIED</span>
-</div>
-</div>
-<!-- Table Container -->
-<div class="bg-surface-container-lowest rounded shadow-sm overflow-hidden">
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low h-10">
-<th class="py-space-xs px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Statutory Mandate</th>
-<th class="py-space-xs px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Governance Focus</th>
-<th class="py-space-xs px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">NIDS Enforced Technical Control</th>
-<th class="py-space-xs px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Verification Mechanism</th>
-<th class="py-space-xs px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Audit Status</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-surface-container">
-<!-- Row 1: FERPA -->
-<tr class="hover:bg-surface-container-low/40 transition-colors">
-<td class="py-space-md px-space-md align-top">
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface">FERPA</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">34 CFR Part 99</span>
-</div>
-</td>
-<td class="py-space-md px-space-md align-top font-body-sm text-body-sm text-on-surface-variant">
-                  Protection of Student Personally Identifiable Information (PII) &amp; Educational Records.
-                </td>
-<td class="py-space-md px-space-md align-top">
-<p class="font-body-sm text-body-sm text-on-surface font-medium">Kernel-Level 64-Byte Payload Zeroing</p>
-<p class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">No email text, login credentials, or submission files persist to buffer.</p>
-</td>
-<td class="py-space-md px-space-md align-top font-code-table text-code-table text-on-surface-variant">
-                  Automated Ring Buffer Truncation Tests (CI/CD Hash Checked)
-                </td>
-<td class="py-space-md px-space-md align-top text-right">
-<span class="inline-flex items-center gap-space-xxs bg-surface-container text-primary font-code-sm text-code-sm font-semibold px-space-xs py-space-xxs rounded">
-<span class="material-symbols-outlined text-[13px]">check_circle</span>
-                    COMPLIANT
-                  </span>
-</td>
-</tr>
-<!-- Row 2: ISO-27001 -->
-<tr class="hover:bg-surface-container-low/40 transition-colors">
-<td class="py-space-md px-space-md align-top">
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface">ISO/IEC 27001</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Annex A.12.6 &amp; A.12.4</span>
-</div>
-</td>
-<td class="py-space-md px-space-md align-top font-body-sm text-body-sm text-on-surface-variant">
-                  Technical Vulnerability Management &amp; Information Security Event Logging.
-                </td>
-<td class="py-space-md px-space-md align-top">
-<p class="font-body-sm text-body-sm text-on-surface font-medium">RFC-3161 WORM Audit Chaining</p>
-<p class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">Cryptographic append-only event recording with hardware root of trust.</p>
-</td>
-<td class="py-space-md px-space-md align-top font-code-table text-code-table text-on-surface-variant">
-                  Merkle Tree Root Signature Attestations (Quarterly Third-Party)
-                </td>
-<td class="py-space-md px-space-md align-top text-right">
-<span class="inline-flex items-center gap-space-xxs bg-surface-container text-primary font-code-sm text-code-sm font-semibold px-space-xs py-space-xxs rounded">
-<span class="material-symbols-outlined text-[13px]">check_circle</span>
-                    CERTIFIED
-                  </span>
-</td>
-</tr>
-<!-- Row 3: HIPAA / NIST -->
-<tr class="hover:bg-surface-container-low/40 transition-colors">
-<td class="py-space-md px-space-md align-top">
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface">NIST SP 800-61 / HIPAA</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">45 CFR § 164.312</span>
-</div>
-</td>
-<td class="py-space-md px-space-md align-top font-body-sm text-body-sm text-on-surface-variant">
-                  Research Health Center Enclave Security &amp; Anomaly Detection.
-                </td>
-<td class="py-space-md px-space-md align-top">
-<p class="font-body-sm text-body-sm text-on-surface font-medium">Pseudonymized Research Vlan Isolation</p>
-<p class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">IP hashing with daily rotating salt key stored solely inside hardware HSM.</p>
-</td>
-<td class="py-space-md px-space-md align-top font-code-table text-code-table text-on-surface-variant">
-                  Enclave Salt Key Zeroization Log &amp; TLS 1.3 Strict Mandate
-                </td>
-<td class="py-space-md px-space-md align-top text-right">
-<span class="inline-flex items-center gap-space-xxs bg-surface-container text-primary font-code-sm text-code-sm font-semibold px-space-xs py-space-xxs rounded">
-<span class="material-symbols-outlined text-[13px]">check_circle</span>
-                    COMPLIANT
-                  </span>
-</td>
-</tr>
-<!-- Row 4: GDPR -->
-<tr class="hover:bg-surface-container-low/40 transition-colors">
-<td class="py-space-md px-space-md align-top">
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface">GDPR</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Article 32 &amp; Article 5(1)(c)</span>
-</div>
-</td>
-<td class="py-space-md px-space-md align-top font-body-sm text-body-sm text-on-surface-variant">
-                  Data Minimization Principle &amp; Pseudonymization for Visiting International Scholars.
-                </td>
-<td class="py-space-md px-space-md align-top">
-<p class="font-body-sm text-body-sm text-on-surface font-medium">Proportional Telemetry Retention Window</p>
-<p class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">Deterministic 30-day raw flow roll-off with automated forensic pruning.</p>
-</td>
-<td class="py-space-md px-space-md align-top font-code-table text-code-table text-on-surface-variant">
-                  Automated Epoch Purge Audit Proofs
-                </td>
-<td class="py-space-md px-space-md align-top text-right">
-<span class="inline-flex items-center gap-space-xxs bg-surface-container text-primary font-code-sm text-code-sm font-semibold px-space-xs py-space-xxs rounded">
-<span class="material-symbols-outlined text-[13px]">check_circle</span>
-                    COMPLIANT
-                  </span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</section>
-<!-- Live Attestation Certificate Download Module -->
-<section class="w-full bg-surface">
-<div class="max-w-7xl mx-auto px-gutter py-space-2xl">
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
-<!-- Download Left / Main Card -->
-<div class="lg:col-span-2 bg-surface-container-lowest p-space-xl rounded shadow-sm flex flex-col justify-between">
-<div class="flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">OFFICIAL REPOSITORIES • PUBLIC VERIFICATION</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs py-space-xxs rounded">UPDATED HOURLY</span>
-</div>
-<div>
-<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Live Attestation Certificate Download</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
-                Download independently signed cryptographic proof verifying that active campus sensor nodes are currently executing with 64-byte payload stripping active.
-              </p>
-</div>
-<!-- File Item 1 -->
-<div class="p-space-md bg-surface-container-low rounded flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-10 h-10 rounded bg-primary-container text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">description</span>
-</div>
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface">Academic Privacy &amp; Scrubber Attestation (PDF + SHA-256)</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">SHA-256: 7e2d9b62a1945a0b73...f13a89 • Signed 18m ago</span>
-</div>
-</div>
-<a class="px-space-md py-space-xs bg-primary-container text-on-primary font-label-md text-label-md rounded hover:bg-primary transition-colors shrink-0 flex items-center justify-center gap-space-xs shadow-sm" href="#">
-<span class="material-symbols-outlined text-[16px]">download</span>
-                Download
-              </a>
-</div>
-<!-- File Item 2 -->
-<div class="p-space-md bg-surface-container-low rounded flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-10 h-10 rounded bg-surface-container text-on-surface flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">folder_zip</span>
-</div>
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface">Auditor Evaluation &amp; Evidence Pack (Q1 2026)</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">ZIP (34.2 MB) • Includes raw eBPF source bytecode and ISO certificate copy</span>
-</div>
-</div>
-<a class="px-space-md py-space-xs bg-surface-container text-on-surface font-label-md text-label-md rounded hover:bg-surface-container-high transition-colors shrink-0 flex items-center justify-center gap-space-xs" href="#">
-<span class="material-symbols-outlined text-[16px]">download</span>
-                Download
-              </a>
-</div>
-</div>
-<!-- Bottom Micro Notice -->
-<div class="pt-space-md mt-space-md flex items-center justify-between flex-wrap gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
-<span>Root Certificate Authority: NIDS-INSTITUTIONAL-CA-G4</span>
-<span class="underline cursor-pointer hover:text-primary">Inspect Public PGP Keys</span>
-</div>
-</div>
-<!-- Right Side: Interactive Verification Tool -->
-<div class="bg-surface-container-lowest p-space-xl rounded shadow-sm flex flex-col justify-between">
-<div class="flex flex-col gap-space-md">
-<div>
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">INDEPENDENT VERIFICATION</span>
-<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-space-xxs">Verify Sensor Node Integrity</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">
-                Paste any sensor node public hash to verify whether its current firmware matches the certified zero-payload build.
-              </p>
-</div>
-<div class="flex flex-col gap-space-xs">
-<label class="font-label-sm text-label-sm text-on-surface-variant uppercase" for="hash-input">Node Sensor Hash or IP</label>
-<input class="h-9 px-space-sm font-code-sm text-code-sm bg-surface-container-low text-on-surface rounded border-0 focus:outline-none focus:ring-1 focus:ring-primary w-full" id="hash-input" placeholder="e.g. 0x4f12ab... or 10.142.0.48" type="text" value="0x8F9B-CAMPUS-NODE-EAST-42"/>
-</div>
-<button class="w-full py-space-xs bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary/90 transition-colors flex items-center justify-center gap-space-xs shadow-sm" id="verify-button" type="button">
-<span class="material-symbols-outlined text-[16px]">fingerprint</span>
-              Verify Sensor Attestation
-            </button>
-<!-- Verification result preview -->
-<div class="p-space-sm bg-surface-container rounded flex flex-col gap-space-xxs font-code-sm text-code-sm" id="verification-box">
-<div class="flex items-center justify-between text-primary font-semibold">
-<span>STATUS: CERTIFIED AUTHENTIC</span>
-<span class="material-symbols-outlined text-[16px]">verified</span>
-</div>
-<div class="text-on-surface-variant">Kernel Module: xdp_scrub_v4.2.o</div>
-<div class="text-on-surface-variant">Payload Cap: 64 octets (Strict)</div>
-<div class="text-on-surface-variant">Last Audit: 12 minutes ago</div>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-md">
-            To integrate automated CLI verification into your internal auditor pipeline, review the <span class="text-primary underline cursor-pointer">API Ledger Guide</span>.
-          </p>
-</div>
-</div>
-</div>
-</section>
-<!-- Bottom Hero CTA Section -->
-<section class="w-full bg-surface-container-lowest">
-<div class="max-w-7xl mx-auto px-gutter py-space-2xl">
-<div class="bg-surface-container p-space-2xl rounded shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-xl">
-<div class="max-w-2xl flex flex-col gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary font-semibold tracking-wider uppercase">INSTITUTIONAL TRUST &amp; LEGAL GOVERNANCE</span>
-<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Schedule a Compliance Briefing with our Chief Privacy Officer</h2>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            Our campus cybersecurity counsel and engineers are available to review your higher-education enclave requirements, FERPA audit guidelines, and SOC-2 bridging documents.
-          </p>
-</div>
-<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm w-full lg:w-auto shrink-0">
-<a class="px-space-lg py-space-sm bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded hover:bg-surface-container-high transition-colors flex items-center justify-center gap-space-xs shadow-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">download</span>
-            Download Compliance Packet
-          </a>
-<a class="px-space-lg py-space-sm bg-primary-container text-on-primary font-label-md text-label-md rounded hover:bg-primary transition-colors flex items-center justify-center gap-space-xs shadow-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">calendar_month</span>
-            Request Audit Briefing
-          </a>
-</div>
-</div>
-</div>
-</section>
-</div>
-</main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="w-full max-w-7xl mx-auto px-gutter pt-space-2xl pb-space-xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl mb-space-2xl"><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Platform</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="overview" href="../index.html">Telemetry Stream</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="capabilities" href="capabilities.html">Packet Inspection</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="models" href="ml-models.html">Anomaly Classifiers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">NOC Sensor Grid</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Security &amp; Compliance</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">FERPA Safeguards</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">ISO-27001 Controls</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">TLS 256-bit Mandate</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Access Audit Vault</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Documentation</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="architecture" href="architecture.html">System Architecture</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Deployment Specs</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">REST &amp; gRPC API</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Sensor Agent Daemon</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Organization</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Security Council</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Academic Partners</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Incident Response</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Trust Center</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Operation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Institutional Privacy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Data Retention Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Responsible Disclosure</a></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 NIDS Network Intrusion Detection. FERPA &amp; ISO-27001 Compliant • 256-bit TLS</p><div class="flex items-center gap-space-lg"><span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>Operational Status: Nominal</span></div></div></div></footer>    <script src="../js/pages/compliance.js"></script>
-  </body></html>
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="pub-container space-y-10">
+
+          <!-- VISUAL 1: DATA HANDLING BOUNDARY DIAGRAM -->
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <span class="font-mono text-[11px] font-semibold text-[#059669]">01 // DATA HANDLING &amp; MINIMIZATION</span>
+                <h2 class="text-[20px] font-bold text-[#0f2540]">Header-Only Benchmark Scope &amp; Payload Exclusion</h2>
+              </div>
+              <span class="pub-status-badge pub-status-live">Zero PII Captured</span>
+            </div>
+
+            <div class="pub-subcard overflow-x-auto">
+              <svg viewBox="0 0 820 158" class="w-full" style="min-width:620px;" role="img" aria-label="NIDS data minimization boundary diagram">
+                <path d="M 185 78 L 245 78 M 445 78 L 515 78 M 685 78 L 735 78" stroke="#059669" stroke-width="2" class="nids-svg-flow" fill="none"/>
+                <path d="M 345 108 L 345 135 L 440 135" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+
+                <rect x="16" y="42" width="168" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="28" y="64" font-family="monospace" font-size="10" font-weight="700" fill="#1d4ed8">INPUT SOURCE</text>
+                <text x="28" y="84" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f2540">NSL-KDD / CSV Flow</text>
+                <text x="28" y="102" font-family="monospace" font-size="10.5" fill="#64748b">Public Benchmark</text>
+
+                <rect x="245" y="42" width="200" height="72" rx="8" fill="#ecfdf3" stroke="#059669" stroke-width="1.5"/>
+                <text x="257" y="64" font-family="monospace" font-size="10" font-weight="700" fill="#059669">SANITATION FILTER</text>
+                <text x="257" y="84" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f2540">41 Statistical Vectors</text>
+                <text x="257" y="102" font-family="monospace" font-size="10.5" fill="#047857">64B Header Principle</text>
+
+                <rect x="515" y="42" width="170" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="527" y="64" font-family="monospace" font-size="10" font-weight="700" fill="#1d4ed8">SESSION SCOPE</text>
+                <text x="527" y="84" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f2540">sessionStorage Only</text>
+                <text x="527" y="102" font-family="monospace" font-size="10.5" fill="#64748b">Cleared on Tab Close</text>
+
+                <rect x="735" y="42" width="72" height="72" rx="8" fill="#0f2540"/>
+                <text x="747" y="75" font-family="monospace" font-size="10" font-weight="700" fill="#38bdf8">SHAP</text>
+                <text x="747" y="92" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">Review</text>
+
+                <rect x="440" y="121" width="366" height="28" rx="5" fill="#fef3f2" stroke="#fecdca"/>
+                <text x="454" y="139" font-family="monospace" font-size="10.5" font-weight="700" fill="#b42318">EXCLUDED: Raw Payloads / Personal PII / Cookies</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- VISUAL 2: INTERACTIVE RBAC & AUTHENTICATION GATE MATRIX -->
+          <div class="pub-grid-12 nids-reveal">
+            <div class="pub-col-7 pub-card p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[11px] font-semibold text-[#1d4ed8]">02 // AUTHENTICATION &amp; RBAC</span>
+                  <h2 class="text-[20px] font-bold text-[#0f2540]">Interactive Role Clearance Explorer</h2>
+                </div>
+                <div class="inline-flex rounded-[6px] border border-[#d9dee5] bg-[#f8fafc] p-1 gap-1" role="group" aria-label="Select user role to inspect permissions">
+                  <button type="button" class="pub-tab-btn is-active" data-rbac-role="analyst">Analyst Console</button>
+                  <button type="button" class="pub-tab-btn" data-rbac-role="admin">Admin Console</button>
+                </div>
+              </div>
+
+              <div id="rbac-matrix-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]"></div>
+
+              <div class="p-3.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0] text-[12.5px] text-[#475467]">
+                <strong>Auth Controls Active Today:</strong> 3-attempt 60-second login lockout (<code>login.js</code>), mandatory 6-digit OTP step (<code>otp.html</code>), neutral forgot-password responses, 30-min session TTL, and <code>pageshow</code> bfcache protection on logout.
+              </div>
+            </div>
+
+            <!-- VISUAL 3: CSV VALIDATION GATE & AUDIT TRAIL -->
+            <div class="pub-col-5 pub-card p-6 space-y-4">
+              <span class="font-mono text-[11px] font-semibold text-[#1d4ed8]">03 // FILE VALIDATION &amp; AUDIT LOGGING</span>
+              <h2 class="text-[20px] font-bold text-[#0f2540]">4-Gate CSV Safety &amp; Audit Ledger</h2>
+
+              <div class="space-y-2 text-[12.5px]">
+                <div class="flex items-center justify-between p-2.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0]">
+                  <span class="font-semibold text-[#0f2540]">1. Extension Check</span>
+                  <span class="font-mono text-[#059669] font-semibold">.csv only</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0]">
+                  <span class="font-semibold text-[#0f2540]">2. Payload Size Ceiling</span>
+                  <span class="font-mono text-[#059669] font-semibold">&le; 20 MB max</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0]">
+                  <span class="font-semibold text-[#0f2540]">3. NSL-KDD Feature Schema</span>
+                  <span class="font-mono text-[#1d4ed8] font-semibold">41 Columns Required</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0]">
+                  <span class="font-semibold text-[#0f2540]">4. Safe DOM Rendering</span>
+                  <span class="font-mono text-[#1d4ed8] font-semibold">textContent / NidsUI.el()</span>
+                </div>
+              </div>
+
+              <div class="pub-dark-panel font-mono text-[11.5px] space-y-1.5" style="padding:14px;">
+                <div class="text-[#38bdf8] font-semibold">SAMPLE AUDIT ENTRY (APPEND-ONLY LOG)</div>
+                <div class="text-[#e2e8f0]">ACTOR: Administrator (Admin) · TARGET: ALT-9402</div>
+                <div class="text-[#94a3b8]">ACTION: ALERT_REVOKED · REASON: "Verified scanner test"</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISUAL 4: SECURITY CONSIDERATIONS, RESPONSIBLE USE & HONEST LIMITATIONS -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 nids-reveal">
+            <div class="pub-card p-6 pub-card-border-safe">
+              <span class="font-mono text-[11px] font-semibold text-[#059669]">04 // RESPONSIBLE USE &amp; SECURITY CONSIDERATIONS</span>
+              <h2 class="text-[19px] font-bold text-[#0f2540] mt-1 mb-3">Design Safeguards &amp; Ethical Principles</h2>
+              <ul class="space-y-2 text-[13.5px] text-[#334155] list-disc pl-5">
+                <li><strong>Human-in-the-Loop Accountability:</strong> TreeSHAP and DeepLIFT drivers support analyst judgement rather than autonomous unreviewed blocking.</li>
+                <li><strong>XSS Mitigation:</strong> UI builders use <code>textContent</code> and safe DOM constructors (<code>NidsUI.el()</code>) rather than unsafe raw HTML interpolation.</li>
+                <li><strong>Academic &amp; UN SDG Alignment:</strong> Built strictly for educational network intrusion analysis (SDG-9 &amp; SDG-16 transparency).</li>
+              </ul>
+            </div>
+
+            <div class="pub-card p-6 pub-card-border-alert">
+              <span class="font-mono text-[11px] font-semibold text-[#b42318]">05 // SYSTEM LIMITATIONS (NO UNSUPPORTED CLAIMS)</span>
+              <h2 class="text-[19px] font-bold text-[#0f2540] mt-1 mb-3">Explicit Prototype Boundaries</h2>
+              <ul class="space-y-2 text-[13.5px] text-[#334155] list-disc pl-5">
+                <li><strong>No Compliance Certifications:</strong> This academic prototype is <strong>not</strong> ISO 27001, SOC 2, HIPAA, or GDPR certified.</li>
+                <li><strong>Mock Authentication State:</strong> When <code>USE_MOCK = true</code>, accounts live in static JSON &amp; <code>sessionStorage</code>. Production requires Flask server-side JWT, Argon2/bcrypt hashing, and database RBAC checks.</li>
+                <li><strong>No Live NIC Capture:</strong> Browser client operates solely on NSL-KDD mock/CSV records and does not actuate firewalls.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- RUNTIME BROWSER SECURITY HYGIENE INSPECTOR -->
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <div>
+                <span class="pub-pill mb-2">Interactive Verification</span>
+                <h2 class="text-[20px] font-bold text-[#0f2540]">Runtime Security &amp; Session State Inspector</h2>
+                <p class="text-[13.5px] text-[#475467]">Reads live runtime configuration directly from <code>NidsConfig</code>, <code>NidsAuth</code>, and <code>sessionStorage</code>.</p>
+              </div>
+              <button type="button" id="verify-button" class="pub-btn pub-btn-primary">Run Live State Check</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              <div class="p-3.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0]">
+                <div class="text-[11px] font-mono text-[#64748b] uppercase">Data Transport Mode</div>
+                <div id="insp-mode" class="text-[14px] font-semibold font-mono text-[#0f2540] mt-1">Checking…</div>
+              </div>
+              <div class="p-3.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0]">
+                <div class="text-[11px] font-mono text-[#64748b] uppercase">Session Authentication</div>
+                <div id="insp-auth" class="text-[14px] font-semibold font-mono text-[#0f2540] mt-1">Checking…</div>
+              </div>
+              <div class="p-3.5 rounded-[6px] bg-[#f8fafc] border border-[#e2e8f0]">
+                <div class="text-[11px] font-mono text-[#64748b] uppercase">Session TTL Configured</div>
+                <div id="insp-ttl" class="text-[14px] font-semibold font-mono text-[#0f2540] mt-1">Checking…</div>
+              </div>
+            </div>
+
+            <div id="verification-box" class="p-4 rounded-[6px] bg-[#f8fafc] border border-[#d9dee5] font-mono text-[12.5px] text-[#334155] space-y-1">
+              Click "Run Live State Check" to verify current client storage keys and dataset scope.
+            </div>
+          </div>
+
+          <!-- Next Chapter Bar -->
+          <div class="pub-chapter-bar nids-reveal">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#38bdf8]">Final Chapter // 05 of 05</span>
+              <h2 class="text-[20px] font-bold mt-0.5">Explore ML Models, Confusion Matrix &amp; SHAP Explainability</h2>
+              <p class="text-[13.5px] text-[#cbd5e1]">Inspect the NSL-KDD preprocessing pipeline, Random Forest, XGBoost, LSTM/Transformer benchmarks, and interactive feature attributions.</p>
+            </div>
+            <a href="ml-models.html" class="pub-btn pub-btn-primary" style="background: #38bdf8; color: #0f2540;">
+              Continue to Models &rarr;
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <div id="pub-footer-root"></div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/public-shell.js"></script>
+  <script src="../js/spatial-backdrop.js"></script>
+  <script src="../js/pages/compliance.js"></script>
+</body>
+</html>

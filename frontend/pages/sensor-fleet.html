@@ -4,24 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NIDS - Sensor Fleet</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
+      <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
+    <script src="../js/config.js"></script>
   </head>
   <body class="bg-[#F4F6F8] font-sans text-[13px] text-[#101828] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]" data-page="sensor-fleet">
     <div id="nids-sidebar-backdrop" class="nids-sidebar-backdrop" aria-hidden="true"></div>
@@ -35,7 +26,7 @@
           </div>
           <div class="flex flex-col leading-tight">
             <span class="text-[14px] font-semibold text-white tracking-wide">NIDS</span>
-            <span class="text-[11px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
+            <span class="text-[13px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
           </div>
         </div>
 
@@ -43,68 +34,68 @@
                     <nav class="flex flex-col gap-1" aria-label="Primary Navigation">
             <a class="nids-nav-item" data-nav-page="overview" href="overview.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">grid_view</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 <span>Overview</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="alerts" href="alerts.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">warning</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                 <span>Alerts</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded-[3px] text-[11px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none">14</span>
+              <span class="px-1.5 py-0.5 rounded-[3px] text-[13px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none" id="sidebar-alerts-count" aria-live="polite">0</span>
             </a>
             <a class="nids-nav-item" data-nav-page="incident-response" href="incident-response.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">emergency_home</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 10h-3v8H5v-8H2L12 2z"/><path d="M12 10v4m0 2h.01"/></svg>
                 <span>Incident Response</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="analyse-file" href="analyse-file.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">upload_file</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
                 <span>Analyse File</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="models" href="models.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">memory</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
                 <span>Models</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="sensor-fleet" href="sensor-fleet.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">sensors</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>
                 <span>Sensor Fleet</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="reports" href="reports.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">assessment</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>Reports &amp; Compliance</span>
               </div>
             </a>
 
             <div class="my-2 border-t border-[#1E3A5F]"></div>
-            <div class="px-3 pb-1 pt-1">
-              <span class="text-[11px] font-medium tracking-[0.05em] uppercase text-[#64748B]">ADMINISTRATION</span>
+            <div class="px-3 pb-1 pt-1" data-admin-section>
+              <span class="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#94A3B8]">Administration</span>
             </div>
 
             <a class="nids-nav-item" data-nav-page="admin" href="admin.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">group</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
                 <span>Users &amp; Audit</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="settings" href="settings.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
                 <span>Settings</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="profile" href="profile.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 <span>Profile &amp; Security</span>
               </div>
             </a>
@@ -116,19 +107,19 @@
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2">
             <div class="w-8 h-8 rounded-full bg-[#1E3A5F] border border-[#2C4A73] flex items-center justify-center text-white shrink-0">
-              <span class="material-symbols-outlined text-[18px]">person</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="flex flex-col">
-              <span class="text-[13px] text-white font-medium leading-none">Sarah Jenkins</span>
+              <span class="text-[13px] text-white font-medium leading-none truncate" id="sidebar-user-name">—</span>
               <div class="mt-1">
-                <span class="inline-block px-1.5 py-0.5 rounded-[3px] text-[11px] text-[#C9D3E0] bg-[#1E3A5F] border border-[#2C4A73] leading-none">Analyst</span>
+                <span class="nids-badge-analyst text-[11px]" id="sidebar-user-role">—</span>
               </div>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between pt-1">
-          <span class="font-mono text-[11px] text-[#64748B]">App Engine</span>
-          <span class="font-mono text-[11px] text-[#64748B]">v1.0</span>
+          <span class="text-[12px] text-[#94A3B8]">App Engine</span>
+          <span class="text-[12px] text-[#94A3B8]">v1.0</span>
         </div>
       </div>
     </aside>
@@ -138,12 +129,12 @@
       <header class="nids-topbar">
         <div class="flex items-center gap-3">
           <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" class="nids-mobile-menu-btn w-8 h-8 items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7]">
-            <span class="material-symbols-outlined text-[20px]">menu</span>
+            <svg style="width:20px;height:20px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <h1 class="text-[16px] font-semibold text-[#101828] tracking-tight">Sensor Fleet &amp; Topology</h1>
           <span class="text-[#D9DEE5] nids-topbar-gateway">|</span>
-          <div class="nids-topbar-gateway flex items-center gap-2 font-mono text-[12px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
-            <span class="material-symbols-outlined text-[15px] text-[#475467]">router</span>
+          <div class="nids-topbar-gateway flex items-center gap-2 text-[13px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
+            <svg style="width:15px;height:15px" class="nids-icon text-[#475467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="12" y1="6" x2="12" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg>
             <span class="font-medium text-[#101828]">Campus Border Gateway</span>
             <span class="text-[#98A2B3]">(eth0)</span>
           </div>
@@ -152,27 +143,28 @@
         <div class="flex items-center gap-4">
           <div class="nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48]">
             <span class="w-2 h-2 rounded-full bg-[#027A48]"></span>
-            <span class="text-[11px] font-semibold">Monitoring: Active</span>
+            <span class="text-[13px] font-semibold">Monitoring: Active</span>
           </div>
           <div class="relative">
             <button type="button" data-notifications-btn aria-label="Notifications" class="w-8 h-8 flex items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors">
-              <span class="material-symbols-outlined text-[18px]">notifications</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
             </button>
-            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[10px] font-semibold leading-none">3</span>
+            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[12px] font-semibold leading-none" id="topbar-notif-count">0</span>
           </div>
           <div class="h-5 w-px bg-[#D9DEE5] nids-topbar-user-info"></div>
           <div class="flex items-center gap-3">
             <div class="nids-topbar-user-info flex flex-col text-right">
-              <span class="text-[13px] text-[#101828] font-medium leading-none">Sarah Jenkins</span>
-              <span class="text-[11px] text-[#64748B] leading-none mt-1">Analyst</span>
+              <span class="text-[13px] text-[#101828] font-medium leading-none" id="topbar-user-name">—</span>
+              <span class="text-[13px] text-[#64748B] leading-none mt-1"><span id="topbar-user-role">—</span></span>
             </div>
-            <button type="button" data-logout-btn class="text-[12px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
-              <span class="material-symbols-outlined text-[16px]">logout</span>
+            <button type="button" data-logout-btn class="text-[13px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
+              <svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Logout</span>
             </button>
           </div>
         </div>
       </header>
+      <script src="../js/shell.js"></script>
 
 <main class="w-full pt-14 flex-1 bg-[#F4F6F8]"><div class="flex flex-col w-full">
 <!-- Sub-header Breadcrumb and Title Section -->
@@ -185,24 +177,24 @@
 <span class="font-label-sm text-body-sm text-primary font-semibold">Sensor Fleet &amp; Topology</span>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-background tracking-tight">Sensor Fleet &amp; Network Tap Topology</h1>
-<p class="font-body-md text-body-md text-secondary mt-0.5">Distributed packet ingestion nodes, hardware capture interfaces, eBPF telemetry, and cluster health.</p>
+<p class="font-body-md text-body-md text-secondary mt-0.5">Simulated NSL-KDD replay nodes and capture interfaces (prototype), and cluster health.</p>
 </div>
 <!-- Controls & Actions -->
 <div class="flex items-center flex-wrap gap-2.5">
 <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-container-low border border-[#D9DEE5] rounded text-on-surface">
-<span class="material-symbols-outlined text-[16px] text-primary">lan</span>
+<svg style="width:16px;height:16px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>
 <span class="font-code-md text-code-md text-on-surface">Cluster: 3 Nodes Synced <span class="text-secondary">(gateway.campus.internal)</span></span>
 </div>
 <button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-lowest border border-[#D9DEE5] rounded hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors shadow-sm" type="button">
-<span class="material-symbols-outlined text-[16px] text-secondary">refresh</span>
+<svg style="width:16px;height:16px" class="nids-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
 <span>Refresh Telemetry</span>
 </button>
 <button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-lowest border border-[#D9DEE5] rounded hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors shadow-sm" type="button">
-<span class="material-symbols-outlined text-[16px] text-secondary">terminal</span>
+<svg style="width:16px;height:16px" class="nids-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
 <span>Cluster Diagnostic Log</span>
 </button>
 <button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-container text-on-primary rounded font-label-md text-label-md hover:bg-primary transition-colors shadow-sm" type="button">
-<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
 <span>Add Sensor Node</span>
 </button>
 </div>
@@ -216,30 +208,30 @@
 <div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-xl p-4 flex flex-col justify-between shadow-sm">
 <div class="flex items-center justify-between mb-2">
 <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Fleet Ingress Bandwidth</span>
-<span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+<svg style="width:18px;height:18px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
 </div>
 <div class="flex items-baseline gap-2 mb-1">
 <span class="font-headline-lg text-headline-lg text-on-surface font-semibold">4.82</span>
-<span class="font-code-md text-code-md text-secondary">Gbps</span>
+<span class="text-[14px] text-secondary">Gbps</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm text-secondary pt-2 border-t border-[#F2F4F7]">
 <span>Aggregated across 3 border taps</span>
-<span class="font-code-sm text-code-sm text-primary font-medium">82% Cap</span>
+<span class="text-[12px] text-primary font-medium">82% Cap</span>
 </div>
 </div>
 <!-- Card 2 -->
 <div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-xl p-4 flex flex-col justify-between shadow-sm">
 <div class="flex items-center justify-between mb-2">
 <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Packet Ingestion Rate</span>
-<span class="material-symbols-outlined text-[18px] text-primary">swap_vert</span>
+<svg style="width:18px;height:18px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
 </div>
 <div class="flex items-baseline gap-2 mb-1">
 <span class="font-headline-lg text-headline-lg text-on-surface font-semibold">642,800</span>
-<span class="font-code-md text-code-md text-secondary">pkts/sec</span>
+<span class="text-[14px] text-secondary">pkts/sec</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm text-secondary pt-2 border-t border-[#F2F4F7]">
 <span>Peak: 1.2M pps</span>
-<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-[#027A48]">
+<span class="inline-flex items-center gap-1 font-label-sm text-[13px] text-[#027A48]">
 <span class="w-1.5 h-1.5 rounded-full bg-[#027A48]"></span> Nominal
           </span>
 </div>
@@ -248,30 +240,30 @@
 <div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-xl p-4 flex flex-col justify-between shadow-sm">
 <div class="flex items-center justify-between mb-2">
 <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Dropped Packets Ratio</span>
-<span class="material-symbols-outlined text-[18px] text-[#027A48]">verified</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
 </div>
 <div class="flex items-baseline gap-2 mb-1">
 <span class="font-headline-lg text-headline-lg text-[#027A48] font-semibold">0.0002%</span>
-<span class="font-code-md text-code-md text-secondary">&lt; 0.001% SLA</span>
+<span class="text-[14px] text-secondary">&lt; 0.001% SLA</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm text-secondary pt-2 border-t border-[#F2F4F7]">
 <span>Ring buffer zero-copy</span>
-<span class="font-code-sm text-code-sm text-[#027A48] font-medium">AF_XDP active</span>
+<span class="text-[12px] text-[#027A48] font-medium">Replay active</span>
 </div>
 </div>
 <!-- Card 4 -->
 <div class="bg-surface-container-lowest border border-[#D9DEE5] rounded-xl p-4 flex flex-col justify-between shadow-sm">
 <div class="flex items-center justify-between mb-2">
 <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Active Tap Probes</span>
-<span class="material-symbols-outlined text-[18px] text-primary">sensors</span>
+<svg style="width:18px;height:18px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>
 </div>
 <div class="flex items-baseline gap-2 mb-1">
 <span class="font-headline-lg text-headline-lg text-on-surface font-semibold">3 of 3</span>
-<span class="font-code-md text-code-md text-[#027A48] font-medium">Online</span>
+<span class="text-[14px] text-[#027A48] font-medium">Online</span>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm text-secondary pt-2 border-t border-[#F2F4F7]">
 <span>100% telemetry coverage</span>
-<span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#A6F4C5] text-[#027A48] font-label-sm text-[11px] leading-none">SYNCED</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#A6F4C5] text-[#027A48] font-label-sm text-[13px] leading-none">SYNCED</span>
 </div>
 </div>
 </div>
@@ -279,8 +271,8 @@
 <div>
 <div class="flex items-center justify-between mb-3">
 <div class="flex items-center gap-2">
-<h2 class="font-headline-md text-headline-md text-on-surface">Capture Appliances &amp; eBPF Nodes</h2>
-<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-code-sm text-code-sm">3 Nodes Active</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Replay &amp; Capture Nodes (Simulated)</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[12px]">3 Nodes Active</span>
 </div>
 <div class="flex items-center gap-2">
 <span class="font-body-sm text-body-sm text-secondary">Auto-sync rate: 2.5s</span>
@@ -303,19 +295,19 @@
 </div>
 <div class="mt-3 grid grid-cols-2 gap-2 bg-[#F8FAFC] p-2.5 rounded border border-[#E4E7EC] font-code-sm text-code-sm">
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Hardware Interface</span>
-<span class="font-medium text-on-surface">eth0 (10GbE SFP+)</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Hardware Interface</span>
+<span class="font-medium text-on-surface">Replay Node 1 (eth0)</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Capture Mode</span>
-<span class="font-medium text-on-surface">AF_PACKET Promisc</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Capture Mode</span>
+<span class="font-medium text-on-surface">NSL-KDD Replay</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Hardware MAC</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Hardware MAC</span>
 <span class="font-medium text-on-surface">00:1A:2B:3C:4D:5E</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Management IP</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Management IP</span>
 <span class="font-medium text-primary">10.0.1.1</span>
 </div>
 </div>
@@ -354,8 +346,8 @@
 <div class="w-full bg-[#D0D5DD] h-1.5 rounded-full overflow-hidden">
 <div class="bg-[#027A48] h-full rounded-full" style="width: 18%"></div>
 </div>
-<div class="flex justify-between items-center mt-2 text-[11px] font-code-sm text-secondary">
-<span>Kernel filter: eBPF v2.4</span>
+<div class="flex justify-between items-center mt-2 text-[13px] font-code-sm text-secondary">
+<span>Mode: Simulated Replay</span>
 <span>Drops (24h): <span class="text-on-surface font-semibold">14 pkts</span></span>
 </div>
 </div>
@@ -382,19 +374,19 @@
 </div>
 <div class="mt-3 grid grid-cols-2 gap-2 bg-[#F8FAFC] p-2.5 rounded border border-[#E4E7EC] font-code-sm text-code-sm">
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Hardware Interface</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Hardware Interface</span>
 <span class="font-medium text-on-surface">eth1 (1GbE Copper)</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Capture Mode</span>
-<span class="font-medium text-on-surface">Mirror Port / eBPF Inline</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Capture Mode</span>
+<span class="font-medium text-on-surface">Replay Stream</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Hardware MAC</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Hardware MAC</span>
 <span class="font-medium text-on-surface">00:1A:2B:99:EE:11</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Management IP</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Management IP</span>
 <span class="font-medium text-primary">10.0.2.1</span>
 </div>
 </div>
@@ -433,8 +425,8 @@
 <div class="w-full bg-[#D0D5DD] h-1.5 rounded-full overflow-hidden">
 <div class="bg-[#027A48] h-full rounded-full" style="width: 12%"></div>
 </div>
-<div class="flex justify-between items-center mt-2 text-[11px] font-code-sm text-secondary">
-<span>Kernel filter: eBPF v2.4</span>
+<div class="flex justify-between items-center mt-2 text-[13px] font-code-sm text-secondary">
+<span>Mode: Simulated Replay</span>
 <span>Drops (24h): <span class="text-on-surface font-semibold">0 pkts</span></span>
 </div>
 </div>
@@ -461,19 +453,19 @@
 </div>
 <div class="mt-3 grid grid-cols-2 gap-2 bg-surface-container-lowest p-2.5 rounded border border-[#FEDF89] font-code-sm text-code-sm">
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Hardware Interface</span>
-<span class="font-medium text-on-surface">eth2 (10GbE SFP+)</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Hardware Interface</span>
+<span class="font-medium text-on-surface">Replay Node 2 (eth1)</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Capture Mode</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Capture Mode</span>
 <span class="font-medium text-on-surface">SPAN Mirror Tap</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Hardware MAC</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Hardware MAC</span>
 <span class="font-medium text-on-surface">00:1A:2B:77:AA:33</span>
 </div>
 <div>
-<span class="text-secondary block text-[10px] uppercase font-label-sm">Management IP</span>
+<span class="text-secondary block text-[13px] uppercase font-label-sm">Management IP</span>
 <span class="font-medium text-primary">10.0.3.1</span>
 </div>
 </div>
@@ -512,8 +504,8 @@
 <div class="w-full bg-[#FEE4E2] h-1.5 rounded-full overflow-hidden">
 <div class="bg-[#F79009] h-full rounded-full" style="width: 78%"></div>
 </div>
-<div class="flex justify-between items-center mt-2 text-[11px] font-code-sm text-secondary">
-<span>Kernel filter: eBPF v2.3</span>
+<div class="flex justify-between items-center mt-2 text-[13px] font-code-sm text-secondary">
+<span>Mode: Simulated Replay</span>
 <span>Drops (24h): <span class="text-[#B42318] font-bold">1,420 pkts</span></span>
 </div>
 </div>
@@ -532,7 +524,7 @@
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
 <div>
 <h3 class="font-headline-md text-headline-md text-on-surface">Ingress Throughput &amp; Zero-Copy Buffer Health (60s Stream)</h3>
-<p class="font-body-sm text-body-sm text-secondary">Real-time aggregate packet acquisition rate across kernel eBPF ring drivers</p>
+<p class="font-body-sm text-body-sm text-secondary">Real-time aggregate packet acquisition rate across simulated NSL-KDD replay streams</p>
 </div>
 <div class="flex items-center gap-4 text-code-sm font-code-sm">
 <div class="flex items-center gap-1.5">
@@ -551,7 +543,7 @@
 </div>
 <!-- Scaled SVG Sparkline Timeline -->
 <div class="w-full h-36 bg-[#F8FAFC] border border-[#E4E7EC] rounded-lg p-3 flex flex-col justify-between relative overflow-hidden">
-<div class="flex justify-between text-[10px] font-code-sm text-secondary border-b border-[#EAECF0] pb-1">
+<div class="flex justify-between text-[13px] font-code-sm text-secondary border-b border-[#EAECF0] pb-1">
 <span>T - 60s</span>
 <span>T - 45s</span>
 <span>T - 30s</span>
@@ -570,9 +562,9 @@
 <!-- eth2 line (Datacenter Warning Spikes) -->
 <polyline fill="none" points="0,85 50,84 100,82 150,86 200,78 250,80 300,72 350,88 400,50 450,35 500,82 550,80 600,40 650,78 700,82 750,45 800,74" stroke="#F79009" stroke-dasharray="3,3" stroke-width="1.8"></polyline>
 </svg>
-<div class="flex justify-between items-center text-[11px] font-code-sm text-secondary pt-1 border-t border-[#EAECF0]">
+<div class="flex justify-between items-center text-[13px] font-code-sm text-secondary pt-1 border-t border-[#EAECF0]">
 <span class="inline-flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px] text-primary">analytics</span>
+<svg style="width:14px;height:14px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             Hardware Timestamping Engine: PTP IEEE 1588v2 Synchronized (Jitter &lt; 4ns)
           </span>
 <span class="text-on-surface font-semibold">Combined Rate: 642,800 pkts/s</span>
@@ -584,30 +576,30 @@
 <div class="p-4 border-b border-[#D9DEE5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div>
 <h3 class="font-headline-md text-headline-md text-on-surface">Physical Capture Interfaces &amp; Drivers</h3>
-<p class="font-body-sm text-body-sm text-secondary">Direct hardware tap statistics, interface duplex states, and kernel eBPF sync health</p>
+<p class="font-body-sm text-body-sm text-secondary">Direct hardware tap statistics, interface duplex states, and replay node status</p>
 </div>
 <div class="flex items-center gap-2">
 <div class="relative">
-<input class="w-64 h-8 px-3 pl-8 text-body-sm font-body-sm bg-surface-container-lowest border border-[#D9DEE5] rounded focus:outline-none focus:border-primary-container" placeholder="Filter interface, IP, or driver..." type="text"/>
-<span class="material-symbols-outlined text-[16px] text-secondary absolute left-2.5 top-2">search</span>
+<input class="nids-input nids-input-icon w-64 text-body-sm font-body-sm bg-surface-container-lowest border border-[#D9DEE5] rounded focus:outline-none focus:border-primary-container" placeholder="Filter interface, IP, or driver..." type="text"/>
+<svg style="width:16px;height:16px" class="nids-icon text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
 </div>
-<button class="h-8 px-3 text-label-sm font-label-sm bg-surface-container-low border border-[#D9DEE5] rounded hover:bg-surface-variant text-on-surface transition-colors" type="button">Export CSV</button>
+<button class="nids-btn-sm nids-btn-secondary" type="button">Export CSV</button>
 </div>
 </div>
-<div class="overflow-x-auto">
+<div class="nids-table-wrap">
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-[#F8FAFC] border-b border-[#D9DEE5] font-label-sm text-label-sm text-secondary uppercase">
-<th class="py-2.5 px-4 font-semibold">Sensor Node</th>
-<th class="py-2.5 px-4 font-semibold">Interface</th>
-<th class="py-2.5 px-4 font-semibold">Tap Architecture</th>
-<th class="py-2.5 px-4 font-semibold text-right">Rx Throughput</th>
-<th class="py-2.5 px-4 font-semibold text-right">Tx Throughput</th>
-<th class="py-2.5 px-4 font-semibold text-right">Flow Records/s</th>
-<th class="py-2.5 px-4 font-semibold">Driver / Subsystem</th>
-<th class="py-2.5 px-4 font-semibold">Firmware / Kernel</th>
-<th class="py-2.5 px-4 font-semibold text-center">Status</th>
-<th class="py-2.5 px-4 font-semibold text-right">Actions</th>
+<th class="py-2 px-3 font-semibold">Sensor Node</th>
+<th class="py-2 px-3 font-semibold">Interface</th>
+<th class="py-2 px-3 font-semibold">Tap Mode</th>
+<th class="py-2 px-3 font-semibold text-right">Rx Rate</th>
+<th class="py-2 px-3 font-semibold text-right">Tx Rate</th>
+<th class="py-2 px-3 font-semibold text-right">Flows/s</th>
+<th class="py-2 px-3 font-semibold nids-col-lowprio">Driver</th>
+<th class="py-2 px-3 font-semibold nids-col-lowprio">Firmware</th>
+<th class="py-2 px-3 font-semibold text-center">Status</th>
+<th class="py-2 px-3 font-semibold text-right">Actions</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-[#EAECF0] font-body-sm text-body-sm text-on-surface">
@@ -618,25 +610,25 @@
 <span class="w-2 h-2 rounded-full bg-[#027A48]"></span>
 <span>gateway-core-01</span>
 </div>
-<div class="text-[11px] text-secondary font-code-sm">10.0.1.1</div>
+<div class="text-[13px] text-secondary font-code-sm">10.0.1.1</div>
 </td>
 <td class="py-3 px-4 font-code-table text-code-table font-semibold text-primary">eth0</td>
 <td class="py-3 px-4">
 <span class="inline-flex items-center px-2 py-0.5 rounded-[3px] font-label-sm text-label-sm bg-[#EFF8FF] text-[#175CD3] border border-[#B2DDFF]">
-                  10GbE SFP+ Direct Inline
+                  NSL-KDD Test+ Replay
                 </span>
 </td>
-<td class="py-3 px-4 text-right font-code-table text-code-table font-semibold">2,842.10 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table text-secondary">14.20 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table font-medium">42,100 /s</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">ixgbe (v5.19.0-k)</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">0x80000a3b / 6.5.0-35</td>
+<td class="py-3 px-4 text-right font-semibold">2,842.10 Mbps</td>
+<td class="py-3 px-4 text-right text-secondary">14.20 Mbps</td>
+<td class="py-3 px-4 text-right font-medium">42,100 /s</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">ixgbe (v5.19.0-k)</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">0x80000a3b / 6.5.0-35</td>
 <td class="py-3 px-4 text-center">
 <span class="px-2 py-0.5 rounded-[3px] font-label-sm text-label-sm bg-[#ECFDF3] text-[#027A48] border border-[#A6F4C5]">Active</span>
 </td>
 <td class="py-3 px-4 text-right">
 <button class="text-secondary hover:text-primary p-1 rounded hover:bg-surface-container" type="button">
-<span class="material-symbols-outlined text-[18px]">tune</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
 </button>
 </td>
 </tr>
@@ -647,7 +639,7 @@
 <span class="w-2 h-2 rounded-full bg-[#027A48]"></span>
 <span>dmz-honeypot-02</span>
 </div>
-<div class="text-[11px] text-secondary font-code-sm">10.0.2.1</div>
+<div class="text-[13px] text-secondary font-code-sm">10.0.2.1</div>
 </td>
 <td class="py-3 px-4 font-code-table text-code-table font-semibold text-primary">eth1</td>
 <td class="py-3 px-4">
@@ -655,17 +647,17 @@
                   1GbE Passive Copper Tap
                 </span>
 </td>
-<td class="py-3 px-4 text-right font-code-table text-code-table font-semibold">1,210.45 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table text-secondary">2.80 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table font-medium">18,300 /s</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">e1000e (v3.8.4-k)</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">0.13-4 / 6.5.0-35</td>
+<td class="py-3 px-4 text-right font-semibold">1,210.45 Mbps</td>
+<td class="py-3 px-4 text-right text-secondary">2.80 Mbps</td>
+<td class="py-3 px-4 text-right font-medium">18,300 /s</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">e1000e (v3.8.4-k)</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">0.13-4 / 6.5.0-35</td>
 <td class="py-3 px-4 text-center">
 <span class="px-2 py-0.5 rounded-[3px] font-label-sm text-label-sm bg-[#ECFDF3] text-[#027A48] border border-[#A6F4C5]">Active</span>
 </td>
 <td class="py-3 px-4 text-right">
 <button class="text-secondary hover:text-primary p-1 rounded hover:bg-surface-container" type="button">
-<span class="material-symbols-outlined text-[18px]">tune</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
 </button>
 </td>
 </tr>
@@ -676,25 +668,25 @@
 <span class="w-2 h-2 rounded-full bg-[#F79009]"></span>
 <span>research-datacenter-03</span>
 </div>
-<div class="text-[11px] text-secondary font-code-sm">10.0.3.1</div>
+<div class="text-[13px] text-secondary font-code-sm">10.0.3.1</div>
 </td>
 <td class="py-3 px-4 font-code-table text-code-table font-semibold text-primary">eth2</td>
 <td class="py-3 px-4">
 <span class="inline-flex items-center px-2 py-0.5 rounded-[3px] font-label-sm text-label-sm bg-[#FFFAEB] text-[#B54708] border border-[#FEDF89]">
-                  10GbE SPAN Mirror Port
+                  Offline CSV Batch
                 </span>
 </td>
-<td class="py-3 px-4 text-right font-code-table text-code-table font-semibold text-[#B54708]">770.80 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table text-secondary">0.00 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table font-medium">9,420 /s</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">mlx5_core (Mellanox)</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">16.32.1010 / 6.2.0-26</td>
+<td class="py-3 px-4 text-right font-semibold text-[#B54708]">770.80 Mbps</td>
+<td class="py-3 px-4 text-right text-secondary">0.00 Mbps</td>
+<td class="py-3 px-4 text-right font-medium">9,420 /s</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">mlx5_core (Mellanox)</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">16.32.1010 / 6.2.0-26</td>
 <td class="py-3 px-4 text-center">
 <span class="px-2 py-0.5 rounded-[3px] font-label-sm text-label-sm bg-[#FFFAEB] text-[#B54708] border border-[#FEDF89]">Buffer Warn</span>
 </td>
 <td class="py-3 px-4 text-right">
 <button class="text-[#B54708] hover:text-[#93000A] p-1 rounded hover:bg-[#FEE4E2]" type="button">
-<span class="material-symbols-outlined text-[18px]">build</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
 </button>
 </td>
 </tr>
@@ -705,7 +697,7 @@
 <span class="w-2 h-2 rounded-full bg-secondary"></span>
 <span>gateway-core-01</span>
 </div>
-<div class="text-[11px] text-secondary font-code-sm">127.0.0.1</div>
+<div class="text-[13px] text-secondary font-code-sm">127.0.0.1</div>
 </td>
 <td class="py-3 px-4 font-code-table text-code-table font-semibold text-secondary">lo:replay</td>
 <td class="py-3 px-4">
@@ -713,17 +705,17 @@
                   Virtual PCAP Synthetic Replay
                 </span>
 </td>
-<td class="py-3 px-4 text-right font-code-table text-code-table font-semibold text-secondary">0.00 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table text-secondary">0.00 Mbps</td>
-<td class="py-3 px-4 text-right font-code-table text-code-table text-secondary">0 /s</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">tcpreplay/af_packet</td>
-<td class="py-3 px-4 font-code-sm text-code-sm text-secondary">v4.4.1 / Linux-native</td>
+<td class="py-3 px-4 text-right font-semibold text-secondary">0.00 Mbps</td>
+<td class="py-3 px-4 text-right text-secondary">0.00 Mbps</td>
+<td class="py-3 px-4 text-right text-secondary">0 /s</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">nsl_kdd_replay</td>
+<td class="py-3 px-4 text-[13px] text-secondary nids-col-lowprio">v4.4.1 / Linux-native</td>
 <td class="py-3 px-4 text-center">
 <span class="px-2 py-0.5 rounded-[3px] font-label-sm text-label-sm bg-[#F2F4F7] text-secondary border border-[#E4E7EC]">Standby</span>
 </td>
 <td class="py-3 px-4 text-right">
 <button class="text-secondary hover:text-primary p-1 rounded hover:bg-surface-container" type="button">
-<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
 </button>
 </td>
 </tr>
@@ -749,9 +741,13 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
+    <script src="../js/config.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/auth.js"></script>
     <script src="../js/components.js"></script>
     <script src="../js/charts.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/pages/sensor-fleet.js"></script>
   </body>
 </html>

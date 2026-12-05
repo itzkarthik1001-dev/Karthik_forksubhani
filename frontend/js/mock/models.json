@@ -1,0 +1,51 @@
+{
+  "isSampleData": true,
+  "activeModelId": "ensemble",
+  "models": [
+    {
+      "id": "rf",
+      "name": "Random Forest",
+      "version": "100 Trees (Baseline)",
+      "binary": { "accuracy": 99.1, "precision": 99.0, "recall": 98.8, "f1": 98.9, "fpr": 0.8 },
+      "multiclass": { "accuracy": 96.8, "precision": 96.5, "recall": 96.2, "f1": 96.3, "fpr": 1.4 }
+    },
+    {
+      "id": "xgboost",
+      "name": "XGBoost",
+      "version": "Depth 6, lr=0.1",
+      "binary": { "accuracy": 99.3, "precision": 99.2, "recall": 99.1, "f1": 99.1, "fpr": 0.6 },
+      "multiclass": { "accuracy": 97.4, "precision": 97.1, "recall": 96.9, "f1": 97.0, "fpr": 1.1 }
+    },
+    {
+      "id": "lstm",
+      "name": "LSTM",
+      "version": "2-Layer Sequence",
+      "binary": { "accuracy": 98.4, "precision": 98.2, "recall": 98.0, "f1": 98.1, "fpr": 1.2 },
+      "multiclass": { "accuracy": 95.1, "precision": 94.8, "recall": 94.5, "f1": 94.6, "fpr": 1.9 }
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "version": "Self-Attention 4-Head",
+      "binary": { "accuracy": 98.8, "precision": 98.6, "recall": 98.5, "f1": 98.5, "fpr": 0.9 },
+      "multiclass": { "accuracy": 96.2, "precision": 95.9, "recall": 95.7, "f1": 95.8, "fpr": 1.5 }
+    },
+    {
+      "id": "ensemble",
+      "name": "Ensemble (RF + XGBoost + LSTM)",
+      "version": "Soft-Voting v1.2",
+      "binary": { "accuracy": 99.5, "precision": 99.4, "recall": 99.3, "f1": 99.3, "fpr": 0.4 },
+      "multiclass": { "accuracy": 97.9, "precision": 97.7, "recall": 97.5, "f1": 97.6, "fpr": 0.9 }
+    }
+  ],
+  "confusionMatrix5Class": {
+    "labels": ["Normal", "DoS", "Probe", "R2L", "U2R"],
+    "matrix": [
+      [9680, 12, 18, 4, 1],
+      [15, 7420, 11, 2, 0],
+      [21, 9, 2385, 6, 0],
+      [19, 3, 14, 2410, 8],
+      [4, 0, 2, 7, 187]
+    ]
+  }
+}

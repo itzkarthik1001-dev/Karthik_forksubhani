@@ -1,624 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="shell-type" content="web_standard" />
-    <title>NIDS — Models & Machine Learning</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/variables.css" />
-    <link rel="stylesheet" href="../css/base.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
-  </head>
-<body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-code-md text-code-md font-semibold tracking-wider">NI</div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">NIDS</span><span class="font-code-sm text-code-sm bg-surface-container-low text-on-surface-variant px-space-xs py-space-xxs rounded">v4.2</span></div><span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block leading-none">Network Intrusion Detection &amp; Traffic Analysis</span></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="overview" href="../index.html">Overview</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="capabilities" href="capabilities.html">Capabilities</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="architecture" href="architecture.html">Architecture</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="compliance" href="compliance.html">Compliance</a><a aria-current="page" class="py-space-xs transition-colors text-primary font-semibold border-b-2 border-primary" data-path="models" href="ml-models.html">Models</a></nav><div class="flex items-center gap-space-sm"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" data-path="sign-in" href="login.html">Sign In</a><a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors shadow-sm" data-path="request-demo" href="request-demo.html">Request Demo</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
-<div class="w-full max-w-7xl mx-auto px-gutter py-space-xl flex flex-col gap-space-2xl">
-<!-- Hero / Header Section -->
-<section class="flex flex-col gap-space-lg">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary font-semibold tracking-wider uppercase">04 // ENSEMBLE ARCHITECTURE &amp; BENCHMARK TRANSPARENCY</span>
-<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">EVAL_SET: NSL-KDD-v2026.1</span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold max-w-4xl">
-          Peer-Reviewed Anomaly Detection with Sub-Millisecond SHAP Explainability
-        </h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
-          A transparent look at our production multi-model ensemble (Random Forest + XGBoost + Bi-LSTM), trained on NSL-KDD and validated against live 2026 collegiate border traffic under sustained multi-gigabit workloads.
-        </p>
-</div>
-<!-- Benchmark Quick KPI Grid -->
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
-<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Overall Accuracy</span>
-<span class="font-code-sm text-code-sm bg-surface-container-low text-primary px-space-xs py-space-xxs rounded font-semibold">+0.58%</span>
-</div>
-<div class="mt-space-sm flex items-baseline gap-space-xs">
-<span class="font-code-table text-headline-lg text-on-surface font-bold">99.42%</span>
-</div>
-<span class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">Validation test set (n=125,973)</span>
-</div>
-<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">False Positive Rate</span>
-<span class="font-code-sm text-code-sm bg-surface-container-low text-secondary px-space-xs py-space-xxs rounded font-semibold">-0.18%</span>
-</div>
-<div class="mt-space-sm flex items-baseline gap-space-xs">
-<span class="font-code-table text-headline-lg text-on-surface font-bold">0.24%</span>
-</div>
-<span class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">Target threshold &lt; 0.50%</span>
-</div>
-<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Inference Latency</span>
-<span class="font-code-sm text-code-sm bg-surface-container-low text-primary px-space-xs py-space-xxs rounded font-semibold">P95</span>
-</div>
-<div class="mt-space-sm flex items-baseline gap-space-xs">
-<span class="font-code-table text-headline-lg text-on-surface font-bold">1.42ms</span>
-</div>
-<span class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">Batch size = 64 on TensorRT</span>
-</div>
-<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Weighted F1-Score</span>
-<span class="font-code-sm text-code-sm bg-surface-container-low text-primary px-space-xs py-space-xxs rounded font-semibold">Class Macro</span>
-</div>
-<div class="mt-space-sm flex items-baseline gap-space-xs">
-<span class="font-code-table text-headline-lg text-on-surface font-bold">99.41%</span>
-</div>
-<span class="font-code-sm text-code-sm text-on-surface-variant mt-space-xxs">Harmonic mean across 5 classes</span>
-</div>
-</div>
-</section>
-<!-- Visual Architecture & Ensemble Breakdown -->
-<section class="flex flex-col gap-space-md">
-<div class="flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">01 // MULTI-ALGORITHM TOPOLOGY</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">The Ensemble Architecture Breakdown</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">
-          Tri-partite pipeline separating flow statistics, decision surfaces, and temporal inter-packet spacing before probabilistic fusion.
-        </p>
-</div>
-<!-- Hardware / Topology Schematic Visual -->
-<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col gap-space-lg">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md relative">
-<!-- Algorithm 1 -->
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Tabular Classifier</span>
-<span class="font-code-sm text-code-sm bg-surface-container-lowest px-space-xs py-space-xxs rounded text-on-surface">150 Trees</span>
-</div>
-<div>
-<h3 class="font-title-md text-title-md text-on-surface font-semibold">Random Forest Engine</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
-                Executes rapid tabular flow profiling and volumetric anomaly capture. High parallelization allows pre-filtering 100k+ flows/sec without latency spikes.
-              </p>
-</div>
-<div class="mt-auto pt-space-xs flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
-<span>Criterion: Gini</span>
-<span class="font-semibold text-on-surface">p₁ ∈ [0, 1]⁵</span>
-</div>
-</div>
-<!-- Algorithm 2 -->
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Gradient Booster</span>
-<span class="font-code-sm text-code-sm bg-surface-container-lowest px-space-xs py-space-xxs rounded text-on-surface">Depth = 8</span>
-</div>
-<div>
-<h3 class="font-title-md text-title-md text-on-surface font-semibold">XGBoost Non-Linear Vector</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
-                Gradient-boosted decision trees designed for subtle boundary discrimination and rare attack edge cases where subtle feature covariances matter.
-              </p>
-</div>
-<div class="mt-auto pt-space-xs flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
-<span>Learning: η=0.03</span>
-<span class="font-semibold text-on-surface">p₂ ∈ [0, 1]⁵</span>
-</div>
-</div>
-<!-- Algorithm 3 -->
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Sequential Recurrent</span>
-<span class="font-code-sm text-code-sm bg-surface-container-lowest px-space-xs py-space-xxs rounded text-on-surface">2-Layer Bi-LSTM</span>
-</div>
-<div>
-<h3 class="font-title-md text-title-md text-on-surface font-semibold">Bidirectional LSTM</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
-                Performs inter-arrival sequence analysis over microsecond sliding windows. Captures low-and-slow port sweeps that blend into standard volumetric flows.
-              </p>
-</div>
-<div class="mt-auto pt-space-xs flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
-<span>Hidden units: 128</span>
-<span class="font-semibold text-on-surface">p₃ ∈ [0, 1]⁵</span>
-</div>
-</div>
-</div>
-<!-- Voting Engine Banner -->
-<div class="bg-surface-container-high p-space-md rounded-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
-<div class="flex items-center gap-space-md">
-<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">tune</span>
-</div>
-<div>
-<h4 class="font-title-md text-title-md text-on-surface font-semibold">Calibrated Softmax Voting Engine</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                Ensemble vector: <code class="font-code-sm text-code-sm font-semibold text-primary">P_final = σ(0.35·p₁ + 0.45·p₂ + 0.20·p₃)</code> calibrated via Platt scaling on isolated holdout sets.
-              </p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0">
-<span class="font-code-sm text-code-sm text-on-surface-variant">Loss: -0.012 LogLoss</span>
-<span class="font-code-sm text-code-sm bg-surface-container-lowest text-primary font-semibold px-space-sm py-space-xs rounded">Deterministic Mode</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Imbalance Solving with SMOTE + Synthetic Oversampling -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
-<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col justify-between">
-<div class="flex flex-col gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">02 // DATA HYGIENE &amp; MINORITY CLASSES</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Minority-Class Imbalance Solving with SMOTE</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Campus intrusion datasets inherently suffer severe imbalance: User-to-Root (U2R) and Remote-to-Local (R2L) instances account for less than 0.9% of total packets. Naive classifiers achieve 98% accuracy simply by ignoring these existential threat vectors.
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detection &amp; ML Models | NIDS Platform</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/nids-logo.svg" />
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/public-pages.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="pub-body" data-pub-page="models">
+  <div id="public-spatial-stage" aria-hidden="true"></div>
+  <div class="pub-spatial-scrim" aria-hidden="true"></div>
+
+  <div class="pub-shell-wrap">
+    <div id="pub-nav-root"></div>
+
+    <main class="pub-main">
+      <!-- Chapter Hero -->
+      <section class="pub-hero">
+        <div class="pub-container">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+            <span class="pub-pill">Chapter 05 // ML Intelligence, Evaluation &amp; XAI</span>
+            <span class="pub-status-badge pub-status-mock">Illustrative Mock Metrics (models.json) · Python Training Backend Pending</span>
+          </div>
+          <h1 class="text-[32px] sm:text-[42px] font-bold text-[#0f2540] tracking-tight leading-tight max-w-3xl mb-3">
+            NSL-KDD Machine Learning Pipeline &amp; Explainable Detection
+          </h1>
+          <p class="text-[16px] text-[#334155] max-w-3xl leading-relaxed mb-6">
+            Step inside the NIDS detection engine: from the 41-feature NSL-KDD dataset and preprocessing through Random Forest, XGBoost, optional future deep-learning comparisons (LSTM &amp; Transformer), evaluation metrics, and TreeSHAP attribution.
           </p>
-</div>
-<div class="grid grid-cols-2 gap-space-md my-space-md">
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">U2R (User-to-Root) Precision</span>
-<div class="flex items-baseline gap-space-xs">
-<span class="font-code-table text-headline-lg font-bold text-on-surface">88.5%</span>
-<span class="font-code-sm text-code-sm text-primary font-semibold">(vs 34.2% raw)</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Root-compromise attempts synthesized using k-nearest neighbors (k=5).</p>
-</div>
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">R2L (Remote-to-Local) Precision</span>
-<div class="flex items-baseline gap-space-xs">
-<span class="font-code-table text-headline-lg font-bold text-on-surface">93.2%</span>
-<span class="font-code-sm text-code-sm text-primary font-semibold">(vs 51.0% raw)</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Credential brute-force vectors rebalanced without expanding baseline false-alarm rates.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
-<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
-<span>Sampling technique: Adaptive Synthetic Borderline-SMOTE with Euclidean Euclidean metric constraints.</span>
-</div>
-</div>
-<!-- Training vs Validation Distribution Diagram -->
-<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-title-md text-title-md text-on-surface font-semibold">Distribution Post-Oversampling</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Dataset n=248,000</span>
-</div>
-<!-- Inline SVG Visualization: SMOTE Balanced Distribution -->
-<div class="my-space-md flex flex-col gap-space-sm">
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface">Normal Traffic</span>
-<span class="text-on-surface-variant">67,343 (27.1%)</span>
-</div>
-<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
-<div class="bg-primary h-full rounded-full" style="width: 27.1%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface">Denial of Service (DoS)</span>
-<span class="text-on-surface-variant">58,214 (23.4%)</span>
-</div>
-<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
-<div class="bg-primary h-full rounded-full" style="width: 23.4%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface">Network Probe (Probe)</span>
-<span class="text-on-surface-variant">45,102 (18.1%)</span>
-</div>
-<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
-<div class="bg-secondary h-full rounded-full" style="width: 18.1%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface font-semibold flex items-center gap-space-xxs">
-                R2L <span class="bg-secondary-container text-on-secondary-container px-1 py-0.5 rounded text-[10px]">SMOTE +840%</span>
-</span>
-<span class="text-on-surface-variant">38,710 (15.6%)</span>
-</div>
-<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
-<div class="bg-tertiary h-full rounded-full" style="width: 15.6%"></div>
-</div>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface font-semibold flex items-center gap-space-xxs">
-                U2R <span class="bg-secondary-container text-on-secondary-container px-1 py-0.5 rounded text-[10px]">SMOTE +1280%</span>
-</span>
-<span class="text-on-surface-variant">38,631 (15.8%)</span>
-</div>
-<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
-<div class="bg-surface-tint h-full rounded-full" style="width: 15.8%"></div>
-</div>
-</div>
-</div>
-<div class="p-space-sm bg-surface-container-low rounded-lg text-on-surface-variant font-code-sm text-code-sm">
-          Note: SMOTE samples injected strictly into training folds; validation mirrors pure natural campus traffic distribution.
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="ml-play-btn" class="pub-btn pub-btn-primary">
+              <span>Animate 6-Stage ML Pipeline</span>
+            </button>
+            <a href="login.html" class="pub-btn pub-btn-secondary">Open Operator Console</a>
+          </div>
         </div>
-</div>
-</section>
-<!-- Comprehensive Benchmark Comparison Table -->
-<section class="flex flex-col gap-space-md">
-<div class="flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">03 // COMPARATIVE VALIDATION</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Comprehensive Benchmark Comparison Table</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">
-          Independent cross-validation runs on identical test splits (NSL-KDD Test+ with 22,544 rows), run on equivalent hardware (NVIDIA RTX 6000 Ada).
-        </p>
-</div>
-<div class="w-full overflow-x-auto bg-surface-container-lowest rounded-lg shadow-sm">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
-<th class="py-space-sm px-space-md">Model Architecture</th>
-<th class="py-space-sm px-space-md">Accuracy</th>
-<th class="py-space-sm px-space-md">Weighted F1</th>
-<th class="py-space-sm px-space-md">False Positive Rate</th>
-<th class="py-space-sm px-space-md">P95 Latency</th>
-<th class="py-space-sm px-space-md">Status</th>
-</tr>
-</thead>
-<tbody class="font-body-md text-body-md text-on-surface">
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-space-sm px-space-md font-code-table">Random Forest (n=100)</td>
-<td class="py-space-sm px-space-md font-code-table">98.84%</td>
-<td class="py-space-sm px-space-md font-code-table">0.9816</td>
-<td class="py-space-sm px-space-md font-code-table text-on-surface-variant">0.42%</td>
-<td class="py-space-sm px-space-md font-code-table">0.82 ms</td>
-<td class="py-space-sm px-space-md">
-<span class="inline-block px-space-xs py-space-xxs rounded bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant font-semibold">Baseline</span>
-</td>
-</tr>
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-space-sm px-space-md font-code-table">XGBoost (v1.7.3)</td>
-<td class="py-space-sm px-space-md font-code-table">99.12%</td>
-<td class="py-space-sm px-space-md font-code-table">0.9882</td>
-<td class="py-space-sm px-space-md font-code-table text-on-surface-variant">0.31%</td>
-<td class="py-space-sm px-space-md font-code-table">1.14 ms</td>
-<td class="py-space-sm px-space-md">
-<span class="inline-block px-space-xs py-space-xxs rounded bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant font-semibold">Sub-Model</span>
-</td>
-</tr>
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-space-sm px-space-md font-code-table">2-Layer Bi-LSTM</td>
-<td class="py-space-sm px-space-md font-code-table">97.65%</td>
-<td class="py-space-sm px-space-md font-code-table">0.9650</td>
-<td class="py-space-sm px-space-md font-code-table text-on-surface-variant">0.88%</td>
-<td class="py-space-sm px-space-md font-code-table">2.10 ms</td>
-<td class="py-space-sm px-space-md">
-<span class="inline-block px-space-xs py-space-xxs rounded bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant font-semibold">Temporal</span>
-</td>
-</tr>
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-space-sm px-space-md font-code-table">4-Head Transformer</td>
-<td class="py-space-sm px-space-md font-code-table">98.15%</td>
-<td class="py-space-sm px-space-md font-code-table">0.9732</td>
-<td class="py-space-sm px-space-md font-code-table text-on-surface-variant">0.65%</td>
-<td class="py-space-sm px-space-md font-code-table">3.40 ms</td>
-<td class="py-space-sm px-space-md">
-<span class="inline-block px-space-xs py-space-xxs rounded bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant font-semibold">Heavy/Research</span>
-</td>
-</tr>
-<tr class="bg-surface-container hover:bg-surface-container-high transition-colors font-semibold">
-<td class="py-space-sm px-space-md font-code-table text-primary flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-primary-container"></span>
-                NIDS Production Ensemble
-              </td>
-<td class="py-space-sm px-space-md font-code-table text-primary font-bold">99.42%</td>
-<td class="py-space-sm px-space-md font-code-table text-primary font-bold">0.9941</td>
-<td class="py-space-sm px-space-md font-code-table text-primary font-bold">0.24%</td>
-<td class="py-space-sm px-space-md font-code-table text-primary">1.42 ms</td>
-<td class="py-space-sm px-space-md">
-<span class="inline-block px-space-xs py-space-xxs rounded bg-primary text-on-primary font-label-sm text-label-sm">
-                  Production Recommended
-                </span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<!-- 5x5 Confusion Matrix & Class Breakdown -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
-<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col gap-space-md">
-<div class="flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">04 // VALIDATION MATRICES</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">5×5 Normalized Confusion Matrix</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            True label vs. predicted class across NSL-KDD test partition. Values represent normalized fractions with absolute count indicators.
-          </p>
-</div>
-<!-- 5x5 Matrix Grid Table -->
-<div class="w-full overflow-x-auto">
-<div class="min-w-[480px] flex flex-col gap-space-xs">
-<!-- Col Header Labels -->
-<div class="grid grid-cols-6 text-center font-code-sm text-code-sm text-on-surface-variant font-semibold">
-<div class="text-left">True \ Pred</div>
-<div>Normal</div>
-<div>DoS</div>
-<div>Probe</div>
-<div>R2L</div>
-<div>U2R</div>
-</div>
-<!-- Row 1: Normal -->
-<div class="grid grid-cols-6 gap-space-xs text-center font-code-table items-center">
-<div class="text-left font-label-sm text-label-sm text-on-surface font-semibold">Normal</div>
-<div class="bg-primary text-on-primary p-space-xs rounded font-bold">99.6%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.2%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.1%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.1%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.0%</div>
-</div>
-<!-- Row 2: DoS -->
-<div class="grid grid-cols-6 gap-space-xs text-center font-code-table items-center">
-<div class="text-left font-label-sm text-label-sm text-on-surface font-semibold">DoS</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.3%</div>
-<div class="bg-primary text-on-primary p-space-xs rounded font-bold">99.2%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.4%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.1%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.0%</div>
-</div>
-<!-- Row 3: Probe -->
-<div class="grid grid-cols-6 gap-space-xs text-center font-code-table items-center">
-<div class="text-left font-label-sm text-label-sm text-on-surface font-semibold">Probe</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.5%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.2%</div>
-<div class="bg-primary text-on-primary p-space-xs rounded font-bold">98.9%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.3%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.1%</div>
-</div>
-<!-- Row 4: R2L -->
-<div class="grid grid-cols-6 gap-space-xs text-center font-code-table items-center">
-<div class="text-left font-label-sm text-label-sm text-on-surface font-semibold">R2L</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">5.2%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.4%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">1.2%</div>
-<div class="bg-primary text-on-primary p-space-xs rounded font-bold">93.2%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.0%</div>
-</div>
-<!-- Row 5: U2R -->
-<div class="grid grid-cols-6 gap-space-xs text-center font-code-table items-center">
-<div class="text-left font-label-sm text-label-sm text-on-surface font-semibold">U2R</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">9.5%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.0%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">2.0%</div>
-<div class="bg-surface-container-low text-on-surface-variant p-space-xs rounded">0.0%</div>
-<div class="bg-primary text-on-primary p-space-xs rounded font-bold">88.5%</div>
-</div>
-</div>
-</div>
-<div class="flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm pt-space-xs">
-<span>Diagonal dominance: 99.41%</span>
-<span>Zero-misclassification in critical DoS/Probe crossover</span>
-</div>
-</div>
-<!-- Per-Class Performance Table -->
-<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col justify-between">
-<div class="flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">05 // CLASS GRANULARITY</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Per-Class Metrics</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Full macro-averaged breakdown detailing support volumetric weights.
-          </p>
-</div>
-<div class="w-full overflow-x-auto mt-space-md">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
-<th class="py-space-xs px-space-sm">Class</th>
-<th class="py-space-xs px-space-sm">Precision</th>
-<th class="py-space-xs px-space-sm">Recall</th>
-<th class="py-space-xs px-space-sm">Support</th>
-</tr>
-</thead>
-<tbody class="font-code-table text-on-surface">
-<tr class="hover:bg-surface-container-low/40">
-<td class="py-space-xs px-space-sm font-semibold">Normal</td>
-<td class="py-space-xs px-space-sm">99.7%</td>
-<td class="py-space-xs px-space-sm">99.6%</td>
-<td class="py-space-xs px-space-sm text-on-surface-variant">9,711</td>
-</tr>
-<tr class="hover:bg-surface-container-low/40">
-<td class="py-space-xs px-space-sm font-semibold">DoS</td>
-<td class="py-space-xs px-space-sm">99.4%</td>
-<td class="py-space-xs px-space-sm">99.2%</td>
-<td class="py-space-xs px-space-sm text-on-surface-variant">7,458</td>
-</tr>
-<tr class="hover:bg-surface-container-low/40">
-<td class="py-space-xs px-space-sm font-semibold">Probe</td>
-<td class="py-space-xs px-space-sm">98.6%</td>
-<td class="py-space-xs px-space-sm">98.9%</td>
-<td class="py-space-xs px-space-sm text-on-surface-variant">2,421</td>
-</tr>
-<tr class="hover:bg-surface-container-low/40">
-<td class="py-space-xs px-space-sm font-semibold">R2L</td>
-<td class="py-space-xs px-space-sm">93.2%</td>
-<td class="py-space-xs px-space-sm">92.8%</td>
-<td class="py-space-xs px-space-sm text-on-surface-variant">2,754</td>
-</tr>
-<tr class="hover:bg-surface-container-low/40">
-<td class="py-space-xs px-space-sm font-semibold">U2R</td>
-<td class="py-space-xs px-space-sm">88.5%</td>
-<td class="py-space-xs px-space-sm">84.0%</td>
-<td class="py-space-xs px-space-sm text-on-surface-variant">200</td>
-</tr>
-<tr class="bg-surface-container font-semibold">
-<td class="py-space-xs px-space-sm">W-Avg</td>
-<td class="py-space-xs px-space-sm text-primary">99.4%</td>
-<td class="py-space-xs px-space-sm text-primary">99.4%</td>
-<td class="py-space-xs px-space-sm text-primary">22,544</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
-<span>AUC-ROC: 0.9991</span>
-<span>MCC: +0.988</span>
-</div>
-</div>
-</section>
-<!-- Real-Time SHAP Feature Importance Chart -->
-<section class="flex flex-col gap-space-md">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-xs">
-<div class="flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">06 // MODEL INTERPRETABILITY</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Real-Time SHAP Feature Importance (TreeSHAP)</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Calculated via fast C++ TreeSHAP extensions. Illustrates the top 8 operational vectors contributing to attack predictions.
-          </p>
-</div>
-<div class="flex items-center gap-space-xs font-code-sm text-code-sm bg-surface-container-low px-space-sm py-space-xs rounded">
-<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-<span>Kernel: TreeSHAP-v0.44</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col gap-space-md">
-<!-- Ranked Bars Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-x-space-xl gap-y-space-md">
-<!-- Feature 1 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">01. src_bytes</span>
-<span class="text-primary font-semibold">18.4% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-primary h-full rounded-full" style="width: 92%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Payload outbound volume from client. Prime differentiator for exfiltration and DoS flooding.</span>
-</div>
-<!-- Feature 2 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">02. dst_bytes</span>
-<span class="text-primary font-semibold">14.2% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-primary h-full rounded-full" style="width: 71%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Inbound response volume. Identifies asymmetric amplifying payloads and database dumps.</span>
-</div>
-<!-- Feature 3 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">03. count</span>
-<span class="text-primary font-semibold">12.8% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-primary-container h-full rounded-full" style="width: 64%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Number of connections to the identical destination IP in the past 2-second sliding interval.</span>
-</div>
-<!-- Feature 4 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">04. srv_count</span>
-<span class="text-primary font-semibold">10.5% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-primary-container h-full rounded-full" style="width: 52.5%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Connections to the same target port service within window. Catches targeted service exhaustion.</span>
-</div>
-<!-- Feature 5 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">05. serror_rate</span>
-<span class="text-primary font-semibold">9.1% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-secondary h-full rounded-full" style="width: 45.5%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Percentage of connections that triggered SYN or REJ flags. Detects stealth reconnaissance scans.</span>
-</div>
-<!-- Feature 6 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">06. dst_host_srv_count</span>
-<span class="text-primary font-semibold">7.6% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-secondary h-full rounded-full" style="width: 38%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Cumulative service access counter across 100-connection retrospective buffer.</span>
-</div>
-<!-- Feature 7 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">07. dst_host_same_srv_rate</span>
-<span class="text-primary font-semibold">6.2% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-tertiary h-full rounded-full" style="width: 31%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Ratio of connections focused on a single identical service port.</span>
-</div>
-<!-- Feature 8 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="font-bold text-on-surface">08. same_srv_rate</span>
-<span class="text-primary font-semibold">5.4% mean(|SHAP value|)</span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden">
-<div class="bg-tertiary h-full rounded-full" style="width: 27%"></div>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Rate of connections to identical service across all active endpoints in memory window.</span>
-</div>
-</div>
-<!-- Explainer Footer -->
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant">
-<div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-[18px] text-primary">psychology</span>
-<span class="font-body-sm text-body-sm">
-              SHAP summary explanations are attached to every live telemetry alert payload in the NOC inspection stream.
-            </span>
-</div>
-<span class="font-code-sm text-code-sm text-on-surface font-semibold shrink-0">Sub-0.4ms attribution overhead</span>
-</div>
-</div>
-</section>
-<!-- Interactive PCAP Bottom Callout / CTA -->
-<section class="bg-surface-container-lowest p-space-xl rounded-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-xl">
-<div class="flex flex-col gap-space-xs max-w-2xl">
-<span class="font-code-sm text-code-sm text-primary font-semibold uppercase tracking-wider">LIVE LAB ENVIRONMENT</span>
-<h3 class="font-headline-md text-headline-md text-on-surface font-bold">
-          Test your own PCAPs against our models in the interactive console.
-        </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-          Upload multi-gigabit capture traces or point to your edge TAP stream. Run inference across our ensemble in an isolated, sandboxed environment with zero institutional telemetry retention.
-        </p>
-</div>
-<div class="flex flex-col sm:flex-row items-center gap-space-sm shrink-0 w-full sm:w-auto">
-<a class="w-full sm:w-auto px-space-lg py-space-sm font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors text-center shadow-sm" href="#">
-          Launch Model Evaluation Sandbox
-        </a>
-<a class="w-full sm:w-auto px-space-lg py-space-sm font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container rounded-lg transition-colors text-center" href="#">
-          Download Model Weights &amp; ONNX Spec
-        </a>
-</div>
-</section>
-</div>
-</div></main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="w-full max-w-7xl mx-auto px-gutter pt-space-2xl pb-space-xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl mb-space-2xl"><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Platform</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="overview" href="../index.html">Telemetry Stream</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="capabilities" href="capabilities.html">Packet Inspection</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="models" href="ml-models.html">Anomaly Classifiers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">NOC Sensor Grid</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Security &amp; Compliance</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">FERPA Safeguards</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">ISO-27001 Controls</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">TLS 256-bit Mandate</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Access Audit Vault</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Documentation</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="architecture" href="architecture.html">System Architecture</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Deployment Specs</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">REST &amp; gRPC API</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Sensor Agent Daemon</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Organization</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Security Council</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Academic Partners</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Incident Response</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Trust Center</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Operation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Institutional Privacy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Data Retention Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Responsible Disclosure</a></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 NIDS Network Intrusion Detection. FERPA &amp; ISO-27001 Compliant • 256-bit TLS</p><div class="flex items-center gap-space-lg"><span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>Operational Status: Nominal</span></div></div></div></footer></body></html>
+      </section>
+
+      <section class="py-12">
+        <div class="pub-container space-y-10">
+
+          <!-- PART 1: ANIMATED 6-STAGE ML PIPELINE VISUALIZATION -->
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+              <div>
+                <span class="font-mono text-[11px] font-semibold text-[#1d4ed8]">ANIMATED ML WORKFLOW</span>
+                <h2 class="text-[21px] font-bold text-[#0f2540]">End-to-End Training &amp; Inference Pipeline</h2>
+              </div>
+              <span class="font-mono text-[12px] text-[#475467]">Click any stage to transition the 3D Tensor Slates</span>
+            </div>
+
+            <div class="pub-step-grid-6 mb-6" role="tablist" aria-label="6-Stage ML Pipeline">
+              <button type="button" class="pub-tab-btn is-active justify-center text-[12px] px-2 py-2.5" data-ml-pipe="0">01 NSL-KDD Data</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2.5" data-ml-pipe="1">02 Preprocessing</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2.5" data-ml-pipe="2">03 Feature Select</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2.5" data-ml-pipe="3">04 Models</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2.5" data-ml-pipe="4">05 Evaluation</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2.5" data-ml-pipe="5">06 SHAP &amp; Class</button>
+            </div>
+
+            <div class="pub-grid-12 pub-subcard" style="padding:20px; align-items:center;">
+              <div class="pub-col-7 space-y-2.5">
+                <span id="ml-pipe-badge" class="font-mono text-[11px] font-semibold text-[#1d4ed8]">STAGE 01 // BENCHMARK DATASET</span>
+                <h3 id="ml-pipe-title" class="text-[19px] font-bold text-[#0f2540]">NSL-KDD Dataset (41 Connection Features, 5 Traffic Classes)</h3>
+                <p id="ml-pipe-desc" class="text-[13.5px] text-[#334155] leading-relaxed">
+                  Replaces duplicate-heavy KDD'99 records with balanced train/test splits covering Normal baseline flows and 4 intrusion families: DoS, Probe, R2L, and U2R.
+                </p>
+              </div>
+              <div class="pub-col-5 grid grid-cols-2 gap-3" id="ml-pipe-stats"></div>
+            </div>
+          </div>
+
+          <!-- PART 2: MODEL ARCHITECTURE ILLUSTRATIONS (PRIMARY TABULAR VS FUTURE DL) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 nids-reveal">
+            <!-- Primary Tabular Models: RF + XGBoost -->
+            <div class="pub-card p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold text-[#1d4ed8]">PRIMARY TABULAR ARCHITECTURES</span>
+                <span class="pub-status-badge pub-status-mock">TreeSHAP Compatible</span>
+              </div>
+              <h2 class="text-[19px] font-bold text-[#0f2540]">Random Forest &amp; XGBoost Ensembles</h2>
+              <p class="text-[13.5px] text-[#475467] leading-relaxed">
+                Optimized for tabular 41-feature NSL-KDD records on CPU laptop hardware (8 GB RAM) with exact polynomial-time TreeSHAP attributions.
+              </p>
+
+              <!-- Sharp Vector Schematic: Bagged vs Boosted Trees -->
+              <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[8px] p-3">
+                <svg viewBox="0 0 460 120" class="w-full" role="img" aria-label="Random Forest and XGBoost decision tree architecture schematic">
+                  <rect x="10" y="14" width="205" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+                  <text x="22" y="34" font-family="monospace" font-size="10" font-weight="700" fill="#1d4ed8">RANDOM FOREST (BAGGING)</text>
+                  <circle cx="60" cy="60" r="10" fill="#0f2540"/><circle cx="110" cy="60" r="10" fill="#1d4ed8"/><circle cx="160" cy="60" r="10" fill="#38bdf8"/>
+                  <path d="M 60 70 L 110 88 L 160 70" stroke="#1d4ed8" stroke-width="1.6" fill="none"/>
+                  <text x="64" y="100" font-family="monospace" font-size="9.5" fill="#475467">Parallel Tree Voting</text>
+
+                  <rect x="235" y="14" width="215" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+                  <text x="247" y="34" font-family="monospace" font-size="10" font-weight="700" fill="#0f2540">XGBOOST (BOOSTING)</text>
+                  <rect x="255" y="52" width="38" height="22" rx="4" fill="#1d4ed8"/><rect x="315" y="52" width="38" height="22" rx="4" fill="#1d4ed8"/><rect x="375" y="52" width="38" height="22" rx="4" fill="#0f2540"/>
+                  <path d="M 293 63 L 315 63 M 353 63 L 375 63" stroke="#38bdf8" stroke-width="2" class="nids-svg-flow"/>
+                  <text x="262" y="100" font-family="monospace" font-size="9.5" fill="#475467">Residual Error Refinement</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Optional Future Deep Learning Experiments: LSTM + Transformer -->
+            <div class="pub-card p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold text-[#b54708]">OPTIONAL FUTURE EXPERIMENTS</span>
+                <span class="pub-status-badge pub-status-planned">DeepLIFT · Experimental Scope</span>
+              </div>
+              <h2 class="text-[19px] font-bold text-[#0f2540]">LSTM &amp; Transformer Sequence Comparisons</h2>
+              <p class="text-[13.5px] text-[#475467] leading-relaxed">
+                Scoped as comparative deep-learning experiments for sequential flow modeling and cross-feature attention when the Python training backend is attached.
+              </p>
+
+              <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[8px] p-3">
+                <svg viewBox="0 0 460 120" class="w-full" role="img" aria-label="LSTM and Transformer neural architecture schematic">
+                  <rect x="10" y="14" width="205" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                  <text x="22" y="34" font-family="monospace" font-size="10" font-weight="700" fill="#b54708">LSTM (2-LAYER RECURRENT)</text>
+                  <rect x="28" y="52" width="36" height="24" rx="4" fill="#1e3a5f"/><rect x="88" y="52" width="36" height="24" rx="4" fill="#1e3a5f"/><rect x="148" y="52" width="36" height="24" rx="4" fill="#0f2540"/>
+                  <path d="M 64 64 L 88 64 M 124 64 L 148 64" stroke="#38bdf8" stroke-width="2" class="nids-svg-flow"/>
+                  <text x="48" y="100" font-family="monospace" font-size="9.5" fill="#475467">Temporal Hidden State</text>
+
+                  <rect x="235" y="14" width="215" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                  <text x="247" y="34" font-family="monospace" font-size="10" font-weight="700" fill="#b54708">TRANSFORMER (SELF-ATTN)</text>
+                  <circle cx="275" cy="64" r="9" fill="#38bdf8"/><circle cx="340" cy="64" r="9" fill="#1d4ed8"/><circle cx="405" cy="64" r="9" fill="#0f2540"/>
+                  <path d="M 284 64 Q 340 42 396 64 M 284 64 Q 340 86 396 64" stroke="#1d4ed8" stroke-width="1.3" fill="none"/>
+                  <text x="268" y="100" font-family="monospace" font-size="9.5" fill="#475467">4-Head Feature Attention</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- PART 3: INTERACTIVE MODEL BENCHMARK CHARTS + METRICS TABLE (FROM mock/models.json) -->
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h2 class="text-[21px] font-bold text-[#0f2540]">Model Evaluation &amp; Comparative Performance</h2>
+                  <span class="pub-status-badge pub-status-mock">Illustrative Mock Data (models.json)</span>
+                </div>
+                <p class="text-[13.5px] text-[#475467]">
+                  Displays exact mock benchmark values from <code>js/mock/models.json</code> (clearly labelled non-production numbers until Python evaluation finishes).
+                </p>
+              </div>
+              <div class="inline-flex flex-wrap rounded-[6px] border border-[#d9dee5] bg-[#f8fafc] p-1 gap-1" role="group" aria-label="Classification task scope">
+                <button type="button" class="pub-tab-btn is-active" data-model-scope="multiclass">5-Class (DoS/Probe/R2L/U2R)</button>
+                <button type="button" class="pub-tab-btn" data-model-scope="binary">Binary (Normal vs Attack)</button>
+              </div>
+            </div>
+
+            <!-- Visual SVG Metric Comparison Bars -->
+            <div id="pub-models-chart" class="pub-chart-grid-5 mb-6"></div>
+
+            <!-- Metrics Table -->
+            <div class="nids-table-wrap border border-[#e2e8f0] rounded-[8px]">
+              <table>
+                <thead class="bg-[#f8fafc] border-b border-[#e2e8f0] text-left">
+                  <tr>
+                    <th>Model Architecture</th>
+                    <th>Configuration</th>
+                    <th>Explainability</th>
+                    <th class="text-right">Accuracy</th>
+                    <th class="text-right">Precision</th>
+                    <th class="text-right">Recall</th>
+                    <th class="text-right">Macro F1</th>
+                    <th class="text-right">FPR</th>
+                  </tr>
+                </thead>
+                <tbody id="pub-models-tbody" class="divide-y divide-[#eef2f6]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PART 4: CONFUSION MATRIX & INTERACTIVE SHAP FEATURE IMPORTANCE -->
+          <div class="pub-grid-12 nids-reveal">
+            <!-- 5x5 Confusion Matrix -->
+            <div class="pub-col-6 pub-card p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h2 class="text-[18px] font-bold text-[#0f2540]">5-Class Confusion Matrix (Illustrative)</h2>
+                <span class="pub-status-badge pub-status-mock">models.json</span>
+              </div>
+              <p class="text-[13px] text-[#475467] mb-4">
+                Highlights diagonal agreement and class-confusion distribution across Normal, DoS, Probe, R2L, and U2R predictions.
+              </p>
+              <div id="pub-cm-grid" class="overflow-x-auto"></div>
+            </div>
+
+            <!-- Interactive SHAP Feature Importance Visualization -->
+            <div class="pub-col-6 pub-card p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h2 class="text-[18px] font-bold text-[#0f2540]">SHAP Feature Importance Drivers</h2>
+                  <span class="pub-status-badge pub-status-mock">TreeSHAP Attribution</span>
+                </div>
+                <p class="text-[13px] text-[#475467] mb-4">
+                  Select an attack family to inspect which NSL-KDD features contribute most strongly to model confidence:
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mb-4" role="group" aria-label="Select attack class for SHAP features">
+                  <button type="button" class="pub-tab-btn is-active text-[12px] px-2.5 py-1.5" data-shap-class="dos">DoS</button>
+                  <button type="button" class="pub-tab-btn text-[12px] px-2.5 py-1.5" data-shap-class="probe">Probe</button>
+                  <button type="button" class="pub-tab-btn text-[12px] px-2.5 py-1.5" data-shap-class="r2l">R2L</button>
+                  <button type="button" class="pub-tab-btn text-[12px] px-2.5 py-1.5" data-shap-class="u2r">U2R</button>
+                </div>
+
+                <div id="pub-shap-importance" class="space-y-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-[8px] p-4"></div>
+              </div>
+
+              <div class="text-[12.5px] text-[#475467] bg-[#eff6ff] border border-[#bfdbfe] rounded-[6px] p-3">
+                <strong>Attack Classification Transparency:</strong> Rare categories (<code>U2R</code>, <code>R2L</code>) carry higher severity weights inside the alert priority formula to prevent majority classes from hiding targeted intrusions.
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Chapter CTA Bar (Enter the Operator Console) -->
+          <div class="pub-chapter-bar nids-reveal">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#38bdf8]">Journey Complete // Launch Workspace</span>
+              <h2 class="text-[20px] font-bold mt-0.5">Ready to Explore the Live NIDS Operator Console?</h2>
+              <p class="text-[13.5px] text-[#cbd5e1]">Sign in or register an Analyst session to triage alerts, inspect SHAP drivers, upload NSL-KDD CSVs, and test role-based controls.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="register.html" class="pub-btn pub-btn-secondary">Register Operator</a>
+              <a href="login.html" class="pub-btn pub-btn-primary" style="background: #38bdf8; color: #0f2540;">
+                Sign In to Console &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <div id="pub-footer-root"></div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/public-shell.js"></script>
+  <script src="../js/spatial-backdrop.js"></script>
+  <script src="../js/pages/ml-models.js"></script>
+</body>
+</html>

@@ -1,383 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="shell-type" content="web_standard" />
-    <title>NIDS — Request Demo & Evaluation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/variables.css" />
-    <link rel="stylesheet" href="../css/base.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
-  </head>
-<body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-code-md text-code-md font-semibold tracking-wider">NI</div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">NIDS</span><span class="font-code-sm text-code-sm bg-surface-container-low text-on-surface-variant px-space-xs py-space-xxs rounded">v4.2</span></div><span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block leading-none">Network Intrusion Detection &amp; Traffic Analysis</span></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="overview" href="../index.html">Overview</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="capabilities" href="capabilities.html">Capabilities</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="architecture" href="architecture.html">Architecture</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="compliance" href="compliance.html">Compliance</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="models" href="ml-models.html">Models</a></nav><div class="flex items-center gap-space-sm"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" data-path="sign-in" href="login.html">Sign In</a><a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors shadow-sm" data-path="request-demo" href="request-demo.html">Request Demo</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
-<!-- Top Command & Context Sub-Bar -->
-<section class="w-full bg-surface-container-low border-b border-outline-variant/30 py-space-xs">
-<div class="max-w-7xl mx-auto px-gutter flex items-center justify-between">
-<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-on-surface-variant">
-<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-<span>EVAL_GATEWAY // PROOF_OF_CONCEPT_PROVISIONING</span>
-</div>
-<div class="hidden sm:flex items-center gap-space-md font-code-sm text-code-sm text-on-surface-variant">
-<span>SECURITY_LEVEL: AIRGAP_READY</span>
-<span class="text-outline-variant">/</span>
-<span>FERPA_ISO_VERIFIED</span>
-<span class="text-outline-variant">/</span>
-<span class="text-primary font-semibold">SLA: 4HR_RESPONSE</span>
-</div>
-</div>
-</section>
-<!-- Main Hero & Two-Column Intake Grid -->
-<section class="w-full py-space-xl">
-<div class="max-w-7xl mx-auto px-gutter">
-<!-- Title Block -->
-<div class="max-w-3xl mb-space-xl">
-<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xxs bg-surface-container text-primary font-code-sm text-code-sm rounded mb-space-sm">
-<span>GET STARTED // ENTERPRISE &amp; CAMPUS EVALUATION</span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-xs">
-          Experience Line-Rate Anomaly Detection on Your Network
-        </h1>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-          Schedule a personalized 30-minute demonstration with a security engineer, or request a 30-day proof-of-concept deployment with full hardware tap support.
-        </p>
-</div>
-<!-- Two-Column Interactive Layout -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-<!-- Left Column: Trust Proof & Architecture Details (5 Cols) -->
-<div class="lg:col-span-5 flex flex-col gap-space-lg">
-<!-- Key Value Pillars -->
-<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-space-md">
-<h2 class="font-title-md text-title-md text-on-surface flex items-center justify-between">
-<span>Why Leading NOCs Evaluate NIDS</span>
-<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
-</h2>
-<div class="flex flex-col gap-space-md divide-y divide-outline-variant/20">
-<!-- Item 1 -->
-<div class="pt-space-sm first:pt-0 flex gap-space-sm">
-<div class="w-6 h-6 rounded bg-primary-fixed flex items-center justify-center shrink-0 text-primary mt-0.5">
-<span class="material-symbols-outlined text-[16px]">cable</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xxs">Instant SPAN / TAP Ingestion</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                    Passive deployment in under 15 minutes with zero disruption to active campus or enterprise traffic routing.
-                  </p>
-</div>
-</div>
-<!-- Item 2 -->
-<div class="pt-space-sm flex gap-space-sm">
-<div class="w-6 h-6 rounded bg-primary-fixed flex items-center justify-center shrink-0 text-primary mt-0.5">
-<span class="material-symbols-outlined text-[16px]">dataset</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xxs">Pre-Trained on 450,000+ Flows</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                    Deploy immediately with calibrated ensemble models or benchmark against your custom PCAPs out-of-the-box.
-                  </p>
-</div>
-</div>
-<!-- Item 3 -->
-<div class="pt-space-sm flex gap-space-sm">
-<div class="w-6 h-6 rounded bg-primary-fixed flex items-center justify-center shrink-0 text-primary mt-0.5">
-<span class="material-symbols-outlined text-[16px]">policy</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xxs">Guaranteed FERPA &amp; ISO Compliance</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                    Built-in 64-byte payload truncation ensures no sensitive user or institutional telemetry ever leaves the NIC.
-                  </p>
-</div>
-</div>
-<!-- Item 4 -->
-<div class="pt-space-sm flex gap-space-sm">
-<div class="w-6 h-6 rounded bg-primary-fixed flex items-center justify-center shrink-0 text-primary mt-0.5">
-<span class="material-symbols-outlined text-[16px]">hub</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xxs">SOC &amp; SIEM Interoperability</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                    Direct bi-directional integration with Jira, ServiceNow, Splunk, Elastic, and Syslog RFC-5424.
-                  </p>
-</div>
-</div>
-</div>
-</div>
-<!-- Institutional Trust Strip -->
-<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-sm">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Evaluation Benchmarks</span>
-<div class="grid grid-cols-3 gap-space-sm text-center">
-<div class="bg-surface-container-lowest p-space-sm rounded">
-<div class="font-headline-md text-headline-md text-primary font-semibold">28+</div>
-<div class="font-code-sm text-code-sm text-on-surface-variant">Campus NOCs</div>
-</div>
-<div class="bg-surface-container-lowest p-space-sm rounded">
-<div class="font-headline-md text-headline-md text-on-surface font-semibold">48k+</div>
-<div class="font-code-sm text-code-sm text-on-surface-variant">Flows/Sec</div>
-</div>
-<div class="bg-surface-container-lowest p-space-sm rounded">
-<div class="font-headline-md text-headline-md text-on-surface font-semibold">99.4%</div>
-<div class="font-code-sm text-code-sm text-on-surface-variant">Precision</div>
-</div>
-</div>
-</div>
-<!-- Academic / Enterprise Testimonial -->
-<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-space-sm">
-<div class="flex items-center gap-space-xs text-primary">
-<span class="material-symbols-outlined text-[18px]">format_quote</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">FIELD_REPORT // R1 RESEARCH UNIVERSITY</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface italic">
-              “The sub-millisecond SHAP explainability on zero-day U2R attacks let our Tier-1 analysts immediately validate automated block suggestions without drowning in false flags during midterm traffic spikes.”
-            </p>
-<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20">
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface">Dr. Ronald Vance</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Lead Security Architect, Central Academic Network</span>
-</div>
-<span class="font-code-sm text-code-sm text-primary px-space-xs py-space-xxs bg-primary-fixed rounded">40Gbps SPAN</span>
-</div>
-</div>
-<!-- Packet Inspector Snippet (Sobriety / Brand Proof) -->
-<div class="bg-[#0A1626] text-[#C9D3E0] p-space-md rounded-xl font-code-sm text-code-sm shadow-sm flex flex-col gap-space-xs">
-<div class="flex items-center justify-between text-[#7E90A6] border-b border-[#17335A] pb-space-xs">
-<span class="flex items-center gap-space-xs">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                ACTIVE SENSOR DUMP :: eth0
-              </span>
-<span>L7_MASKED(64B)</span>
-</div>
-<div class="leading-relaxed">
-<span class="text-[#5B799E]">0000</span> 4500 003c 1c46 4000 4006 b1e6 c0a8 0169 <span class="text-[#7E90A6]">..&lt;.F@.@....i</span><br/>
-<span class="text-[#5B799E]">0010</span> 8efa 461a 01bb 0050 77d2 d25e 0000 0000 <span class="text-[#7E90A6]">..F....Pw..^....</span><br/>
-<span class="text-[#5B799E]">0020</span> b002 ffff c584 0000 0204 05b4 0103 0308 <span class="text-[#7E90A6]">................</span>
-</div>
-<div class="flex justify-between items-center pt-space-xs text-[#5B799E]">
-<span>FERPA RULE: ZERO PAYLOAD RECORDED</span>
-<span class="text-emerald-400">ISOLATION: VERIFIED</span>
-</div>
-</div>
-</div>
-<!-- Right Column: Interactive Qualification Form (7 Cols) -->
-<div class="lg:col-span-7">
-<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm border border-outline-variant/40 flex flex-col gap-space-lg">
-<div class="flex flex-col gap-space-xxs border-b border-outline-variant/30 pb-space-md">
-<div class="flex items-center justify-between">
-<h2 class="font-headline-md text-headline-md text-on-surface">Evaluation Request</h2>
-<span class="font-code-sm text-code-sm text-on-surface-variant">STEP 01 OF 02</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                Complete institutional details to receive temporary sandbox credentials and schedule your sensor calibration session.
-              </p>
-</div>
-<!-- Form Body -->
-<form class="flex flex-col gap-space-md" id="evalForm" onsubmit="event.preventDefault(); handleSubmit();">
-<!-- First Name & Last Name -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="firstName">First Name <span class="text-error">*</span></label>
-<input class="h-8 px-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="firstName" placeholder="Elena" required="" type="text"/>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="lastName">Last Name <span class="text-error">*</span></label>
-<input class="h-8 px-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="lastName" placeholder="Rostova" required="" type="text"/>
-</div>
-</div>
-<!-- Institutional / Work Email -->
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="workEmail">Institutional / Work Email <span class="text-error">*</span></label>
-<input class="h-8 px-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="workEmail" placeholder="e.rostova@campus.edu or name@company.com" required="" type="email"/>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Please use your university or corporate domain. Disposable emails are blocked.</span>
-</div>
-<!-- Organization & Role -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="organization">Campus / Enterprise Name <span class="text-error">*</span></label>
-<input class="h-8 px-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="organization" placeholder="Northwestern Research NOC" required="" type="text"/>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="role">Job Title / Role <span class="text-error">*</span></label>
-<select class="h-8 px-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="role" required="">
-<option disabled="" selected="" value="">Select Primary Function</option>
-<option value="ciso">CISO / Director of InfoSec</option>
-<option value="noc-lead">NOC Lead / Operations Manager</option>
-<option value="sec-analyst">Security Analyst / IR Team</option>
-<option value="net-architect">Network Architect / Engineer</option>
-<option value="researcher">Academic Researcher / Faculty</option>
-<option value="other">Other Technical Role</option>
-</select>
-</div>
-</div>
-<!-- Bandwidth & Deployment Scope -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="bandwidth">Ingress Bandwidth <span class="text-error">*</span></label>
-<select class="h-8 px-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="bandwidth" required="">
-<option disabled="" selected="" value="">Select Volume Bracket</option>
-<option value="sub-1">&lt; 1 Gbps (Lab / Remote Branch)</option>
-<option value="1-10">1 - 10 Gbps (Standard Campus Core)</option>
-<option value="10-40">10 - 40 Gbps (High Density R1 Backbone)</option>
-<option value="40-plus">40+ Gbps (Tier-1 Carrier / Cluster)</option>
-</select>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="timeline">Target Evaluation Window</label>
-<select class="h-8 px-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="timeline">
-<option value="immediate">Immediate (Next 72 Hours)</option>
-<option value="30days">Within 30 Days</option>
-<option value="quarter">Next Fiscal Quarter</option>
-<option value="exploratory">Academic Benchmarking Only</option>
-</select>
-</div>
-</div>
-<!-- Deployment Environment Pills -->
-<div class="flex flex-col gap-space-xs">
-<label class="font-label-md text-label-md text-on-surface">Target Deployment Environment(s)</label>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs font-body-sm text-body-sm text-on-surface">
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded border border-outline-variant/20 cursor-pointer hover:bg-surface-container transition-colors">
-<input checked="" class="w-3.5 h-3.5 rounded text-primary border-outline-variant focus:ring-0" name="env" type="checkbox" value="border-span"/>
-<span>Campus Border SPAN / Mirror</span>
-</label>
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded border border-outline-variant/20 cursor-pointer hover:bg-surface-container transition-colors">
-<input class="w-3.5 h-3.5 rounded text-primary border-outline-variant focus:ring-0" name="env" type="checkbox" value="dc-cloud"/>
-<span>Data Center / Cloud VPC Enclave</span>
-</label>
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded border border-outline-variant/20 cursor-pointer hover:bg-surface-container transition-colors">
-<input class="w-3.5 h-3.5 rounded text-primary border-outline-variant focus:ring-0" name="env" type="checkbox" value="research-lab"/>
-<span>Isolated Research Grid / HPC</span>
-</label>
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded border border-outline-variant/20 cursor-pointer hover:bg-surface-container transition-colors">
-<input class="w-3.5 h-3.5 rounded text-primary border-outline-variant focus:ring-0" name="env" type="checkbox" value="offline-pcap"/>
-<span>Offline Forensic PCAP Only</span>
-</label>
-</div>
-</div>
-<!-- Primary Evaluation Goal -->
-<div class="flex flex-col gap-space-xxs">
-<label class="font-label-md text-label-md text-on-surface" for="notes">Primary Security Objective / Evaluation Scope</label>
-<textarea class="p-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="notes" placeholder="e.g., Benchmark DoS &amp; U2R detection rates against legacy Snort/Suricata, test automated eBPF isolation triggers, verify FERPA compliance." rows="3"></textarea>
-</div>
-<!-- Consent & Privacy Checkbox -->
-<div class="flex items-start gap-space-sm pt-space-xs">
-<input class="w-4 h-4 rounded text-primary border-outline-variant focus:ring-0 mt-0.5 shrink-0" id="privacyConsent" required="" type="checkbox"/>
-<label class="font-body-sm text-body-sm text-on-surface-variant" for="privacyConsent">
-                  I agree to the <a class="text-primary hover:underline" data-path="compliance" href="compliance.html">institutional evaluation agreement</a> and privacy policy. NIDS never collects or stores unencrypted payload data beyond layer-4 packet metadata.
-                </label>
-</div>
-<!-- Action Buttons -->
-<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md pt-space-sm">
-<button class="h-9 px-space-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded shadow-sm transition-colors flex items-center justify-center gap-space-xs font-semibold" id="submitBtn" type="submit">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Request Live Demo &amp; Architecture Walkthrough</span>
-</button>
-<a class="font-label-md text-label-md text-primary hover:text-on-surface text-center py-space-xs transition-colors flex items-center justify-center gap-space-xxs" data-path="models" href="ml-models.html">
-<span class="material-symbols-outlined text-[16px]">download</span>
-<span>Academic Dataset Access</span>
-</a>
-</div>
-<div class="hidden p-space-md bg-secondary-container text-on-secondary-container rounded font-body-sm text-body-sm border border-outline-variant/30 flex items-center gap-space-sm" id="formSuccess">
-<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
-<span>Evaluation ticket dispatched. Assigned engineer will reach out within 4 business hours with access keys and calibration specs.</span>
-</div>
-</form>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Technical Deployment Reassurance & Architecture Grid -->
-<section class="w-full bg-surface-container-low border-t border-outline-variant/30 py-space-2xl">
-<div class="max-w-7xl mx-auto px-gutter flex flex-col gap-space-xl">
-<!-- Section Header -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-<div>
-<span class="font-code-sm text-code-sm text-primary uppercase font-semibold">ZERO-FRICTION ADOPTION</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Frequently Addressed Implementation Specs</h2>
-</div>
-<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-on-surface-variant">
-<span>SPEC_REVISION: 2026.Q1</span>
-<span class="text-outline-variant">|</span>
-<span class="text-emerald-700 font-semibold">HARDWARE_AGNOSTIC</span>
-</div>
-</div>
-<!-- FAQ Accordion / Cards Grid -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
-<!-- Card 1 -->
-<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant/30 flex flex-col justify-between">
-<div class="flex flex-col gap-space-xs">
-<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary mb-space-xs">
-<span class="material-symbols-outlined text-[18px]">alt_route</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">How is NIDS deployed?</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              NIDS operates completely out-of-band via standard SPAN/Mirror ports or optical network TAPs. It imposes 0.00ms inline packet latency and introduces zero point-of-failure risk to existing production routes.
-            </p>
-</div>
-<div class="mt-space-md pt-space-xs border-t border-outline-variant/20 font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">check</span>
-<span>Zero inline delay guarantee</span>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant/30 flex flex-col justify-between">
-<div class="flex flex-col gap-space-xs">
-<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary mb-space-xs">
-<span class="material-symbols-outlined text-[18px]">shield_person</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">Does NIDS store student or user data?</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              No. Ring buffers at the DPDK/eBPF kernel interface truncate all L7 payload frames at 64 bytes. Personal identifying identifiers, student records, credentials, and message content are physically non-existent in our telemetry streams.
-            </p>
-</div>
-<div class="mt-space-md pt-space-xs border-t border-outline-variant/20 font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">check</span>
-<span>FERPA / GDPR hardware-enforced</span>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant/30 flex flex-col justify-between">
-<div class="flex flex-col gap-space-xs">
-<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary mb-space-xs">
-<span class="material-symbols-outlined text-[18px]">schedule</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">How long does a POC take to run?</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              Our engineering team deploys the pre-configured container appliance within 1 business day. Baselines are established within 4 hours, and continuous automated comparative reporting begins within 24 hours.
-            </p>
-</div>
-<div class="mt-space-md pt-space-xs border-t border-outline-variant/20 font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[14px] text-primary">check</span>
-<span>1-day turnkey setup</span>
-</div>
-</div>
-</div>
-<!-- System Telemetry Health Banner -->
-<div class="p-space-md bg-surface-container rounded-xl flex flex-col sm:flex-row items-center justify-between gap-space-md border border-outline-variant/20">
-<div class="flex items-center gap-space-md">
-<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">terminal</span>
-</div>
-<div>
-<div class="font-title-md text-title-md text-on-surface">Academic Research Grant &amp; Lab License Program</div>
-<div class="font-body-sm text-body-sm text-on-surface-variant">Accredited R1/R2 institutions qualify for 100% sponsored anomaly sensor licenses and raw training dataset exports.</div>
-</div>
-</div>
-<a class="px-space-md py-space-xs font-label-md text-label-md bg-surface-container-lowest text-on-surface hover:text-primary rounded border border-outline-variant hover:border-primary transition-colors shrink-0" data-path="models" href="ml-models.html">
-          Apply for Academic Grant
-        </a>
-</div>
-</div>
-</section>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Walkthrough | NIDS</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/nids-logo.svg" />
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/public-pages.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="pub-body" data-pub-page="">
+  <div id="public-spatial-stage" aria-hidden="true"></div>
+  <div class="pub-spatial-scrim" aria-hidden="true"></div>
 
-</div></main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="w-full max-w-7xl mx-auto px-gutter pt-space-2xl pb-space-xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl mb-space-2xl"><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Platform</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="overview" href="../index.html">Telemetry Stream</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="capabilities" href="capabilities.html">Packet Inspection</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="models" href="ml-models.html">Anomaly Classifiers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">NOC Sensor Grid</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Security &amp; Compliance</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">FERPA Safeguards</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">ISO-27001 Controls</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">TLS 256-bit Mandate</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Access Audit Vault</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Documentation</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="architecture" href="architecture.html">System Architecture</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Deployment Specs</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">REST &amp; gRPC API</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Sensor Agent Daemon</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Organization</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Security Council</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Academic Partners</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Incident Response</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Trust Center</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Operation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Institutional Privacy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Data Retention Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Responsible Disclosure</a></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 NIDS Network Intrusion Detection. FERPA &amp; ISO-27001 Compliant • 256-bit TLS</p><div class="flex items-center gap-space-lg"><span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>Operational Status: Nominal</span></div></div></div></footer>    <script src="../js/pages/request-demo.js"></script>
-  </body></html>
+  <div class="pub-shell-wrap">
+    <div id="pub-nav-root"></div>
+
+    <main class="pub-main">
+      <section class="pub-hero">
+        <div class="pub-container max-w-4xl">
+          <span class="pub-pill mb-3">Demonstration &amp; Walkthrough</span>
+          <h1 class="text-[30px] sm:text-[36px] font-bold text-[#0f2540] tracking-tight leading-tight mb-3">
+            Project Walkthrough &amp; Evaluation Inquiry
+          </h1>
+          <p class="text-[15.5px] text-[#334155] leading-relaxed max-w-2xl">
+            Explore the offline NSL-KDD intrusion detection console directly by registering an analyst session or signing in, or record a walkthrough focus note below.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="pub-container max-w-3xl">
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="hidden items-start gap-2.5 p-3 mb-5 bg-[#ECFDF3] border border-[#A7F3D0] rounded-[6px] text-[13px] text-[#027A48]" id="walkthrough-success" role="status" aria-live="polite">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span id="walkthrough-success-text" class="font-medium">Walkthrough note recorded locally in this session.</span>
+            </div>
+
+            <form id="demoForm" class="space-y-4">
+              <div>
+                <label for="req-name" class="block text-[13px] font-semibold text-[#334155] mb-1.5">Your Name</label>
+                <input id="req-name" type="text" required placeholder="Reviewer name" class="nids-input" />
+              </div>
+              <div>
+                <label for="req-email" class="block text-[13px] font-semibold text-[#334155] mb-1.5">Institutional Email</label>
+                <input id="req-email" type="email" required placeholder="reviewer@campus.edu" class="nids-input" />
+              </div>
+              <div>
+                <label for="req-notes" class="block text-[13px] font-semibold text-[#334155] mb-1.5">Walkthrough Focus Area</label>
+                <textarea id="req-notes" rows="4" placeholder="e.g., NSL-KDD replay mode, TreeSHAP explanations, or 5-class model comparison" class="nids-textarea"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="submit" id="submitDemoBtn" class="pub-btn pub-btn-primary">
+                  <span>Record Walkthrough Note</span>
+                </button>
+                <a href="register.html" class="pub-btn pub-btn-secondary">Register &amp; Test Console</a>
+                <a href="login.html" class="text-[13.5px] font-semibold text-[#1d4ed8] hover:underline ml-auto">Open Sign In &rarr;</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="pub-footer-root"></div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/public-shell.js"></script>
+  <script src="../js/spatial-backdrop.js"></script>
+  <script src="../js/pages/request-demo.js"></script>
+</body>
+</html>

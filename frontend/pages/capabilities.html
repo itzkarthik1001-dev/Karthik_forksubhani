@@ -1,615 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="shell-type" content="web_standard" />
-    <title>NIDS — Platform Capabilities</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/variables.css" />
-    <link rel="stylesheet" href="../css/base.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
-  </head>
-<body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-code-md text-code-md font-semibold tracking-wider">NI</div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">NIDS</span><span class="font-code-sm text-code-sm bg-surface-container-low text-on-surface-variant px-space-xs py-space-xxs rounded">v4.2</span></div><span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block leading-none">Network Intrusion Detection &amp; Traffic Analysis</span></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="overview" href="../index.html">Overview</a><a aria-current="page" class="py-space-xs transition-colors text-primary font-semibold border-b-2 border-primary" data-path="capabilities" href="capabilities.html">Capabilities</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="architecture" href="architecture.html">Architecture</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="compliance" href="compliance.html">Compliance</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="models" href="ml-models.html">Models</a></nav><div class="flex items-center gap-space-sm"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" data-path="sign-in" href="login.html">Sign In</a><a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors shadow-sm" data-path="request-demo" href="request-demo.html">Request Demo</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
-<!-- Top Capability Masthead / Context Strip -->
-<section class="w-full bg-surface-container-low px-gutter py-space-xl">
-<div class="max-w-7xl mx-auto flex flex-col gap-space-md">
-<div class="flex flex-wrap items-center justify-between gap-space-sm">
-<div class="flex items-center gap-space-sm">
-<span class="font-code-sm text-code-sm bg-surface text-primary font-semibold px-space-xs py-space-xxs rounded">
-            SPEC-NIDS-CAP-v4.2
-          </span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">
-            ISO-27001 CLUSTER // CAMPUS &amp; ENTERPRISE BORDER
-          </span>
-</div>
-<div class="flex items-center gap-space-md font-code-sm text-code-sm text-on-surface-variant">
-<span class="flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-            AF_PACKET V3: SYNCHRONIZED
-          </span>
-<span class="flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-            SHAP JIT: ENABLED
-          </span>
-</div>
-</div>
-<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-xl mt-space-sm">
-<div class="max-w-3xl flex flex-col gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary tracking-widest uppercase font-semibold">
-            01 // SYSTEM CAPABILITIES &amp; DETECTION SPECIFICATION
-          </span>
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">
-            Complete Threat Ingestion, Explainable Triage, and Instant Mitigation
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capabilities | NIDS Platform</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/nids-logo.svg" />
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/public-pages.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="pub-body" data-pub-page="capabilities">
+  <div id="public-spatial-stage" aria-hidden="true"></div>
+  <div class="pub-spatial-scrim" aria-hidden="true"></div>
+
+  <div class="pub-shell-wrap">
+    <div id="pub-nav-root"></div>
+
+    <main class="pub-main">
+      <!-- Chapter Hero -->
+      <section class="pub-hero">
+        <div class="pub-container">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+            <span class="pub-pill">Chapter 02 // Interactive System Capabilities</span>
+            <span class="pub-status-badge pub-status-mock">Interactive Demonstration · Illustrative Telemetry</span>
+          </div>
+          <h1 class="text-[32px] sm:text-[42px] font-bold text-[#0f2540] tracking-tight leading-tight max-w-3xl mb-3">
+            From Raw Network Telemetry to Explainable Analyst Decisions
           </h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-space-xs">
-            Purpose-built for campus networks, academic data centers, and multi-gigabit enterprise borders. Detect and neutralize advanced persistence threats in real-time.
+          <p class="text-[16px] text-[#334155] max-w-3xl leading-relaxed mb-6">
+            Explore how NIDS monitors traffic, extracts 41 NSL-KDD features, validates CSV uploads, classifies attacks, scores alert priority, explains drivers with SHAP, and closes the loop in the analyst dashboard.
           </p>
-</div>
-<div class="flex items-center gap-space-sm shrink-0">
-<a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors shadow-sm flex items-center gap-space-xs" data-path="interactive-sandbox" href="#">
-<span class="material-symbols-outlined text-[16px]">terminal</span>
-            Interactive Demo Sandbox
-          </a>
-<a class="px-space-md py-space-xs font-label-md text-label-md bg-surface text-on-surface hover:bg-surface-container rounded-lg transition-colors shadow-sm flex items-center gap-space-xs" data-path="download-whitepaper" href="#">
-<span class="material-symbols-outlined text-[16px]">file_download</span>
-            Download Technical Whitepaper
-          </a>
-</div>
-</div>
-<!-- Quick KPI Strip -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md mt-space-md">
-<div class="bg-surface p-space-md rounded-xl shadow-sm flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Sustained Wire Ingestion</span>
-<span class="font-headline-md text-headline-md text-on-surface font-semibold font-code-md">10.0 Gbps</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Zero-drop kernel ring buffer</span>
-</div>
-<div class="bg-surface p-space-md rounded-xl shadow-sm flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Explainability Latency</span>
-<span class="font-headline-md text-headline-md text-on-surface font-semibold font-code-md">&lt; 0.8 ms</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">TreeSHAP parallel scoring</span>
-</div>
-<div class="bg-surface p-space-md rounded-xl shadow-sm flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mitigation Actuation</span>
-<span class="font-headline-md text-headline-md text-on-surface font-semibold font-code-md">120 µs</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">eBPF XDP Ingress hook</span>
-</div>
-<div class="bg-surface p-space-md rounded-xl shadow-sm flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Telemetry Standard</span>
-<span class="font-headline-md text-headline-md text-on-surface font-semibold font-code-md">41 Features</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">NSL-KDD optimized vector</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Interactive Capability Modules Section -->
-<section class="w-full max-w-7xl mx-auto px-gutter py-space-2xl flex flex-col gap-space-2xl">
-<!-- Module Tabs Navigation -->
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-primary uppercase font-semibold">02 // CORE ENGINE ARCHITECTURE</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">SELECT SUBSYSTEM INSPECTOR</span>
-</div>
-<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs bg-surface-container-low p-space-xs rounded-xl">
-<button class="px-space-md py-space-xs font-label-md text-label-md rounded bg-surface text-primary font-semibold shadow-sm transition-colors whitespace-nowrap flex items-center gap-space-xs" id="tab-btn-a" onclick="switchTab('mod-a')">
-<span class="material-symbols-outlined text-[16px]">speed</span>
-          Traffic Acquisition
-        </button>
-<button class="px-space-md py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface hover:bg-surface/60 transition-colors whitespace-nowrap flex items-center gap-space-xs" id="tab-btn-b" onclick="switchTab('mod-b')">
-<span class="material-symbols-outlined text-[16px]">category</span>
-          5-Class Classifier
-        </button>
-<button class="px-space-md py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface hover:bg-surface/60 transition-colors whitespace-nowrap flex items-center gap-space-xs" id="tab-btn-c" onclick="switchTab('mod-c')">
-<span class="material-symbols-outlined text-[16px]">hub</span>
-          SHAP Attribution
-        </button>
-<button class="px-space-md py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface hover:bg-surface/60 transition-colors whitespace-nowrap flex items-center gap-space-xs" id="tab-btn-d" onclick="switchTab('mod-d')">
-<span class="material-symbols-outlined text-[16px]">shield</span>
-          Automated Containment
-        </button>
-<button class="px-space-md py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface hover:bg-surface/60 transition-colors whitespace-nowrap flex items-center gap-space-xs" id="tab-btn-e" onclick="switchTab('mod-e')">
-<span class="material-symbols-outlined text-[16px]">history</span>
-          PCAP &amp; Forensic Replay
-        </button>
-</div>
-</div>
-<!-- MODULE A: Line-Rate Traffic Acquisition -->
-<div class="tab-panel flex flex-col gap-space-xl" id="mod-a">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
-<div class="lg:col-span-5 flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-space-xxs rounded">MODULE A</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">Line-Rate Traffic Acquisition</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Leveraging zero-copy Linux AF_PACKET V3 and kernel eBPF ring buffers, the acquisition driver scales to sustained 10GbE uplinks on commodity NOC hardware without packet degradation or buffer overflows.
-          </p>
-<div class="flex flex-col gap-space-sm mt-space-xs">
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">Configurable Ring Buffer Dimensions</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Allocated from 64MB up to 512MB pinned kernel memory per RX queue, ensuring spike resilience during academic registration bursts or volumetric denial-of-service attempts.</p>
-</div>
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">Hardware Offload &amp; Promiscuous Ingestion</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Intel 82599/X540 and Mellanox ConnectX-5 NIC acceleration with RX multi-queue RSS load distribution directly into user-space daemon rings.</p>
-</div>
-</div>
-</div>
-<div class="lg:col-span-7 flex flex-col gap-space-md">
-<!-- Code Block Card -->
-<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-space-md shadow-md flex flex-col gap-space-sm font-code-sm">
-<div class="flex items-center justify-between border-b border-surface-variant/20 pb-space-xs text-code-sm">
-<div class="flex items-center gap-space-xs text-primary-fixed">
-<span class="material-symbols-outlined text-[16px]">code</span>
-<span>/etc/nids/ebpf/xdp_tap_filter.c</span>
-</div>
-<span class="text-tertiary-fixed text-[10px] uppercase font-semibold">eBPF XDP INGRESS</span>
-</div>
-<pre class="overflow-x-auto text-[11px] leading-relaxed text-inverse-on-surface font-code-md"><code><span class="text-outline-variant">// SEC("xdp") kernel ingress hook with zero-copy packet aggregation</span>
-SEC("xdp_ingress_filter")
-int nids_filter_prog(struct xdp_md *ctx) {
-    void *data = (void *)(long)ctx-&gt;data;
-    void *data_end = (void *)(long)ctx-&gt;data_end;
-    struct ethhdr *eth = data;
-
-    if ((void *)(eth + 1) &gt; data_end)
-        return XDP_PASS;
-
-    if (eth-&gt;h_proto != __constant_htons(ETH_P_IP))
-        return XDP_PASS;
-
-    struct iphdr *ip = (void *)(eth + 1);
-    if ((void *)(ip + 1) &gt; data_end)
-        return XDP_PASS;
-
-    <span class="text-primary-fixed">// Push 64-byte truncated header vector to ring_buffer</span>
-    struct packet_meta *meta = bpf_ringbuf_reserve(&amp;nids_rb, sizeof(*meta), 0);
-    if (!meta) return XDP_PASS;
-
-    meta-&gt;src_ip = ip-&gt;saddr;
-    meta-&gt;dst_ip = ip-&gt;daddr;
-    meta-&gt;protocol = ip-&gt;protocol;
-    meta-&gt;bytes_len = bpf_ntohs(ip-&gt;tot_len);
-
-    bpf_ringbuf_submit(meta, 0);
-    return XDP_PASS;
-}</code></pre>
-</div>
-<!-- Real-Time Metrics Strip -->
-<div class="bg-surface-container p-space-md rounded-xl flex items-center justify-between text-on-surface">
-<div class="flex items-center gap-space-md">
-<span class="material-symbols-outlined text-primary text-[24px]">troubleshoot</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold uppercase">Interface eno1 (10GbE Uplink)</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Packets Processed: 842,914,204 pkts • Drops: 0</span>
-</div>
-</div>
-<span class="px-space-xs py-space-xxs bg-surface text-primary font-code-sm text-code-sm rounded font-semibold">9.84 Gbps</span>
-</div>
-</div>
-</div>
-</div>
-<!-- MODULE B: 5-Class Granular Attack Vector Classification -->
-<div class="tab-panel hidden flex flex-col gap-space-xl" id="mod-b">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-space-xxs rounded">MODULE B</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">5-Class Granular Attack Vector Classification</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
-          Rather than binary alert notifications, our ensemble gradient-boosted models categorize sustained traffic patterns into five deterministic domains with NSL-KDD benchmarked confidence indices.
-        </p>
-</div>
-<!-- Vector Matrix Cards -->
-<div class="grid grid-cols-1 md:grid-cols-5 gap-space-md">
-<!-- Class 1: Normal -->
-<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md shadow-sm">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">CLASS 00</span>
-<span class="font-code-sm text-code-sm px-space-xs py-space-xxs bg-surface text-primary rounded font-semibold">BASE</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Normal</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Baseline institutional, academic LMS, and outbound research web transactions.</p>
-</div>
-<div class="flex flex-col gap-space-xxs pt-space-xs bg-surface p-space-xs rounded-lg">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Accuracy:</span>
-<span class="text-on-surface font-semibold">99.84%</span>
-</div>
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Recall:</span>
-<span class="text-on-surface font-semibold">99.91%</span>
-</div>
-</div>
-</div>
-<!-- Class 2: DoS -->
-<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md shadow-sm">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">CLASS 01</span>
-<span class="font-code-sm text-code-sm px-space-xs py-space-xxs bg-error-container text-on-error-container rounded font-semibold">CRITICAL</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">DoS Floods</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">SYN flood, smurf, pod, back, land, teardrop amplification streams.</p>
-</div>
-<div class="flex flex-col gap-space-xxs pt-space-xs bg-surface p-space-xs rounded-lg">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Accuracy:</span>
-<span class="text-on-surface font-semibold">99.72%</span>
-</div>
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Recall:</span>
-<span class="text-on-surface font-semibold">99.68%</span>
-</div>
-</div>
-</div>
-<!-- Class 3: Probe -->
-<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md shadow-sm">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">CLASS 02</span>
-<span class="font-code-sm text-code-sm px-space-xs py-space-xxs bg-surface-container-highest text-tertiary rounded font-semibold">ELEVATED</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Surveillance Probe</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Port sweeps, IP range reconnaissance, nmap stealth sweeps, satan, mscan.</p>
-</div>
-<div class="flex flex-col gap-space-xxs pt-space-xs bg-surface p-space-xs rounded-lg">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Accuracy:</span>
-<span class="text-on-surface font-semibold">98.91%</span>
-</div>
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Recall:</span>
-<span class="text-on-surface font-semibold">98.45%</span>
-</div>
-</div>
-</div>
-<!-- Class 4: R2L -->
-<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md shadow-sm">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">CLASS 03</span>
-<span class="font-code-sm text-code-sm px-space-xs py-space-xxs bg-secondary-container text-on-secondary-container rounded font-semibold">HIGH</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">R2L Unauthorized</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Guess_passwd, ftp_write, imap credential harvest, multihop, spy vectors.</p>
-</div>
-<div class="flex flex-col gap-space-xxs pt-space-xs bg-surface p-space-xs rounded-lg">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Accuracy:</span>
-<span class="text-on-surface font-semibold">96.80%</span>
-</div>
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Recall:</span>
-<span class="text-on-surface font-semibold">95.14%</span>
-</div>
-</div>
-</div>
-<!-- Class 5: U2R -->
-<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md shadow-sm">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">CLASS 04</span>
-<span class="font-code-sm text-code-sm px-space-xs py-space-xxs bg-error-container text-on-error-container rounded font-semibold">CRITICAL</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">U2R Privilege Escalation</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Buffer overflow, loadmodule injections, rootkit payload injection, perl shells.</p>
-</div>
-<div class="flex flex-col gap-space-xxs pt-space-xs bg-surface p-space-xs rounded-lg">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Accuracy:</span>
-<span class="text-on-surface font-semibold">94.75%</span>
-</div>
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Recall:</span>
-<span class="text-on-surface font-semibold">93.20%</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- MODULE C: Real-Time SHAP Feature Attribution -->
-<div class="tab-panel hidden flex flex-col gap-space-xl" id="mod-c">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
-<div class="lg:col-span-5 flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-space-xxs rounded">MODULE C</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">Real-Time SHAP Feature Attribution</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            No black-box decisions. For every single flagged connection, our optimized C++ TreeSHAP interpreter exposes the mathematical contribution of each network metric within &lt;0.8ms, allowing NOC engineers to audit decisions instantly.
-          </p>
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs font-code-sm text-code-sm">
-<div class="flex justify-between">
-<span class="text-on-surface-variant">Observed Anomaly UID:</span>
-<span class="font-semibold text-on-surface">FLOW-2026-X9914</span>
-</div>
-<div class="flex justify-between">
-<span class="text-on-surface-variant">Ground Truth Model:</span>
-<span class="font-semibold text-on-surface">XGB-Ensemble-v4</span>
-</div>
-<div class="flex justify-between">
-<span class="text-on-surface-variant">Calculated Threat Index:</span>
-<span class="font-semibold text-error">0.964 (High Confidence)</span>
-</div>
-</div>
-</div>
-<div class="lg:col-span-7 bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md shadow-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold uppercase">Top Contributing Features (Δ SHAP Value)</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Base Value: 0.12</span>
-</div>
-<!-- SHAP Bar 1 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface font-semibold">serror_rate (SYN Error % past 2 sec)</span>
-<span class="text-error font-semibold">+0.384</span>
-</div>
-<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden flex">
-<div class="bg-error h-full rounded-full" style="width: 78%;"></div>
-</div>
-<span class="font-code-sm text-[10px] text-on-surface-variant">Value: 98.4% SYN packets without final ACK handshake</span>
-</div>
-<!-- SHAP Bar 2 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface font-semibold">count (Connections to same host past 2s)</span>
-<span class="text-error font-semibold">+0.261</span>
-</div>
-<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden flex">
-<div class="bg-error h-full rounded-full" style="width: 54%;"></div>
-</div>
-<span class="font-code-sm text-[10px] text-on-surface-variant">Value: 489 concurrent sessions targeted at 10.14.88.2:443</span>
-</div>
-<!-- SHAP Bar 3 -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface font-semibold">dst_host_srv_count (Service concentration)</span>
-<span class="text-error font-semibold">+0.198</span>
-</div>
-<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden flex">
-<div class="bg-error h-full rounded-full" style="width: 42%;"></div>
-</div>
-<span class="font-code-sm text-[10px] text-on-surface-variant">Value: 247 sessions to identical server port offset</span>
-</div>
-<!-- SHAP Bar 4 (Mitigating) -->
-<div class="flex flex-col gap-space-xxs">
-<div class="flex justify-between font-code-sm text-code-sm">
-<span class="text-on-surface font-semibold">same_srv_rate (Homogeneous service ratio)</span>
-<span class="text-primary font-semibold">-0.052</span>
-</div>
-<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden flex justify-end">
-<div class="bg-primary h-full rounded-full" style="width: 14%;"></div>
-</div>
-<span class="font-code-sm text-[10px] text-on-surface-variant">Mitigating factor: Uniform standard protocol syntax observed</span>
-</div>
-</div>
-</div>
-</div>
-<!-- MODULE D: Autonomous & Analyst-in-the-Loop Incident Containment -->
-<div class="tab-panel hidden flex flex-col gap-space-xl" id="mod-d">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
-<div class="lg:col-span-5 flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-space-xxs rounded">MODULE D</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">Autonomous &amp; Analyst-in-the-Loop Containment</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Seamlessly bridge automatic anomaly identification with border mitigation. Security teams can configure full autonomous tripwires or one-click NOC analyst authorization.
-          </p>
-<div class="flex flex-col gap-space-sm">
-<div class="p-space-md bg-surface-container-low rounded-lg flex items-start gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">block</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">Instant eBPF XDP Ingress Drops</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Hardware-speed zero-copy frame dropping before kernel networking stack parsing (under 120 microseconds).</span>
-</div>
-</div>
-<div class="p-space-md bg-surface-container-low rounded-lg flex items-start gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">alt_route</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">Sandbox Quarantine VLAN 999</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Dynamically re-tag suspect academic switch ports to VLAN 999 for forensic honeypot inspection without disrupting building trunks.</span>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-span-7 bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md shadow-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold uppercase">Incident Containment Console</span>
-<span class="font-code-sm text-code-sm bg-surface px-space-xs py-space-xxs rounded text-on-surface-variant font-semibold">STANDBY COMMAND</span>
-</div>
-<div class="bg-surface p-space-md rounded-lg flex flex-col gap-space-sm font-code-sm text-code-sm">
-<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
-<span class="text-on-surface-variant">Target Origin IP:</span>
-<span class="text-error font-semibold">198.51.100.44 [Threat: 0.982]</span>
-</div>
-<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
-<span class="text-on-surface-variant">Recommended Action:</span>
-<span class="text-on-surface font-semibold">XDP Ingress Null-Route • Isolate VLAN 999</span>
-</div>
-<div class="flex items-center justify-between">
-<span class="text-on-surface-variant">Upstream Orchestration:</span>
-<span class="text-primary font-semibold">Jira SOC #SEC-8192 • ServiceNow ITSM INC092144</span>
-</div>
-</div>
-<div class="flex items-center gap-space-sm">
-<button class="flex-1 py-space-xs px-space-md bg-error text-on-error rounded-lg font-label-md text-label-md hover:bg-on-error-container transition-colors shadow-sm flex items-center justify-center gap-space-xs">
-<span class="material-symbols-outlined text-[16px]">dangerous</span>
-              Execute XDP Ingress Drop
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="cap-autoplay-btn" class="pub-btn pub-btn-primary">
+              <span>Play 8-Stage Walkthrough</span>
             </button>
-<button class="flex-1 py-space-xs px-space-md bg-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary transition-colors shadow-sm flex items-center justify-center gap-space-xs">
-<span class="material-symbols-outlined text-[16px]">shuffle</span>
-              Quarantine to VLAN 999
-            </button>
-</div>
-</div>
-</div>
-</div>
-<!-- MODULE E: Offline Batch PCAP & Forensic CSV Replay -->
-<div class="tab-panel hidden flex flex-col gap-space-xl" id="mod-e">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
-<div class="lg:col-span-6 flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-space-xxs rounded">MODULE E</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">Offline Batch PCAP &amp; Forensic CSV Replay</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant">
-            Forensic incident retrospectives require reproducible validation. Ingest historical multi-gigabyte PCAP files or telemetry logs to re-evaluate anomalies against new ML classification models.
-          </p>
-<div class="grid grid-cols-2 gap-space-sm">
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">500MB Ingestion Limit</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Rapid multi-threaded batch extraction across all 41 NSL-KDD attributes.</span>
-</div>
-<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xxs">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">CSV Trace Extraction</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Export audited dataset artifacts ready for external SOC SIEM compliance.</span>
-</div>
-</div>
-</div>
-<div class="lg:col-span-6 bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md shadow-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold uppercase">PCAP Replay Sandbox Drag &amp; Drop</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">NSL-KDD PARSER READY</span>
-</div>
-<div class="bg-surface rounded-xl p-space-xl flex flex-col items-center justify-center text-center gap-space-sm cursor-pointer hover:bg-surface-container-low transition-colors">
-<span class="material-symbols-outlined text-primary text-[36px]">upload_file</span>
-<div class="flex flex-col">
-<span class="font-title-md text-title-md text-on-surface font-semibold">Drop raw .pcap, .pcapng, or .csv trace</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Maximum batch size: 500MB • 64-byte truncated payloads accepted</span>
-</div>
-<span class="px-space-md py-space-xs bg-surface-container text-on-surface rounded font-label-md text-label-md">Browse Local Files</span>
-</div>
-<div class="flex items-center justify-between text-code-sm font-code-sm text-on-surface-variant">
-<span>Supported protocols: TCP / UDP / ICMP / SCTP</span>
-<span>Feature generation: C++ JIT Engine</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Feature Comparison / Capability Matrix -->
-<section class="w-full bg-surface-container-low py-space-2xl px-gutter">
-<div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
-<div class="flex flex-col gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary uppercase font-semibold">03 // COMPARATIVE ARCHITECTURE BENCHMARK</span>
-<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Enterprise Performance Differentiation</h2>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
-          Evaluate how NIDS kernel-level traffic ingestion and machine-learning explainability surpass legacy signature devices and general cloud SIEM pipelines.
-        </p>
-</div>
-<!-- Comparison Table Container -->
-<div class="bg-surface rounded-xl overflow-hidden shadow-sm flex flex-col">
-<!-- Table Header -->
-<div class="grid grid-cols-12 bg-surface-container px-space-md py-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase">
-<div class="col-span-3 font-semibold">Capability Dimension</div>
-<div class="col-span-3 text-primary font-semibold">NIDS Platform (v4.2)</div>
-<div class="col-span-3">Legacy Signature IDS (Snort / Suricata)</div>
-<div class="col-span-3">Generic Cloud SIEM (Elastic / Splunk)</div>
-</div>
-<!-- Table Row 1 -->
-<div class="grid grid-cols-12 px-space-md py-space-md border-b border-surface-container-low hover:bg-surface-container-low/40 transition-colors items-start">
-<div class="col-span-3 flex flex-col gap-space-xxs">
-<span class="font-title-md text-title-md text-on-surface">Inspection Speed</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Ingress processing throughput</span>
-</div>
-<div class="col-span-3 font-code-sm text-code-sm text-primary font-semibold">
-            Line-rate 10GbE kernel eBPF ring buffer with 0% packet loss at full line saturation
+            <a href="register.html" class="pub-btn pub-btn-secondary">Create Analyst Session</a>
           </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Userspace queue bottleneck; drops at &gt;2.5Gbps per single worker core
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="pub-container space-y-10">
+
+          <!-- PART 1: 8-STAGE INTERACTIVE VISUAL CAPABILITY WORKBENCH -->
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <span class="font-mono text-[11.5px] font-semibold text-[#1d4ed8]">LIVE VISUAL STORYBOARD</span>
+                <h2 class="text-[22px] font-bold text-[#0f2540]">End-to-End Capability Demonstration</h2>
+              </div>
+              <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select input traffic scenario">
+                <button type="button" class="pub-tab-btn is-active" data-cap-scen="dos">DoS: SYN Flood</button>
+                <button type="button" class="pub-tab-btn" data-cap-scen="probe">Probe: Port Scan</button>
+                <button type="button" class="pub-tab-btn" data-cap-scen="r2l">R2L: Brute-Force</button>
+                <button type="button" class="pub-tab-btn" data-cap-scen="csv">Batch CSV (41 Cols)</button>
+              </div>
+            </div>
+
+            <!-- 8 Selectable Capability Steps -->
+            <div class="pub-step-grid-8 mb-6" role="tablist" aria-label="8 NIDS Capabilities">
+              <button type="button" class="pub-tab-btn is-active justify-center text-[12px] px-2 py-2" data-cap-step="0">01 Monitor</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2" data-cap-step="1">02 Analysis</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2" data-cap-step="2">03 CSV Upload</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2" data-cap-step="3">04 Classify</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2" data-cap-step="4">05 Alert Gen</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2" data-cap-step="5">06 XAI SHAP</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2" data-cap-step="6">07 Review</button>
+              <button type="button" class="pub-tab-btn justify-center text-[12px] px-2 py-2" data-cap-step="7">08 Insights</button>
+            </div>
+
+            <!-- Dynamic Dual-Pane Visual Stage -->
+            <div class="pub-grid-12">
+              <!-- Left Visual Canvas & Telemetry -->
+              <div class="pub-col-7 pub-subcard flex flex-col justify-between gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <span id="cap-step-code" class="font-mono text-[11px] font-semibold text-[#1d4ed8]">CAPABILITY 01 // NETWORK MONITORING</span>
+                    <h3 id="cap-step-title" class="text-[19px] font-bold text-[#0f2540]">Continuous Flow &amp; Replay Ingestion</h3>
+                  </div>
+                  <span id="cap-step-status" class="pub-status-badge pub-status-mock">Simulated Replay</span>
+                </div>
+
+                <p id="cap-step-desc" class="text-[13.5px] text-[#334155] leading-relaxed">
+                  Replays NSL-KDD Test+ connection vectors or ingests border tap metadata without introducing inline forwarding latency.
+                </p>
+
+                <!-- High-DPI Animated Telemetry Canvas -->
+                <div class="bg-white border border-[#d9dee5] rounded-[8px] p-3">
+                  <div class="flex items-center justify-between text-[11.5px] font-mono text-[#64748b] mb-2">
+                    <span>LIVE TELEMETRY VISUALIZATION (ILLUSTRATIVE)</span>
+                    <span id="cap-canvas-metric" class="text-[#1d4ed8] font-semibold">248.6 kpps // Window 2.0s</span>
+                  </div>
+                  <canvas id="cap-telemetry-canvas" width="640" height="170" class="pub-canvas-wave rounded"></canvas>
+                </div>
+
+                <!-- 41-Feature Vector & CSV Check Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="cap-vector-strip"></div>
+              </div>
+
+              <!-- Right Live Triage, XAI & Dashboard Preview -->
+              <div class="pub-col-5 pub-dark-panel flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between border-b pb-3 mb-4" style="border-color:#1e3a5f;">
+                    <span class="font-mono text-[11.5px] text-[#94a3b8]">EXPLAINABLE VERDICT &amp; TRIAGE</span>
+                    <span id="cap-verdict-badge" class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold" style="background:rgba(220,38,38,0.25); color:#fca5a5;">DoS // PRIORITY 2.43</span>
+                  </div>
+
+                  <div class="pub-grid-3 mb-4 text-center">
+                    <div class="pub-dark-tile">
+                      <div class="font-mono text-[10px] text-[#94a3b8]">CLASS</div>
+                      <div id="cap-out-class" class="text-[15px] font-bold mt-0.5">DoS</div>
+                    </div>
+                    <div class="pub-dark-tile">
+                      <div class="font-mono text-[10px] text-[#94a3b8]">CONFIDENCE</div>
+                      <div id="cap-out-conf" class="text-[15px] font-bold text-[#38bdf8] mt-0.5">97.2%</div>
+                    </div>
+                    <div class="pub-dark-tile">
+                      <div class="font-mono text-[10px] text-[#94a3b8]">QUEUE</div>
+                      <div id="cap-out-queue" class="text-[15px] font-bold mt-0.5">142 Unrev.</div>
+                    </div>
+                  </div>
+
+                  <div class="text-[11px] font-mono text-[#94a3b8] uppercase mb-2">Top SHAP Feature Drivers</div>
+                  <div id="cap-shap-bars" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Interactive Analyst Review Action -->
+                <div class="pt-3 space-y-2.5" style="border-top:1px solid #1e3a5f;">
+                  <div class="flex items-center justify-between text-[12px] text-[#cbd5e1]">
+                    <span>Analyst Review Action (Live UI Feedback):</span>
+                    <span id="cap-review-status" class="font-mono text-[#38bdf8]">Unreviewed</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="cap-btn-confirm" class="pub-dark-btn">
+                      Confirm Attack
+                    </button>
+                    <button type="button" id="cap-btn-fp" class="pub-dark-btn-muted">
+                      Mark False Positive
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Log-forwarding latency; batch ingestion delays from 5s to 30s
+
+          <!-- PART 2: PRIORITY SCORING SANDBOX & AUTH CAPABILITIES -->
+          <div class="pub-grid-12 nids-reveal">
+            <div class="pub-col-7 pub-card p-6 space-y-4">
+              <span class="pub-pill">Interactive Formula // Alert Generation</span>
+              <h2 class="text-[20px] font-bold text-[#0f2540]">Severity-Weighted Alert Priority Engine</h2>
+              <p class="text-[13.5px] text-[#475467] leading-relaxed">
+                Every detection is prioritized using <code>priority = severity_weight × confidence</code> so critical intrusions (DoS, U2R, R2L) always surface above noisy probes.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="calc-class" class="block text-[12.5px] font-semibold text-[#334155] mb-1">Attack Category</label>
+                  <select id="calc-class" class="nids-select">
+                    <option value="3.0|U2R">U2R — Privilege Escalation (3.0×)</option>
+                    <option value="2.5|DoS" selected>DoS — Denial of Service (2.5×)</option>
+                    <option value="2.2|R2L">R2L — Remote to Local (2.2×)</option>
+                    <option value="1.4|Probe">Probe — Port Reconnaissance (1.4×)</option>
+                    <option value="0.2|Normal">Normal — Benign Flow (0.2×)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="calc-conf" class="block text-[12.5px] font-semibold text-[#334155] mb-1">
+                    Model Confidence: <span id="calc-conf-val" class="font-mono text-[#1d4ed8]">94%</span>
+                  </label>
+                  <input id="calc-conf" type="range" min="50" max="100" value="94" class="w-full accent-[#1d4ed8] cursor-pointer mt-2" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-3 text-center pt-1">
+                <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[6px] p-3">
+                  <div class="text-[11px] font-mono text-[#64748b]">WEIGHT</div>
+                  <div id="calc-weight-out" class="text-[18px] font-bold text-[#0f2540] font-mono">2.50</div>
+                </div>
+                <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[6px] p-3">
+                  <div class="text-[11px] font-mono text-[#64748b]">CONFIDENCE</div>
+                  <div id="calc-conf-out" class="text-[18px] font-bold text-[#0f2540] font-mono">0.94</div>
+                </div>
+                <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[6px] p-3">
+                  <div class="text-[11px] font-mono text-[#64748b]">PRIORITY SCORE</div>
+                  <div id="calc-score-out" class="text-[18px] font-bold text-[#1d4ed8] font-mono">2.35</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span id="calc-badge" class="nids-badge nids-badge-high">High Priority</span>
+                <span id="calc-routing" class="text-[12.5px] text-[#475467]">Routed to top of Analyst Alerts queue.</span>
+              </div>
+            </div>
+
+            <!-- Security & Operator Access Capabilities Visual Summary -->
+            <div class="pub-col-5 pub-card p-6 flex flex-col justify-between gap-4">
+              <div>
+                <span class="pub-pill pub-pill-safe mb-3">Access &amp; CSV Governance</span>
+                <h2 class="text-[20px] font-bold text-[#0f2540] mb-2">CSV Validation &amp; Role-Guarded Console</h2>
+                <p class="text-[13.5px] text-[#475467] leading-relaxed mb-4">
+                  In-console capabilities integrate strictly with <code>NidsAuth</code> &amp; <code>NidsApi</code> across both Analyst and Administrator roles:
+                </p>
+                <ul class="space-y-2.5 text-[13px] text-[#334155]">
+                  <li class="flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#1d4ed8] mt-1.5 shrink-0"></span>
+                    <span><strong>Batch CSV Validation:</strong> Checks <code>.csv</code> extension, 20 MB cap, and 41-feature NSL-KDD column alignment in <code>analyse-file.html</code>.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#059669] mt-1.5 shrink-0"></span>
+                    <span><strong>2FA Authentication &amp; Sessions:</strong> Password login + 6-digit OTP verification + 30-min idle timeout &amp; active session management.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#d97706] mt-1.5 shrink-0"></span>
+                    <span><strong>Dashboard Insights:</strong> Live single-source summary counters (<code>getAlertSummary()</code>) syncing header bell, sidebar badge, and Overview KPIs.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <a href="login.html" class="pub-btn pub-btn-primary">Sign In to Console</a>
+                <a href="architecture.html" class="pub-btn pub-btn-secondary">Explore Architecture &rarr;</a>
+              </div>
+            </div>
           </div>
-</div>
-<!-- Table Row 2 -->
-<div class="grid grid-cols-12 px-space-md py-space-md border-b border-surface-container-low hover:bg-surface-container-low/40 transition-colors items-start">
-<div class="col-span-3 flex flex-col gap-space-xxs">
-<span class="font-title-md text-title-md text-on-surface">Zero-Day &amp; Anomaly Detection</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Novel vector identification</span>
-</div>
-<div class="col-span-3 font-code-sm text-code-sm text-primary font-semibold">
-            Multivariate ensemble ML classifiers detecting behavioral anomalies in unknown zero-days
+
+          <!-- Next Chapter Bar -->
+          <div class="pub-chapter-bar nids-reveal">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#38bdf8]">Next Chapter // 03 of 05</span>
+              <h2 class="text-[20px] font-bold mt-0.5">Inspect the 11-Stage Internal System Architecture</h2>
+              <p class="text-[13.5px] text-[#cbd5e1]">Trace how traffic flows from Ingestion &amp; Preprocessing through ML Detection, API, Database &amp; Dashboard.</p>
+            </div>
+            <a href="architecture.html" class="pub-btn pub-btn-primary" style="background: #38bdf8; color: #0f2540;">
+              Continue to Architecture &rarr;
+            </a>
           </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Completely blind without pre-compiled regex or CVE signature update
-          </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Basic threshold count alerts; high false positives during normal traffic surges
-          </div>
-</div>
-<!-- Table Row 3 -->
-<div class="grid grid-cols-12 px-space-md py-space-md border-b border-surface-container-low hover:bg-surface-container-low/40 transition-colors items-start">
-<div class="col-span-3 flex flex-col gap-space-xxs">
-<span class="font-title-md text-title-md text-on-surface">Explaining False Positives</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Auditability &amp; triage</span>
-</div>
-<div class="col-span-3 font-code-sm text-code-sm text-primary font-semibold">
-            Sub-millisecond TreeSHAP feature attributions with exact statistical weights
-          </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Manual raw packet hex dump review required by tier-3 security engineers
-          </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Generic field values with no local feature contribution weights
-          </div>
-</div>
-<!-- Table Row 4 -->
-<div class="grid grid-cols-12 px-space-md py-space-md hover:bg-surface-container-low/40 transition-colors items-start">
-<div class="col-span-3 flex flex-col gap-space-xxs">
-<span class="font-title-md text-title-md text-on-surface">FERPA / ISO-27001 Privacy</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Payload storage compliance</span>
-</div>
-<div class="col-span-3 font-code-sm text-code-sm text-primary font-semibold">
-            Hardware 64-byte payload truncation: captures headers only, zero PII retention
-          </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Full unencrypted payload buffer storage by default, risking PII leaks
-          </div>
-<div class="col-span-3 font-code-sm text-code-sm text-on-surface-variant">
-            Cloud ingestion transmits user plaintext to external hosted tenant datacenters
-          </div>
-</div>
-</div>
-</div>
-</section>
-<!-- Bottom Conversion Banner -->
-<section class="w-full max-w-7xl mx-auto px-gutter py-space-2xl">
-<div class="bg-surface-container p-space-xl rounded-xl flex flex-col md:flex-row items-center justify-between gap-space-xl shadow-sm">
-<div class="flex flex-col gap-space-xs max-w-2xl">
-<span class="font-code-sm text-code-sm text-primary uppercase font-semibold">04 // NOC DEPLOYMENT SPECIFICATION</span>
-<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">
-          Deploy NIDS in Your Campus or Enterprise NOC
-        </h2>
-<p class="font-body-md text-body-md text-on-surface-variant">
-          Available as a pre-configured bare-metal ISO, kernel daemon package (Debian/RHEL), or isolated VMware ESXi sensor appliance. Full ISO-27001 and FERPA audit logs included.
-        </p>
-</div>
-<div class="flex flex-wrap items-center gap-space-sm shrink-0">
-<a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors shadow-sm flex items-center gap-space-xs" data-path="schedule-walkthrough" href="#">
-<span class="material-symbols-outlined text-[16px]">calendar_today</span>
-          Schedule Technical Walkthrough
-        </a>
-<a class="px-space-md py-space-xs font-label-md text-label-md bg-surface text-on-surface hover:bg-surface-container-low rounded-lg transition-colors shadow-sm flex items-center gap-space-xs" data-path="request-evaluation" href="#">
-<span class="material-symbols-outlined text-[16px]">key</span>
-          Request Evaluation License
-        </a>
-</div>
-</div>
-</section>
-</div>
-</main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="w-full max-w-7xl mx-auto px-gutter pt-space-2xl pb-space-xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl mb-space-2xl"><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Platform</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="overview" href="../index.html">Telemetry Stream</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="capabilities" href="capabilities.html">Packet Inspection</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="models" href="ml-models.html">Anomaly Classifiers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">NOC Sensor Grid</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Security &amp; Compliance</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">FERPA Safeguards</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">ISO-27001 Controls</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">TLS 256-bit Mandate</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Access Audit Vault</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Documentation</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="architecture" href="architecture.html">System Architecture</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Deployment Specs</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">REST &amp; gRPC API</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Sensor Agent Daemon</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Organization</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Security Council</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Academic Partners</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Incident Response</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Trust Center</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Operation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Institutional Privacy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Data Retention Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Responsible Disclosure</a></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 NIDS Network Intrusion Detection. FERPA &amp; ISO-27001 Compliant • 256-bit TLS</p><div class="flex items-center gap-space-lg"><span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>Operational Status: Nominal</span></div></div></div></footer>    <script src="../js/pages/capabilities.js"></script>
-  </body></html>
+
+        </div>
+      </section>
+    </main>
+
+    <div id="pub-footer-root"></div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/public-shell.js"></script>
+  <script src="../js/spatial-backdrop.js"></script>
+  <script src="../js/pages/capabilities.js"></script>
+</body>
+</html>

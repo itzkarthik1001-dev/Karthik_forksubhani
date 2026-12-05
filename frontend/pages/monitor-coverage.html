@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIDS - Monitor Coverage</title>
+    <link rel="stylesheet" href="../css/tailwind.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/monitoring.css" />
+    <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
+    <script src="../js/config.js"></script>
+  </head>
+  <body class="bg-[#F4F6F8] font-sans text-[13px] text-[#101828] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]" data-page="monitor-coverage">
+    <div id="nids-sidebar-backdrop" class="nids-sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="nids-sidebar" class="nids-sidebar"></aside>
+
+    <div class="nids-main-shell">
+      <header class="nids-topbar"></header>
+      <script src="../js/shell.js"></script>
+
+      <main class="w-full pt-14 flex-1 bg-[#F4F6F8]">
+        <div class="max-w-[1400px] mx-auto p-6 nids-mon-pad space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-[22px] font-semibold text-[#101828] tracking-tight">Monitor Coverage &amp; Health</h1>
+              <p class="text-[13px] text-[#475467]">Service diagnostics and what network traffic the monitor can actually observe</p>
+            </div>
+            <button id="cov-refresh-btn" type="button" class="nids-btn-secondary nids-btn-sm">Refresh</button>
+          </div>
+
+          <!-- 1. Service Health Card -->
+          <section class="nids-card p-4" aria-label="Service health">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-[#E4E7EC]">
+              <h2 class="text-[15px] font-semibold text-[#101828]">Service health</h2>
+              <span id="cov-state-pill" class="nids-status-pill">Stopped</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[13px]">
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Uptime</div>
+                <div id="cov-uptime" class="font-semibold text-[#101828] nids-kpi-num mt-0.5">—</div>
+              </div>
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Last heartbeat</div>
+                <div id="cov-heartbeat" class="font-semibold text-[#101828] mt-0.5">—</div>
+              </div>
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Packets seen</div>
+                <div id="cov-packets" class="font-semibold text-[#101828] nids-kpi-num mt-0.5">0</div>
+              </div>
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Packets dropped</div>
+                <div id="cov-dropped" class="font-semibold text-[#101828] nids-kpi-num mt-0.5">0</div>
+              </div>
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Open flows</div>
+                <div id="cov-open-flows" class="font-semibold text-[#101828] nids-kpi-num mt-0.5">0</div>
+              </div>
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Queue length</div>
+                <div id="cov-queue" class="font-semibold text-[#101828] nids-kpi-num mt-0.5">0</div>
+              </div>
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Database</div>
+                <div id="cov-db-ok" class="font-semibold text-[#027A48] mt-0.5">—</div>
+              </div>
+              <div class="p-3 bg-[#F8FAFC] rounded-[4px] border border-[#E4E7EC]">
+                <div class="text-[11px] uppercase text-[#64748B]">Last error</div>
+                <div id="cov-last-error" class="font-medium text-[#475467] truncate mt-0.5">None</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Visibility Card -->
+          <section class="nids-card p-4" aria-label="Host visibility">
+            <div class="pb-2 mb-3 border-b border-[#E4E7EC]">
+              <h2 class="text-[15px] font-semibold text-[#101828]">What the monitor can see</h2>
+              <p id="cov-visibility-summary" class="text-[13px] text-[#1D4ED8] font-medium mt-1">—</p>
+            </div>
+            <div class="nids-table-wrap">
+              <table>
+                <thead>
+                  <tr class="bg-[#F9FAFB] border-b border-[#D9DEE5]">
+                    <th>IP</th>
+                    <th>Label</th>
+                    <th>Last seen</th>
+                    <th class="text-right">Packets seen</th>
+                    <th>Visibility</th>
+                  </tr>
+                </thead>
+                <tbody id="cov-hosts-tbody" class="divide-y divide-[#D9DEE5]"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 3. Observation Gaps -->
+          <section class="nids-card p-4" aria-label="Observation gaps">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-[#E4E7EC]">
+              <h2 class="text-[15px] font-semibold text-[#101828]">Observation gaps</h2>
+              <span class="text-[12px] font-medium text-[#475467]">If traffic is not visible, the system does not guess the source.</span>
+            </div>
+            <div id="cov-gaps-list" class="space-y-2"></div>
+          </section>
+
+          <!-- 4. Collapsible Help Panel -->
+          <section class="nids-card p-4" aria-label="Network visibility help">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-[15px] font-semibold text-[#101828]">Why might some traffic not appear here?</h2>
+              <button id="cov-help-toggle" type="button" class="nids-btn-secondary nids-btn-sm" aria-expanded="false" aria-controls="cov-help-body">
+                Show explanation
+              </button>
+            </div>
+            <div id="cov-help-body" class="hidden mt-3 pt-3 border-t border-[#E4E7EC] space-y-2 text-[13px] text-[#475467]">
+              <p>
+                <strong>Ordinary Ethernet switches isolate unicast traffic:</strong> unlike an old hub, a switch forwards frames only to the destination host's port. Unless traffic passes through the monitoring host or a mirror/SPAN port, System D cannot observe it.
+              </p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Gateway or mirror port:</strong> Sees traffic across the lab subnet when connected to a switch SPAN/mirror port or routing gateway.</li>
+                <li><strong>Sensor on the web server:</strong> Sees all requests reaching or leaving that server, even without a mirror port.</li>
+                <li><strong>PCAP replay:</strong> Replays recorded packet headers offline from a capture file for repeatable evaluation.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/mock-data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages/monitor-coverage.js"></script>
+  </body>
+</html>

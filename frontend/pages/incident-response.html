@@ -4,24 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NIDS - Incident Response</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
+      <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
+    <script src="../js/config.js"></script>
   </head>
   <body class="bg-[#F4F6F8] font-sans text-[13px] text-[#101828] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]" data-page="incident-response">
     <div id="nids-sidebar-backdrop" class="nids-sidebar-backdrop" aria-hidden="true"></div>
@@ -35,7 +26,7 @@
           </div>
           <div class="flex flex-col leading-tight">
             <span class="text-[14px] font-semibold text-white tracking-wide">NIDS</span>
-            <span class="text-[11px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
+            <span class="text-[13px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
           </div>
         </div>
 
@@ -43,68 +34,68 @@
                     <nav class="flex flex-col gap-1" aria-label="Primary Navigation">
             <a class="nids-nav-item" data-nav-page="overview" href="overview.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">grid_view</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 <span>Overview</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="alerts" href="alerts.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">warning</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                 <span>Alerts</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded-[3px] text-[11px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none">14</span>
+              <span class="px-1.5 py-0.5 rounded-[3px] text-[13px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none" id="sidebar-alerts-count" aria-live="polite">0</span>
             </a>
             <a class="nids-nav-item" data-nav-page="incident-response" href="incident-response.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">emergency_home</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 10h-3v8H5v-8H2L12 2z"/><path d="M12 10v4m0 2h.01"/></svg>
                 <span>Incident Response</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="analyse-file" href="analyse-file.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">upload_file</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
                 <span>Analyse File</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="models" href="models.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">memory</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
                 <span>Models</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="sensor-fleet" href="sensor-fleet.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">sensors</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>
                 <span>Sensor Fleet</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="reports" href="reports.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">assessment</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>Reports &amp; Compliance</span>
               </div>
             </a>
 
             <div class="my-2 border-t border-[#1E3A5F]"></div>
-            <div class="px-3 pb-1 pt-1">
-              <span class="text-[11px] font-medium tracking-[0.05em] uppercase text-[#64748B]">ADMINISTRATION</span>
+            <div class="px-3 pb-1 pt-1" data-admin-section>
+              <span class="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#94A3B8]">Administration</span>
             </div>
 
             <a class="nids-nav-item" data-nav-page="admin" href="admin.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">group</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
                 <span>Users &amp; Audit</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="settings" href="settings.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
                 <span>Settings</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="profile" href="profile.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 <span>Profile &amp; Security</span>
               </div>
             </a>
@@ -116,19 +107,19 @@
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2">
             <div class="w-8 h-8 rounded-full bg-[#1E3A5F] border border-[#2C4A73] flex items-center justify-center text-white shrink-0">
-              <span class="material-symbols-outlined text-[18px]">person</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="flex flex-col">
-              <span class="text-[13px] text-white font-medium leading-none">Sarah Jenkins</span>
+              <span class="text-[13px] text-white font-medium leading-none truncate" id="sidebar-user-name">—</span>
               <div class="mt-1">
-                <span class="inline-block px-1.5 py-0.5 rounded-[3px] text-[11px] text-[#C9D3E0] bg-[#1E3A5F] border border-[#2C4A73] leading-none">Analyst</span>
+                <span class="nids-badge-analyst text-[11px]" id="sidebar-user-role">—</span>
               </div>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between pt-1">
-          <span class="font-mono text-[11px] text-[#64748B]">App Engine</span>
-          <span class="font-mono text-[11px] text-[#64748B]">v1.0</span>
+          <span class="text-[12px] text-[#94A3B8]">App Engine</span>
+          <span class="text-[12px] text-[#94A3B8]">v1.0</span>
         </div>
       </div>
     </aside>
@@ -138,12 +129,12 @@
       <header class="nids-topbar">
         <div class="flex items-center gap-3">
           <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" class="nids-mobile-menu-btn w-8 h-8 items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7]">
-            <span class="material-symbols-outlined text-[20px]">menu</span>
+            <svg style="width:20px;height:20px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <h1 class="text-[16px] font-semibold text-[#101828] tracking-tight">Incident Response &amp; Playbooks</h1>
           <span class="text-[#D9DEE5] nids-topbar-gateway">|</span>
-          <div class="nids-topbar-gateway flex items-center gap-2 font-mono text-[12px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
-            <span class="material-symbols-outlined text-[15px] text-[#475467]">router</span>
+          <div class="nids-topbar-gateway flex items-center gap-2 text-[13px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
+            <svg style="width:15px;height:15px" class="nids-icon text-[#475467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="12" y1="6" x2="12" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg>
             <span class="font-medium text-[#101828]">Campus Border Gateway</span>
             <span class="text-[#98A2B3]">(eth0)</span>
           </div>
@@ -152,27 +143,28 @@
         <div class="flex items-center gap-4">
           <div class="nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48]">
             <span class="w-2 h-2 rounded-full bg-[#027A48]"></span>
-            <span class="text-[11px] font-semibold">Monitoring: Active</span>
+            <span class="text-[13px] font-semibold">Monitoring: Active</span>
           </div>
           <div class="relative">
             <button type="button" data-notifications-btn aria-label="Notifications" class="w-8 h-8 flex items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors">
-              <span class="material-symbols-outlined text-[18px]">notifications</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
             </button>
-            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[10px] font-semibold leading-none">3</span>
+            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[12px] font-semibold leading-none" id="topbar-notif-count">0</span>
           </div>
           <div class="h-5 w-px bg-[#D9DEE5] nids-topbar-user-info"></div>
           <div class="flex items-center gap-3">
             <div class="nids-topbar-user-info flex flex-col text-right">
-              <span class="text-[13px] text-[#101828] font-medium leading-none">Sarah Jenkins</span>
-              <span class="text-[11px] text-[#64748B] leading-none mt-1">Analyst</span>
+              <span class="text-[13px] text-[#101828] font-medium leading-none" id="topbar-user-name">—</span>
+              <span class="text-[13px] text-[#64748B] leading-none mt-1"><span id="topbar-user-role">—</span></span>
             </div>
-            <button type="button" data-logout-btn class="text-[12px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
-              <span class="material-symbols-outlined text-[16px]">logout</span>
+            <button type="button" data-logout-btn class="text-[13px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
+              <svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Logout</span>
             </button>
           </div>
         </div>
       </header>
+      <script src="../js/shell.js"></script>
 
 <main class="w-full pt-14 flex-1 bg-[#F4F6F8]"><div class="flex flex-col w-full">
 <!-- Sub-Header / Control Bar -->
@@ -190,11 +182,11 @@
 <span>Sync Engine: 240ms latency</span>
 </div>
 <button class="h-8 px-3 rounded-[4px] font-label-md text-label-md font-semibold text-error bg-error-container hover:bg-error/20 border border-error/30 transition-colors flex items-center gap-1.5 shadow-sm" id="open-emergency-modal" type="button">
-<span class="material-symbols-outlined text-[16px]">warning</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
 <span>Execute Emergency Quarantine</span>
 </button>
 <button class="h-8 px-3 rounded-[4px] font-label-md text-label-md font-semibold text-on-primary bg-primary-container hover:bg-primary transition-colors flex items-center gap-1.5 shadow-sm" id="open-rule-modal" type="button">
-<span class="material-symbols-outlined text-[16px]">add_moderator</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
 <span>Create Custom Mitigation Rule</span>
 </button>
 </div>
@@ -207,7 +199,7 @@
 <div class="flex items-start justify-between">
 <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Active Mitigations</span>
 <span class="p-1 rounded-[3px] bg-surface-container-low text-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[18px]">security</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 </span>
 </div>
 <div class="my-2">
@@ -215,7 +207,7 @@
 <span class="font-headline-lg text-[28px] font-bold text-on-surface leading-none">18</span>
 <span class="font-label-sm text-label-sm text-primary font-semibold">Active Rules</span>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">14 automated eBPF/iptables drop, 4 manual host isolations</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">14 automated Simulated/iptables drop, 4 manual host isolations</p>
 </div>
 <div class="pt-2 border-t border-outline-variant/60 flex items-center justify-between font-code-sm text-code-sm">
 <span class="text-on-surface-variant">Filtered Volume</span>
@@ -227,7 +219,7 @@
 <div class="flex items-start justify-between">
 <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Mean Time to Remediate</span>
 <span class="p-1 rounded-[3px] bg-secondary-container text-on-secondary-fixed-variant flex items-center justify-center">
-<span class="material-symbols-outlined text-[18px]">timer</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
 </span>
 </div>
 <div class="my-2">
@@ -241,7 +233,7 @@
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Automated detection-to-enforcement loop</p>
 </div>
 <div class="pt-2 border-t border-outline-variant/60 flex items-center justify-between font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Fastest eBPF XDP</span>
+<span class="text-on-surface-variant">Fastest Simulated Rule</span>
 <span class="font-medium text-on-surface">118 ms</span>
 </div>
 </div>
@@ -250,7 +242,7 @@
 <div class="flex items-start justify-between">
 <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Target Containment Rate</span>
 <span class="p-1 rounded-[3px] bg-surface-container-low text-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
 </span>
 </div>
 <div class="my-2">
@@ -262,7 +254,7 @@
 </div>
 <div class="pt-2 border-t border-outline-variant/60 flex items-center justify-between font-code-sm text-code-sm">
 <span class="text-on-surface-variant">Integrity Baseline</span>
-<span class="font-medium text-on-surface">SOC-2 / NIST 800-61</span>
+<span class="font-medium text-on-surface">NIST 800-61 (Reference)</span>
 </div>
 </div>
 <!-- KPI 4 -->
@@ -270,7 +262,7 @@
 <div class="flex items-start justify-between">
 <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Downstream Sync Status</span>
 <span class="p-1 rounded-[3px] bg-surface-container-low text-on-secondary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
 </span>
 </div>
 <div class="my-2">
@@ -291,69 +283,69 @@
 <!-- Active Containment Actions & Live Directives Table Container -->
 <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col">
 <!-- Table Header & Controls -->
-<div class="p-4 border-b border-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-<div class="flex items-center gap-2.5">
+<div class="p-4 border-b border-outline-variant flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 shrink-0">
 <h2 class="font-headline-sm text-headline-sm text-on-surface">Active Containment Directives &amp; Firewall Rules</h2>
-<span class="px-2 py-0.5 rounded-[3px] font-code-sm text-code-sm font-semibold bg-surface-container-high text-primary border border-outline-variant" id="active-count-badge">
+<span class="px-2 py-0.5 rounded-[3px] text-[12px] font-semibold bg-surface-container-high text-primary border border-outline-variant whitespace-nowrap" id="active-count-badge">
             4 Rules Displayed
           </span>
 </div>
-<div class="flex items-center gap-2 flex-wrap">
-<!-- Monospace Search Bar -->
-<div class="relative flex items-center min-w-[280px]">
-<span class="absolute left-2.5 font-code-sm text-code-sm text-outline select-none">filter:</span>
-<input class="w-full h-8 pl-14 pr-7 font-code-sm text-code-sm rounded-[4px] bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="table-search-input" placeholder="IP, Vector, Engine or ID..." type="text"/>
+<div class="flex items-center gap-2 flex-wrap xl:flex-nowrap">
+<!-- Search Bar -->
+<div class="relative flex items-center min-w-[200px]">
+<span class="absolute left-3 text-[12px] font-medium text-outline select-none">filter:</span>
+<input class="nids-input w-full pl-14 pr-7 text-[13px] rounded-[4px] bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="table-search-input" placeholder="IP, Vector, Engine or ID..." type="text"/>
 <button class="absolute right-2 text-outline hover:text-on-surface hidden" id="search-clear-btn" type="button">
-<span class="material-symbols-outlined text-[14px]">close</span>
+<svg style="width:14px;height:14px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 </div>
 <!-- Type Filter Dropdown -->
-<div class="relative">
-<select class="h-8 pl-2.5 pr-8 font-body-sm text-body-sm rounded-[4px] bg-surface-container-lowest border border-outline-variant text-on-surface focus:outline-none focus:border-primary-container cursor-pointer appearance-none" id="rule-type-filter">
+<div class="relative shrink-0">
+<select class="nids-select font-body-sm text-body-sm rounded-[4px] bg-surface-container-lowest border border-outline-variant text-on-surface focus:outline-none focus:border-primary-container cursor-pointer appearance-none" id="rule-type-filter">
 <option value="ALL">All Actions</option>
-<option value="eBPF">eBPF XDP Drop</option>
+<option value="Simulated">Simulated Rule Drop</option>
 <option value="iptables">iptables Mangle</option>
-<option value="BGP">BGP Null-Route</option>
+<option value="BGP">Simulated Block</option>
 <option value="VLAN">VLAN Quarantine</option>
 </select>
-<span class="material-symbols-outlined pointer-events-none absolute right-2 top-2 text-[16px] text-outline">expand_more</span>
+<svg style="width:16px;height:16px" class="nids-icon pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </div>
 <!-- Status Filter Dropdown -->
-<div class="relative">
-<select class="h-8 pl-2.5 pr-8 font-body-sm text-body-sm rounded-[4px] bg-surface-container-lowest border border-outline-variant text-on-surface focus:outline-none focus:border-primary-container cursor-pointer appearance-none" id="status-filter">
+<div class="relative shrink-0">
+<select class="nids-select font-body-sm text-body-sm rounded-[4px] bg-surface-container-lowest border border-outline-variant text-on-surface focus:outline-none focus:border-primary-container cursor-pointer appearance-none" id="status-filter">
 <option value="ALL">All Statuses</option>
 <option value="Enforcing">Enforcing</option>
 <option value="Pending Review">Pending Review</option>
 <option value="Expiring Soon">Expiring Soon</option>
 </select>
-<span class="material-symbols-outlined pointer-events-none absolute right-2 top-2 text-[16px] text-outline">expand_more</span>
+<svg style="width:16px;height:16px" class="nids-icon pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </div>
 <!-- Quick Refresh Button -->
-<button class="w-8 h-8 rounded-[4px] border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="refresh-table-btn" title="Refresh Directives">
-<span class="material-symbols-outlined text-[16px]">refresh</span>
+<button class="w-10 h-10 shrink-0 rounded-[4px] border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="refresh-table-btn" title="Refresh Directives">
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
 </button>
 </div>
 </div>
 <!-- Table Container -->
-<div class="overflow-x-auto w-full">
+<div class="nids-table-wrap">
 <table class="w-full text-left border-collapse" id="directives-table">
 <thead>
-<tr class="h-8 bg-surface-container-low border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider select-none">
-<th class="px-3.5 py-1.5 font-semibold">Rule ID</th>
-<th class="px-3 py-1.5 font-semibold">Target / Source IP</th>
-<th class="px-3 py-1.5 font-semibold">Threat Vector</th>
-<th class="px-3 py-1.5 font-semibold">Action &amp; Target Interface</th>
-<th class="px-3 py-1.5 font-semibold">Policy Engine</th>
-<th class="px-3 py-1.5 font-semibold">TTL / Expiration</th>
-<th class="px-3 py-1.5 font-semibold text-center">Status</th>
-<th class="px-3 py-1.5 font-semibold">Operator / Issuer</th>
-<th class="px-3.5 py-1.5 font-semibold text-right">Actions</th>
+<tr class="bg-surface-container-low border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider select-none">
+<th class="px-3 py-2 font-semibold">Rule ID</th>
+<th class="px-3 py-2 font-semibold">Source IP</th>
+<th class="px-3 py-2 font-semibold">Threat Vector</th>
+<th class="px-3 py-2 font-semibold">Action</th>
+<th class="px-3 py-2 font-semibold nids-col-lowprio">Policy Engine</th>
+<th class="px-3 py-2 font-semibold">TTL</th>
+<th class="px-3 py-2 font-semibold text-center">Status</th>
+<th class="px-3 py-2 font-semibold nids-col-lowprio">Operator</th>
+<th class="px-3 py-2 font-semibold text-right">Actions</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant font-body-sm text-body-sm text-on-surface" id="directives-tbody">
 <!-- Row 1 -->
-<tr class="hover:bg-surface-container-low/70 transition-colors" data-ip="198.51.100.44/32" data-rule="FW-RULE-8841" data-status="Enforcing" data-type="eBPF">
-<td class="px-3.5 py-2 font-code-table text-code-table font-semibold text-primary">FW-RULE-8841</td>
+<tr class="hover:bg-surface-container-low/70 transition-colors" data-ip="198.51.100.44/32" data-rule="FW-RULE-8841" data-status="Enforcing" data-type="Simulated">
+<td class="px-3 py-2 font-mono text-[13px] font-semibold text-primary"><span class="nids-id-cell" title="FW-RULE-8841">FW-RULE-8841</span></td>
 <td class="px-3 py-2 font-code-table text-code-table">
 <span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container-high text-on-surface font-semibold">198.51.100.44/32</span>
 </td>
@@ -364,10 +356,10 @@
 </div>
 </td>
 <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface">
-<span class="text-error font-semibold">DROP INGRESS</span> (eth0) via eBPF XDP
+<span class="text-error font-semibold">DROP INGRESS</span> (eth0) via Simulated Rule
               </td>
-<td class="px-3 py-2 font-body-sm text-body-sm">
-<span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container font-code-sm text-code-sm text-on-surface-variant">Kernel Ring (xdp_prog0)</span>
+<td class="px-3 py-2 text-[13px] nids-col-lowprio">
+<span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container font-code-sm text-code-sm text-on-surface-variant">Kernel Ring (sim_rule0)</span>
 </td>
 <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">
 <span class="text-on-surface font-medium">03h 42m</span> remaining
@@ -378,7 +370,7 @@
                   Enforcing
                 </span>
 </td>
-<td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">Auto-Playbook (ALT-9402)</td>
+<td class="px-3 py-2 text-[13px] text-on-surface-variant nids-col-lowprio">Auto-Playbook (ALT-9402)</td>
 <td class="px-3.5 py-2 text-right">
 <div class="inline-flex items-center gap-1">
 <button class="h-6 px-2 rounded-[3px] border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium transition-colors" onclick="inspectRule('FW-RULE-8841')" title="Inspect Directives" type="button">Inspect</button>
@@ -389,7 +381,7 @@
 </tr>
 <!-- Row 2 -->
 <tr class="hover:bg-surface-container-low/70 transition-colors" data-ip="203.0.113.89/32" data-rule="FW-RULE-8839" data-status="Enforcing" data-type="iptables">
-<td class="px-3.5 py-2 font-code-table text-code-table font-semibold text-primary">FW-RULE-8839</td>
+<td class="px-3 py-2 font-mono text-[13px] font-semibold text-primary"><span class="nids-id-cell" title="FW-RULE-8839">FW-RULE-8839</span></td>
 <td class="px-3 py-2 font-code-table text-code-table">
 <span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container-high text-on-surface font-semibold">203.0.113.89/32</span>
 </td>
@@ -402,7 +394,7 @@
 <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface">
 <span class="text-tertiary font-semibold">RATE-LIMIT</span> 10 pkts/min burst 5
               </td>
-<td class="px-3 py-2 font-body-sm text-body-sm">
+<td class="px-3 py-2 text-[13px] nids-col-lowprio">
 <span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container font-code-sm text-code-sm text-on-surface-variant">iptables mangle (PREROUTING)</span>
 </td>
 <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">
@@ -414,7 +406,7 @@
                   Enforcing
                 </span>
 </td>
-<td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">S. Jenkins (SOC)</td>
+<td class="px-3 py-2 text-[13px] text-on-surface-variant whitespace-nowrap nids-col-lowprio">Analyst 01 (SOC)</td>
 <td class="px-3.5 py-2 text-right">
 <div class="inline-flex items-center gap-1">
 <button class="h-6 px-2 rounded-[3px] border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium transition-colors" onclick="inspectRule('FW-RULE-8839')" title="Inspect Directives" type="button">Inspect</button>
@@ -425,7 +417,7 @@
 </tr>
 <!-- Row 3 -->
 <tr class="hover:bg-surface-container-low/70 transition-colors" data-ip="192.0.2.14/28" data-rule="FW-RULE-8834" data-status="Enforcing" data-type="BGP">
-<td class="px-3.5 py-2 font-code-table text-code-table font-semibold text-primary">FW-RULE-8834</td>
+<td class="px-3 py-2 font-mono text-[13px] font-semibold text-primary"><span class="nids-id-cell" title="FW-RULE-8834">FW-RULE-8834</span></td>
 <td class="px-3 py-2 font-code-table text-code-table">
 <span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container-high text-on-surface font-semibold">192.0.2.14/28</span>
 </td>
@@ -436,10 +428,10 @@
 </div>
 </td>
 <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface">
-<span class="text-error font-semibold">NULL-ROUTE</span> (BGP Blackhole)
+<span class="text-error font-semibold">NULL-ROUTE</span> (Simulated Block)
               </td>
-<td class="px-3 py-2 font-body-sm text-body-sm">
-<span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container font-code-sm text-code-sm text-on-surface-variant">Edge Router BGP (AS65001)</span>
+<td class="px-3 py-2 text-[13px] nids-col-lowprio">
+<span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container font-code-sm text-code-sm text-on-surface-variant">Simulated Rule Engine</span>
 </td>
 <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">
 <span class="text-on-surface font-medium">Permanent</span> (Indefinite)
@@ -450,7 +442,7 @@
                   Enforcing
                 </span>
 </td>
-<td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">N. M (Admin)</td>
+<td class="px-3 py-2 text-[13px] text-on-surface-variant nids-col-lowprio">Administrator</td>
 <td class="px-3.5 py-2 text-right">
 <div class="inline-flex items-center gap-1">
 <button class="h-6 px-2 rounded-[3px] border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium transition-colors" onclick="inspectRule('FW-RULE-8834')" title="Inspect Directives" type="button">Inspect</button>
@@ -461,7 +453,7 @@
 </tr>
 <!-- Row 4 -->
 <tr class="hover:bg-surface-container-low/70 transition-colors" data-ip="10.14.102.45/32" data-rule="FW-RULE-8820" data-status="Pending Review" data-type="VLAN">
-<td class="px-3.5 py-2 font-code-table text-code-table font-semibold text-primary">FW-RULE-8820</td>
+<td class="px-3 py-2 font-mono text-[13px] font-semibold text-primary"><span class="nids-id-cell" title="FW-RULE-8820">FW-RULE-8820</span></td>
 <td class="px-3 py-2 font-code-table text-code-table">
 <span class="px-1.5 py-0.5 rounded-[3px] bg-secondary-container text-on-secondary-fixed font-semibold">10.14.102.45/32</span>
 </td>
@@ -474,7 +466,7 @@
 <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface">
 <span class="text-on-secondary-container font-semibold">VLAN ISOLATION</span> -&gt; VLAN 999 (Sandbox)
               </td>
-<td class="px-3 py-2 font-body-sm text-body-sm">
+<td class="px-3 py-2 text-[13px] nids-col-lowprio">
 <span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container font-code-sm text-code-sm text-on-surface-variant">802.1Q Campus Core (SW-C4)</span>
 </td>
 <td class="px-3 py-2 font-code-sm text-code-sm text-error font-medium">
@@ -486,7 +478,7 @@
                   Pending Review
                 </span>
 </td>
-<td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">S. Jenkins (SOC)</td>
+<td class="px-3 py-2 text-[13px] text-on-surface-variant whitespace-nowrap nids-col-lowprio">Analyst 01 (SOC)</td>
 <td class="px-3.5 py-2 text-right">
 <div class="inline-flex items-center gap-1">
 <button class="h-6 px-2 rounded-[3px] border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium transition-colors" onclick="inspectRule('FW-RULE-8820')" title="Inspect Directives" type="button">Inspect</button>
@@ -503,7 +495,7 @@
 <div class="flex items-center gap-3">
 <span>Directives Synced: <strong>4 of 18</strong> loaded</span>
 <span class="text-outline">|</span>
-<span>Buffer: <span class="text-on-surface">eBPF RingMap 64k entries</span></span>
+<span>Buffer: <span class="text-on-surface">Simulated RingMap 64k entries</span></span>
 </div>
 <div class="flex items-center gap-2">
 <span>Target Sync Rate: 100% OK</span>
@@ -517,11 +509,11 @@
 <div class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col">
 <div class="p-4 border-b border-outline-variant flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-primary">play_lesson</span>
+<svg style="width:20px;height:20px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
 <h2 class="font-headline-sm text-headline-sm text-on-surface">Automated Incident Playbooks &amp; Trigger Rules</h2>
 </div>
 <span class="font-label-sm text-label-sm font-semibold px-2 py-0.5 rounded-[3px] bg-secondary-container text-on-secondary-fixed">
-            Active Engine: eBPF-Synth v2.4
+            Active Engine: Simulated-Synth v2.4
           </span>
 </div>
 <div class="p-4 flex flex-col gap-3">
@@ -531,9 +523,9 @@
 <div class="flex flex-col">
 <div class="flex items-center gap-2">
 <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Critical DoS Rapid Suppression</span>
-<span class="px-1.5 py-0.2 rounded-[3px] font-code-sm text-[10px] uppercase font-bold bg-error-container text-error border border-error/20">SEV-1</span>
+<span class="px-1.5 py-0.2 rounded-[3px] font-code-sm text-[13px] uppercase font-bold bg-error-container text-error border border-error/20">SEV-1</span>
 </div>
-<span class="font-code-sm text-code-sm text-on-surface-variant mt-0.5">ID: PB-DOS-XDP-01 • Auto-Execution Enabled</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-0.5">ID: PB-DOS-Simulated-01 • Auto-Execution Enabled</span>
 </div>
 <!-- Switch -->
 <label class="relative inline-flex items-center cursor-pointer select-none">
@@ -544,12 +536,12 @@
 <!-- Trigger Logic Box -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-code-sm font-code-sm">
 <div class="p-2 rounded-[3px] bg-surface-container-lowest border border-outline-variant">
-<span class="text-on-surface-variant uppercase text-[10px] font-bold block mb-0.5">Condition Trigger</span>
+<span class="text-on-surface-variant uppercase text-[13px] font-bold block mb-0.5">Condition Trigger</span>
 <span class="text-on-surface font-medium">Anomaly Score ≥ 0.85 &amp; Confidence &gt; 98%</span>
 </div>
 <div class="p-2 rounded-[3px] bg-surface-container-lowest border border-outline-variant">
-<span class="text-on-surface-variant uppercase text-[10px] font-bold block mb-0.5">Automated Actions</span>
-<span class="text-primary font-medium">eBPF XDP Ingress Drop + Webhook PagerDuty</span>
+<span class="text-on-surface-variant uppercase text-[13px] font-bold block mb-0.5">Automated Actions</span>
+<span class="text-primary font-medium">Simulated Rule Ingress Drop + Webhook PagerDuty</span>
 </div>
 </div>
 <div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant pt-1">
@@ -563,7 +555,7 @@
 <div class="flex flex-col">
 <div class="flex items-center gap-2">
 <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Internal Lateral Movement Isolation</span>
-<span class="px-1.5 py-0.2 rounded-[3px] font-code-sm text-[10px] uppercase font-bold bg-secondary-container text-on-secondary-fixed border border-secondary/20">SEV-2</span>
+<span class="px-1.5 py-0.2 rounded-[3px] font-code-sm text-[13px] uppercase font-bold bg-secondary-container text-on-secondary-fixed border border-secondary/20">SEV-2</span>
 </div>
 <span class="font-code-sm text-code-sm text-on-surface-variant mt-0.5">ID: PB-LAT-VLAN-04 • Semi-Automated (Human Approval)</span>
 </div>
@@ -576,11 +568,11 @@
 <!-- Trigger Logic Box -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-code-sm font-code-sm">
 <div class="p-2 rounded-[3px] bg-surface-container-lowest border border-outline-variant">
-<span class="text-on-surface-variant uppercase text-[10px] font-bold block mb-0.5">Condition Trigger</span>
+<span class="text-on-surface-variant uppercase text-[13px] font-bold block mb-0.5">Condition Trigger</span>
 <span class="text-on-surface font-medium">U2R / SUID escalation from internal CIDR</span>
 </div>
 <div class="p-2 rounded-[3px] bg-surface-container-lowest border border-outline-variant">
-<span class="text-on-surface-variant uppercase text-[10px] font-bold block mb-0.5">Automated Actions</span>
+<span class="text-on-surface-variant uppercase text-[13px] font-bold block mb-0.5">Automated Actions</span>
 <span class="text-on-surface font-medium">Prompt 1-click VLAN Isolation + 10MB PCAP dump</span>
 </div>
 </div>
@@ -595,7 +587,7 @@
 <div class="flex flex-col">
 <div class="flex items-center gap-2">
 <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">External Reconnaissance Throttling</span>
-<span class="px-1.5 py-0.2 rounded-[3px] font-code-sm text-[10px] uppercase font-bold bg-surface-container-high text-primary border border-outline-variant">SEV-3</span>
+<span class="px-1.5 py-0.2 rounded-[3px] font-code-sm text-[13px] uppercase font-bold bg-surface-container-high text-primary border border-outline-variant">SEV-3</span>
 </div>
 <span class="font-code-sm text-code-sm text-on-surface-variant mt-0.5">ID: PB-RECON-QOS-02 • Fully Automated</span>
 </div>
@@ -608,11 +600,11 @@
 <!-- Trigger Logic Box -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-code-sm font-code-sm">
 <div class="p-2 rounded-[3px] bg-surface-container-lowest border border-outline-variant">
-<span class="text-on-surface-variant uppercase text-[10px] font-bold block mb-0.5">Condition Trigger</span>
+<span class="text-on-surface-variant uppercase text-[13px] font-bold block mb-0.5">Condition Trigger</span>
 <span class="text-on-surface font-medium">Probe scan &gt; 500 ports/min on WAN gateway</span>
 </div>
 <div class="p-2 rounded-[3px] bg-surface-container-lowest border border-outline-variant">
-<span class="text-on-surface-variant uppercase text-[10px] font-bold block mb-0.5">Automated Actions</span>
+<span class="text-on-surface-variant uppercase text-[13px] font-bold block mb-0.5">Automated Actions</span>
 <span class="text-on-surface font-medium">Dynamic Token Bucket Rate-Limit (10 pkt/s)</span>
 </div>
 </div>
@@ -627,7 +619,7 @@
 <div class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col">
 <div class="p-4 border-b border-outline-variant flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-tertiary">alt_route</span>
+<svg style="width:20px;height:20px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
 <h2 class="font-headline-sm text-headline-sm text-on-surface">Remediation Audit &amp; Dispatch</h2>
 </div>
 <span class="inline-flex items-center gap-1 font-code-sm text-code-sm text-primary font-medium">
@@ -640,7 +632,7 @@
 <div class="grid grid-cols-1 gap-2.5">
 <div class="flex items-center justify-between p-2.5 rounded-[4px] border border-outline-variant bg-surface-container-low font-body-sm text-body-sm">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-primary">cloud_sync</span>
+<svg style="width:18px;height:18px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
 <div class="flex flex-col">
 <span class="font-semibold text-on-surface leading-tight">ServiceNow ITSM Connector</span>
 <span class="font-code-sm text-code-sm text-on-surface-variant">Last incident: <span class="text-on-surface font-medium">INC0049281</span> (Synced)</span>
@@ -650,7 +642,7 @@
 </div>
 <div class="flex items-center justify-between p-2.5 rounded-[4px] border border-outline-variant bg-surface-container-low font-body-sm text-body-sm">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-tertiary">task_alt</span>
+<svg style="width:18px;height:18px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
 <div class="flex flex-col">
 <span class="font-semibold text-on-surface leading-tight">Jira SOC Operations Queue</span>
 <span class="font-code-sm text-code-sm text-on-surface-variant">Ticket: <span class="text-on-surface font-medium">SEC-1042</span> (In Progress)</span>
@@ -660,7 +652,7 @@
 </div>
 <div class="flex items-center justify-between p-2.5 rounded-[4px] border border-outline-variant bg-surface-container-low font-body-sm text-body-sm">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-on-surface-variant">output</span>
+<svg style="width:18px;height:18px" class="nids-icon text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
 <div class="flex flex-col">
 <span class="font-semibold text-on-surface leading-tight">Syslog CEF &amp; SIEM Forwarder</span>
 <span class="font-code-sm text-code-sm text-on-surface-variant">Target: <span class="text-on-surface font-medium">10.0.8.20:514 (TLS)</span></span>
@@ -680,7 +672,7 @@
 <span class="font-code-table text-code-table font-semibold text-on-surface">Rule Injected: FW-RULE-8841</span>
 <span class="font-code-sm text-code-sm text-on-surface-variant">14:22:04 UTC</span>
 </div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">eBPF XDP hook attached on interface eth0. Drop verified.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Simulated Rule hook attached on interface eth0. Drop verified.</span>
 <span class="font-code-sm text-code-sm text-tertiary">SHA256: 7f8a92b...e41c • Rollback timer: 3h 42m</span>
 </div>
 <!-- Item 2 -->
@@ -690,7 +682,7 @@
 <span class="font-code-table text-code-table font-semibold text-on-surface">VLAN Re-Assignment Flagged</span>
 <span class="font-code-sm text-code-sm text-on-surface-variant">14:15:30 UTC</span>
 </div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Analyst S. Jenkins authorized isolation for 10.14.102.45.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Analyst 01 authorized isolation for 10.14.102.45.</span>
 <span class="font-code-sm text-code-sm text-tertiary">Port: Gi1/0/22 • VLAN moved from 104 to 999</span>
 </div>
 <!-- Item 3 -->
@@ -714,8 +706,8 @@
 <div class="bg-[#0A1626] border border-[#17335A] rounded-xl overflow-hidden shadow-sm">
 <div class="px-4 py-2.5 bg-[#0D1F35] border-b border-[#17335A] flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[#38BDF8] text-[18px]">terminal</span>
-<span class="font-code-md text-code-md text-white font-medium">Diagnostic Inspection: Rule Payload &amp; eBPF Bytecode Map</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+<span class="font-code-md text-code-md text-white font-medium">Diagnostic Inspection: Rule Payload &amp; Simulated Bytecode Map</span>
 <span class="font-code-sm text-code-sm px-1.5 py-0.2 rounded-[2px] bg-[#1E3A5F] text-[#93C5FD]">Target: FW-RULE-8841</span>
 </div>
 <div class="flex items-center gap-3 font-code-sm text-code-sm text-[#94A3B8]">
@@ -760,11 +752,11 @@
 <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl border border-outline-variant shadow-lg flex flex-col overflow-hidden">
 <div class="px-5 py-4 bg-error-container border-b border-error/20 flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-error text-[22px]">warning</span>
+<svg style="width:22px;height:22px" class="nids-icon text-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
 <h3 class="font-headline-sm text-headline-sm font-semibold text-error">Execute Emergency Quarantine</h3>
 </div>
 <button class="close-emergency-modal text-error hover:text-on-error-container" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 </div>
 <div class="p-5 flex flex-col gap-4 font-body-md text-body-md text-on-surface">
@@ -773,20 +765,20 @@
         </p>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">Target CIDR / Host IP</label>
-<input class="h-8 px-2.5 font-code-sm text-code-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-error focus:ring-1 focus:ring-error" id="quarantine-target" placeholder="e.g. 198.51.100.0/24 or 10.14.0.0/16" type="text"/>
+<input class="nids-input px-2.5 font-code-sm text-code-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-error focus:ring-1 focus:ring-error" id="quarantine-target" placeholder="e.g. 198.51.100.0/24 or 10.14.0.0/16" type="text"/>
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">Enforcement Vector</label>
-<select class="h-8 px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-error">
-<option>eBPF XDP DROP (Border Gateway)</option>
-<option>BGP Flowspec Null-Route</option>
+<select class="nids-select px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-error">
+<option>Simulated Rule DROP (Border Gateway)</option>
+<option>Simulated Rate-Limit Rule</option>
 <option>802.1Q Host VLAN 999 Sandbox</option>
 </select>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">Duration (TTL)</label>
-<select class="h-8 px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-error">
+<select class="nids-select px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-error">
 <option>1 Hour (Auto-Rollback)</option>
 <option>4 Hours</option>
 <option>24 Hours</option>
@@ -804,7 +796,7 @@
 <div class="px-5 py-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-end gap-2">
 <button class="close-emergency-modal h-8 px-3 rounded-[4px] border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-medium transition-colors" type="button">Cancel</button>
 <button class="h-8 px-4 rounded-[4px] bg-error hover:bg-error/90 text-on-error font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5 shadow-sm" id="confirm-quarantine-btn" type="button">
-<span class="material-symbols-outlined text-[16px]">bolt</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
 <span>Apply Immediate Quarantine</span>
 </button>
 </div>
@@ -815,41 +807,41 @@
 <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl border border-outline-variant shadow-lg flex flex-col overflow-hidden">
 <div class="px-5 py-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[20px]">add_moderator</span>
+<svg style="width:20px;height:20px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
 <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Synthesize Custom Mitigation Rule</h3>
 </div>
 <button class="close-rule-modal text-on-surface-variant hover:text-on-surface" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 </div>
 <div class="p-5 flex flex-col gap-4 font-body-md text-body-md text-on-surface">
 <div class="grid grid-cols-2 gap-3">
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">Source / Target IP</label>
-<input class="h-8 px-2.5 font-code-sm text-code-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="new-rule-ip" placeholder="198.51.100.0/24" type="text"/>
+<input class="nids-input px-2.5 font-code-sm text-code-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="new-rule-ip" placeholder="198.51.100.0/24" type="text"/>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">Target Port / Proto</label>
-<input class="h-8 px-2.5 font-code-sm text-code-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="new-rule-port" placeholder="TCP: 80, 443" type="text"/>
+<input class="nids-input px-2.5 font-code-sm text-code-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="new-rule-port" placeholder="TCP: 80, 443" type="text"/>
 </div>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">Threat Vector Description</label>
-<input class="h-8 px-2.5 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="new-rule-vector" placeholder="e.g. Distributed Slowloris Connection Pool" type="text"/>
+<input class="nids-input px-2.5 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="new-rule-vector" placeholder="e.g. Distributed Slowloris Connection Pool" type="text"/>
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">Enforcement Policy</label>
-<select class="h-8 px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container" id="new-rule-engine">
-<option value="eBPF">eBPF XDP DROP (Kernel Ring)</option>
+<select class="nids-select px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container" id="new-rule-engine">
+<option value="Simulated">Simulated Rule DROP (Kernel Ring)</option>
 <option value="iptables">iptables Mangle Rate-Limit</option>
-<option value="BGP">BGP Null-Route (Border)</option>
+<option value="BGP">Simulated Rate-Limit</option>
 <option value="VLAN">VLAN Quarantine (Core Switch)</option>
 </select>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant">TTL Duration</label>
-<select class="h-8 px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container" id="new-rule-ttl">
+<select class="nids-select px-2 font-body-sm text-body-sm rounded-[4px] border border-outline-variant focus:outline-none focus:border-primary-container" id="new-rule-ttl">
 <option value="2h">2 Hours</option>
 <option value="6h">6 Hours</option>
 <option value="24h">24 Hours</option>
@@ -874,7 +866,7 @@
 <div class="px-5 py-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-end gap-2">
 <button class="close-rule-modal h-8 px-3 rounded-[4px] border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-medium transition-colors" type="button">Cancel</button>
 <button class="h-8 px-4 rounded-[4px] bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5 shadow-sm" id="confirm-create-rule-btn" type="button">
-<span class="material-symbols-outlined text-[16px]">add</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 <span>Deploy Directives</span>
 </button>
 </div>
@@ -887,7 +879,10 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
+    <script src="../js/config.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/auth.js"></script>
     <script src="../js/components.js"></script>
     <script src="../js/charts.js"></script>
     <script src="../js/main.js"></script>
