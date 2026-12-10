@@ -1,0 +1,171 @@
+{
+  "incidents": [
+    {
+      "id": "INC-208",
+      "title": "SYN Flood Targeting HTTP Gateway",
+      "alertId": "ALT-1200",
+      "attackType": "DoS",
+      "severity": "High",
+      "status": "Containment",
+      "assignee": "Analyst 01",
+      "srcIp": "192.168.14.82",
+      "dstIp": "10.0.1.5",
+      "createdAt": "2026-11-27T11:39:00Z",
+      "timeline": [
+        {
+          "time": "11:38:22",
+          "actor": "Ensemble Model",
+          "note": "Flagged SYN flood (97% confidence)"
+        },
+        {
+          "time": "11:39:05",
+          "actor": "Analyst 01",
+          "note": "Moved to Containment; rate-limit rule queued"
+        }
+      ]
+    },
+    {
+      "id": "INC-207",
+      "title": "ICMP Sweep Across Campus Subnet",
+      "alertId": "ALT-1197",
+      "attackType": "Probe",
+      "severity": "Low",
+      "status": "Triage",
+      "assignee": "Analyst 02",
+      "srcIp": "172.16.4.205",
+      "dstIp": "10.0.1.1",
+      "createdAt": "2026-11-27T11:33:00Z",
+      "timeline": [
+        {
+          "time": "11:32:14",
+          "actor": "LSTM Model",
+          "note": "Detected port/host probe"
+        },
+        {
+          "time": "11:33:10",
+          "actor": "Analyst 02",
+          "note": "Confirmed attack; verifying host ownership"
+        }
+      ]
+    },
+    {
+      "id": "INC-206",
+      "title": "Telnet Credential Stuffing Attempt",
+      "alertId": "ALT-1195",
+      "attackType": "R2L",
+      "severity": "Medium",
+      "status": "Active",
+      "assignee": "Analyst 03",
+      "srcIp": "10.42.8.119",
+      "dstIp": "10.0.1.12",
+      "createdAt": "2026-11-27T10:45:00Z",
+      "timeline": [
+        {
+          "time": "10:44:10",
+          "actor": "XGBoost Model",
+          "note": "4 failed telnet logins detected"
+        }
+      ]
+    },
+    {
+      "id": "INC-205",
+      "title": "Privilege Escalation on Lab Host",
+      "alertId": "ALT-1190",
+      "attackType": "U2R",
+      "severity": "High",
+      "status": "Containment",
+      "assignee": "Administrator",
+      "srcIp": "172.16.8.44",
+      "dstIp": "10.0.2.15",
+      "createdAt": "2026-11-27T09:20:00Z",
+      "timeline": [
+        {
+          "time": "09:19:00",
+          "actor": "Ensemble Model",
+          "note": "Root shell attempt flagged"
+        },
+        {
+          "time": "09:21:15",
+          "actor": "Administrator",
+          "note": "Host isolated on VLAN 40"
+        }
+      ]
+    },
+    {
+      "id": "INC-204",
+      "title": "UDP Flood on DNS Resolver",
+      "alertId": "ALT-1182",
+      "attackType": "DoS",
+      "severity": "High",
+      "status": "Resolved",
+      "assignee": "Analyst 01",
+      "srcIp": "192.168.55.12",
+      "dstIp": "10.0.1.2",
+      "createdAt": "2026-11-26T22:10:00Z",
+      "timeline": [
+        {
+          "time": "22:10:00",
+          "actor": "Analyst 01",
+          "note": "Mitigation rule RULE-10 applied and verified"
+        }
+      ]
+    },
+    {
+      "id": "INC-203",
+      "title": "Sequential Port Scan on DC Spine",
+      "alertId": "ALT-1174",
+      "attackType": "Probe",
+      "severity": "Medium",
+      "status": "Resolved",
+      "assignee": "Analyst 04",
+      "srcIp": "10.18.9.77",
+      "dstIp": "10.0.3.8",
+      "createdAt": "2026-11-26T18:05:00Z",
+      "timeline": [
+        {
+          "time": "18:05:00",
+          "actor": "Analyst 04",
+          "note": "Source confirmed as authorised vulnerability scanner"
+        }
+      ]
+    },
+    {
+      "id": "INC-202",
+      "title": "Unauthorized FTP Exfiltration Pattern",
+      "alertId": "ALT-1160",
+      "attackType": "R2L",
+      "severity": "Medium",
+      "status": "Triage",
+      "assignee": "Analyst 02",
+      "srcIp": "192.168.22.91",
+      "dstIp": "10.0.1.19",
+      "createdAt": "2026-11-26T14:30:00Z",
+      "timeline": [
+        {
+          "time": "14:30:00",
+          "actor": "Random Forest",
+          "note": "Anomalous outbound ftp_data transfer"
+        }
+      ]
+    },
+    {
+      "id": "INC-201",
+      "title": "HTTP Slowloris Connection Exhaustion",
+      "alertId": "ALT-1151",
+      "attackType": "DoS",
+      "severity": "High",
+      "status": "Resolved",
+      "assignee": "Administrator",
+      "srcIp": "172.16.19.33",
+      "dstIp": "10.0.1.5",
+      "createdAt": "2026-11-25T20:12:00Z",
+      "timeline": [
+        {
+          "time": "20:12:00",
+          "actor": "Administrator",
+          "note": "Connection timeout tightened; source blocked"
+        }
+      ]
+    }
+  ]
+}

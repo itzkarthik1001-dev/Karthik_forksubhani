@@ -1,0 +1,15 @@
+{
+  "pipeline": "live_candidate",
+  "features": [
+    "protocol_type",
+    "land"
+  ],
+  "training_source": "C:\\Users\\itzka\\Downloads\\KDDTrain+.txt",
+  "final_test_source": "C:\\Users\\itzka\\Downloads\\KDDTest+.txt\\KDDTest+.txt",
+  "test_used_in_fit_or_selection": false,
+  "test_used_only_for_final_evaluation": true,
+  "zero_filling": false,
+  "active_detector_changed": false,
+  "new_artifacts": "C:\\Users\\itzka\\Downloads\\Karthik_forksubhani\\backend\\ml\\live_candidate\\artifacts",
+  "new_results": "C:\\Users\\itzka\\Downloads\\Karthik_forksubhani\\backend\\ml\\live_candidate\\results"
+}

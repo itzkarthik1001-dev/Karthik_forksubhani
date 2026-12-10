@@ -1,41 +1,44 @@
 /**
  * System Settings page interactions.
- * Exposes view-state switcher, notice dismissal, slider sync, and defaults reset.
+ * Wires NidsAuth admin guard, NidsApi.getSettings / saveSettings, notice dismissal, slider sync, and defaults reset.
  */
-window.setViewState = function (state) {
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.NidsAuth && !window.NidsAuth.requireAdmin()) return;
+
+  (window.NidsApi ? window.NidsApi.getSettings() : Promise.resolve(null)).then((s) => {
+    const medInput = document.getElementById('input-thresh-med');
+    if (medInput && s && s.mediumThreshold != null) {
+      medInput.value = String(s.mediumThreshold);
+    }
+    if (s && s.replaySpeed != null) {
+      window.setSlider(s.replaySpeed);
+    }
+  });
+});
+
+window.saveSettings = function () {
   const noticeSaved = document.getElementById('notice-saved');
   const noticeWarning = document.getElementById('notice-warning');
-  const btnDefault = document.getElementById('btn-state-default');
-  const btnSaved = document.getElementById('btn-state-saved');
-  const btnWarning = document.getElementById('btn-state-warning');
   const medInput = document.getElementById('input-thresh-med');
+  const slider = document.getElementById('speed-slider');
 
-  if (!noticeSaved || !noticeWarning || !btnDefault || !btnSaved || !btnWarning || !medInput) return;
-
-  [btnDefault, btnSaved, btnWarning].forEach((b) => {
-    b.className =
-      'px-2.5 py-1 text-label-sm font-medium rounded-[3px] text-[#475467] hover:text-[#101828] transition-all';
-  });
-
-  if (state === 'saved') {
-    noticeSaved.classList.remove('hidden');
-    noticeWarning.classList.add('hidden');
-    btnSaved.className =
-      'px-2.5 py-1 text-label-sm font-medium rounded-[3px] bg-white text-[#027A48] shadow-sm transition-all';
-    medInput.value = '0.45';
-  } else if (state === 'warning') {
-    noticeWarning.classList.remove('hidden');
-    noticeSaved.classList.add('hidden');
-    btnWarning.className =
-      'px-2.5 py-1 text-label-sm font-medium rounded-[3px] bg-white text-[#B42318] shadow-sm transition-all';
-    medInput.value = '0.82';
-  } else {
-    noticeSaved.classList.add('hidden');
-    noticeWarning.classList.add('hidden');
-    btnDefault.className =
-      'px-2.5 py-1 text-label-sm font-medium rounded-[3px] bg-white text-[#101828] shadow-sm transition-all';
-    medInput.value = '0.45';
+  const medVal = medInput ? parseFloat(medInput.value) : 0.45;
+  if (isNaN(medVal) || medVal < 0.1 || medVal > 0.75) {
+    if (noticeWarning) noticeWarning.classList.remove('hidden');
+    if (noticeSaved) noticeSaved.classList.add('hidden');
+    return;
   }
+
+  const payload = {
+    mediumThreshold: medVal,
+    replaySpeed: slider ? Number(slider.value) : 20,
+  };
+
+  (window.NidsApi ? window.NidsApi.saveSettings(payload) : Promise.resolve()).then(() => {
+    if (noticeSaved) noticeSaved.classList.remove('hidden');
+    if (noticeWarning) noticeWarning.classList.add('hidden');
+    if (window.NidsUI) window.NidsUI.showToast('Settings saved.');
+  });
 };
 
 window.dismissNotice = function (id) {
@@ -54,5 +57,9 @@ window.setSlider = function (val) {
 
 window.resetDefaults = function () {
   window.setSlider(20);
-  window.setViewState('default');
+  const medInput = document.getElementById('input-thresh-med');
+  if (medInput) medInput.value = '0.45';
+  window.dismissNotice('notice-saved');
+  window.dismissNotice('notice-warning');
+  if (window.NidsUI) window.NidsUI.showToast('Settings reset to defaults.');
 };

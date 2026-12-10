@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About the project — NIDS Platform</title>
+  <meta name="description" content="About the NIDS final-year project team and mission at Dr.ACS College of Engineering." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/nids-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <div id="spatial-stage" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <a href="index.html" class="brand-mark">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </span>
+      <span>NIDS <span style="font-weight: 500; color: var(--ink-muted);">Platform</span></span>
+    </a>
+
+    <nav aria-label="Primary site navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="walkthrough.html">Project walkthrough</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <a href="index.html#signin" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">Sign In</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html" aria-current="page">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="walkthrough.html">Project walkthrough</a>
+    <a href="index.html#signin" style="color: var(--accent);">Sign In</a>
+  </nav>
+
+  <main class="content-shell">
+    <header class="page-header">
+      <div class="page-kicker">Project Team &amp; Institution</div>
+      <h1>About the project</h1>
+      <p class="page-subtitle">Network Intrusion Detection and Traffic Analysis</p>
+    </header>
+
+    <section class="content-card">
+      <h2>Project summary</h2>
+      <p>
+        Network Intrusion Detection and Traffic Analysis is a final-year project at Dr.ACS College of Engineering, Bengaluru, in the Department of Cybersecurity and Artificial Intelligence.
+      </p>
+      <p>
+        The project builds an intelligent NIDS that captures network traffic, detects and classifies intrusions, and explains each alert in a dashboard.
+      </p>
+    </section>
+
+    <section class="content-card" id="team">
+      <h2>Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-name">Naveen M</div>
+          <div class="team-usn">1AH24CY023</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Md Mubashir Ahmed</div>
+          <div class="team-usn">1AH24CY021</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Karthik B</div>
+          <div class="team-usn">1AH24CY017</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Mohammed Subhani</div>
+          <div class="team-usn">1AH25CY403</div>
+        </div>
+      </div>
+      <p style="margin-top: 16px;"><strong>Guidance:</strong> Under the guidance of Dr. Nazneen Taj.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>Mission</h2>
+      <p>Make network intrusion detection accurate, explainable, and easy for analysts to act on.</p>
+    </section>
+
+    <section class="content-card" id="project-contact">
+      <h2>Contact</h2>
+      <ul class="content-list">
+        <li><strong>Project email:</strong> <span class="mono">[project email]</span></li>
+        <li><strong>College contact:</strong> <span class="mono">[college contact]</span></li>
+      </ul>
+    </section>
+
+    <div class="overview-band">
+      <div>
+        <div class="overview-band-kicker">PROJECT OVERVIEW</div>
+        <h3>Explainable intrusion detection for modern networks.</h3>
+        <p>Machine learning and deep learning models classify Normal, DoS, Probe, R2L, and U2R traffic, and SHAP and DeepLIFT explain every alert.</p>
+      </div>
+      <a href="walkthrough.html" class="btn btn-white">Project walkthrough</a>
+    </div>
+
+    <footer class="site-footer-grid-wrap">
+      <div class="site-footer-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom: 10px;">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span>NIDS</span>
+          </div>
+          <p style="font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5;">
+            Network intrusion detection and traffic analysis for modern networks.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PLATFORM</div>
+          <ul class="footer-col-list">
+            <li><a href="index.html#scene-01">Overview</a></li>
+            <li><a href="index.html#scene-02">Capabilities</a></li>
+            <li><a href="index.html#scene-06">Architecture</a></li>
+            <li><a href="index.html#scene-05">Detection Models</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PROJECT</div>
+          <ul class="footer-col-list">
+            <li><a href="walkthrough.html#problem-statement">Problem Statement</a></li>
+            <li><a href="walkthrough.html#objectives">Objectives</a></li>
+            <li><a href="walkthrough.html#implementation-plan">Implementation Plan</a></li>
+            <li><a href="walkthrough.html#future-enhancements">Future Enhancements</a></li>
+          </ul>
+        </div>
+
+        <div id="contact">
+          <div class="footer-col-title">ORGANISATION</div>
+          <ul class="footer-col-list">
+            <li>Dr.ACS College of Engineering</li>
+            <li>Department of Cybersecurity and Artificial Intelligence</li>
+            <li>Bengaluru, Karnataka</li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/pages/background.js"></script>
+</body>
+</html>

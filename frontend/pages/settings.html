@@ -4,24 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NIDS - System Settings</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
+      <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
+    <script src="../js/config.js"></script>
   </head>
   <body class="bg-[#F4F6F8] font-sans text-[13px] text-[#101828] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]" data-page="settings">
     <div id="nids-sidebar-backdrop" class="nids-sidebar-backdrop" aria-hidden="true"></div>
@@ -35,7 +26,7 @@
           </div>
           <div class="flex flex-col leading-tight">
             <span class="text-[14px] font-semibold text-white tracking-wide">NIDS</span>
-            <span class="text-[11px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
+            <span class="text-[13px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
           </div>
         </div>
 
@@ -43,68 +34,68 @@
                     <nav class="flex flex-col gap-1" aria-label="Primary Navigation">
             <a class="nids-nav-item" data-nav-page="overview" href="overview.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">grid_view</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 <span>Overview</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="alerts" href="alerts.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">warning</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                 <span>Alerts</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded-[3px] text-[11px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none">14</span>
+              <span class="px-1.5 py-0.5 rounded-[3px] text-[13px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none" id="sidebar-alerts-count" aria-live="polite">0</span>
             </a>
             <a class="nids-nav-item" data-nav-page="incident-response" href="incident-response.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">emergency_home</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 10h-3v8H5v-8H2L12 2z"/><path d="M12 10v4m0 2h.01"/></svg>
                 <span>Incident Response</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="analyse-file" href="analyse-file.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">upload_file</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
                 <span>Analyse File</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="models" href="models.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">memory</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
                 <span>Models</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="sensor-fleet" href="sensor-fleet.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">sensors</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>
                 <span>Sensor Fleet</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="reports" href="reports.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">assessment</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>Reports &amp; Compliance</span>
               </div>
             </a>
 
             <div class="my-2 border-t border-[#1E3A5F]"></div>
-            <div class="px-3 pb-1 pt-1">
-              <span class="text-[11px] font-medium tracking-[0.05em] uppercase text-[#64748B]">ADMINISTRATION</span>
+            <div class="px-3 pb-1 pt-1" data-admin-section>
+              <span class="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#94A3B8]">Administration</span>
             </div>
 
             <a class="nids-nav-item" data-nav-page="admin" href="admin.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">group</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
                 <span>Users &amp; Audit</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="settings" href="settings.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
                 <span>Settings</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="profile" href="profile.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 <span>Profile &amp; Security</span>
               </div>
             </a>
@@ -116,19 +107,19 @@
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2">
             <div class="w-8 h-8 rounded-full bg-[#1E3A5F] border border-[#2C4A73] flex items-center justify-center text-white shrink-0">
-              <span class="material-symbols-outlined text-[18px]">person</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="flex flex-col">
-              <span class="text-[13px] text-white font-medium leading-none">Sarah Jenkins</span>
+              <span class="text-[13px] text-white font-medium leading-none truncate" id="sidebar-user-name">—</span>
               <div class="mt-1">
-                <span class="inline-block px-1.5 py-0.5 rounded-[3px] text-[11px] text-[#C9D3E0] bg-[#1E3A5F] border border-[#2C4A73] leading-none">Analyst</span>
+                <span class="nids-badge-analyst text-[11px]" id="sidebar-user-role">—</span>
               </div>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between pt-1">
-          <span class="font-mono text-[11px] text-[#64748B]">App Engine</span>
-          <span class="font-mono text-[11px] text-[#64748B]">v1.0</span>
+          <span class="text-[12px] text-[#94A3B8]">App Engine</span>
+          <span class="text-[12px] text-[#94A3B8]">v1.0</span>
         </div>
       </div>
     </aside>
@@ -138,12 +129,12 @@
       <header class="nids-topbar">
         <div class="flex items-center gap-3">
           <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" class="nids-mobile-menu-btn w-8 h-8 items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7]">
-            <span class="material-symbols-outlined text-[20px]">menu</span>
+            <svg style="width:20px;height:20px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <h1 class="text-[16px] font-semibold text-[#101828] tracking-tight">System Settings</h1>
           <span class="text-[#D9DEE5] nids-topbar-gateway">|</span>
-          <div class="nids-topbar-gateway flex items-center gap-2 font-mono text-[12px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
-            <span class="material-symbols-outlined text-[15px] text-[#475467]">router</span>
+          <div class="nids-topbar-gateway flex items-center gap-2 text-[13px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
+            <svg style="width:15px;height:15px" class="nids-icon text-[#475467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="12" y1="6" x2="12" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg>
             <span class="font-medium text-[#101828]">Campus Border Gateway</span>
             <span class="text-[#98A2B3]">(eth0)</span>
           </div>
@@ -152,27 +143,28 @@
         <div class="flex items-center gap-4">
           <div class="nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48]">
             <span class="w-2 h-2 rounded-full bg-[#027A48]"></span>
-            <span class="text-[11px] font-semibold">Monitoring: Active</span>
+            <span class="text-[13px] font-semibold">Monitoring: Active</span>
           </div>
           <div class="relative">
             <button type="button" data-notifications-btn aria-label="Notifications" class="w-8 h-8 flex items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors">
-              <span class="material-symbols-outlined text-[18px]">notifications</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
             </button>
-            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[10px] font-semibold leading-none">3</span>
+            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[12px] font-semibold leading-none" id="topbar-notif-count">0</span>
           </div>
           <div class="h-5 w-px bg-[#D9DEE5] nids-topbar-user-info"></div>
           <div class="flex items-center gap-3">
             <div class="nids-topbar-user-info flex flex-col text-right">
-              <span class="text-[13px] text-[#101828] font-medium leading-none">Sarah Jenkins</span>
-              <span class="text-[11px] text-[#64748B] leading-none mt-1">Analyst</span>
+              <span class="text-[13px] text-[#101828] font-medium leading-none" id="topbar-user-name">—</span>
+              <span class="text-[13px] text-[#64748B] leading-none mt-1"><span id="topbar-user-role">—</span></span>
             </div>
-            <button type="button" data-logout-btn class="text-[12px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
-              <span class="material-symbols-outlined text-[16px]">logout</span>
+            <button type="button" data-logout-btn class="text-[13px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
+              <svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Logout</span>
             </button>
           </div>
         </div>
       </header>
+      <script src="../js/shell.js"></script>
 
 <main class="w-full pt-14 flex-1 bg-[#F4F6F8]"><div class="flex flex-col w-full">
 <!-- Interactive View State Banner -->
@@ -194,47 +186,35 @@
 <div class="flex items-center gap-3">
 <!-- Node Context Badges -->
 <div class="hidden xl:flex items-center gap-2 px-2.5 py-1 bg-white border border-[#D9DEE5] rounded-[4px] font-code-sm text-[#475467]">
-<span class="material-symbols-outlined text-[14px] text-[#027A48]">lan</span>
+<svg style="width:14px;height:14px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>
 <span class="text-[#101828] font-medium">Node:</span> gateway.campus.internal
         </div>
 <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 bg-[#ECFDF3] border border-[#A7F3D0] rounded-[4px] font-label-sm text-[#027A48]">
 <span class="w-1.5 h-1.5 rounded-full bg-[#027A48]"></span>
-<span>Cluster: 3 Nodes Synced</span>
-</div>
-<!-- State Preview Toggle Group -->
-<div class="inline-flex p-0.5 bg-[#EAECF0] rounded-[4px] text-body-sm">
-<button class="px-2.5 py-1 text-label-sm font-medium rounded-[3px] bg-white text-[#101828] shadow-sm transition-all" id="btn-state-default" onclick="setViewState('default')" type="button">
-            Standard View
-          </button>
-<button class="px-2.5 py-1 text-label-sm font-medium rounded-[3px] text-[#475467] hover:text-[#101828] transition-all" id="btn-state-saved" onclick="setViewState('saved')" type="button">
-            Saved State
-          </button>
-<button class="px-2.5 py-1 text-label-sm font-medium rounded-[3px] text-[#475467] hover:text-[#101828] transition-all" id="btn-state-warning" onclick="setViewState('warning')" type="button">
-            Validation Warning
-          </button>
+<span>Prototype mode: Local</span>
 </div>
 </div>
 </div>
 <!-- Feedback Notice: Success (Hidden by default, activated via switcher) -->
 <div class="hidden mb-4 p-3 bg-[#ECFDF3] border border-[#A7F3D0] rounded-[4px] flex items-center justify-between" id="notice-saved">
 <div class="flex items-center gap-2.5 text-[#027A48]">
-<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
 <span class="font-body-md font-medium">Configuration committed successfully.</span>
 <span class="font-code-sm text-[#05603A]">Checksum: <span class="font-mono">sha256:d8a9e7...</span> applied across 3 nodes at 11:45:10 UTC without daemon restart.</span>
 </div>
 <button class="text-[#027A48] hover:text-[#05603A] p-0.5" onclick="dismissNotice('notice-saved')">
-<span class="material-symbols-outlined text-[16px]">close</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 </div>
 <!-- Feedback Notice: Warning (Hidden by default, activated via switcher) -->
 <div class="hidden mb-4 p-3 bg-[#FEF3F2] border border-[#FECDCA] rounded-[4px] flex items-center justify-between" id="notice-warning">
 <div class="flex items-center gap-2.5 text-[#B42318]">
-<span class="material-symbols-outlined text-[18px]">error</span>
+<svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
 <span class="font-body-md font-medium">Validation Error:</span>
 <span class="font-body-sm text-[#912018]">Medium Priority Cutoff threshold (<span class="font-mono font-semibold">0.82</span>) cannot exceed or equal High Priority Cutoff (<span class="font-mono font-semibold">0.75</span>). Ingestion triage rules suspended until resolved.</span>
 </div>
 <button class="text-[#B42318] hover:text-[#912018] p-0.5" onclick="dismissNotice('notice-warning')">
-<span class="material-symbols-outlined text-[16px]">close</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 </div>
 </div>
@@ -249,54 +229,54 @@
 <nav class="p-1.5 flex flex-col gap-0.5 text-body-md">
 <a class="flex items-center justify-between px-3 py-2 rounded-[4px] bg-[#1D4ED8] text-white font-medium transition-colors" href="#section-ingestion">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px]">settings_ethernet</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 8 2 12 6 16"/><polyline points="18 8 22 12 18 16"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
 <span class="text-[13px]">Ingestion &amp; Network</span>
 </div>
-<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#173EAB] text-white text-[10px]">eth0</span>
+<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#173EAB] text-white text-[13px]">eth0</span>
 </a>
 <a class="flex items-center justify-between px-3 py-2 rounded-[4px] text-[#344054] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors" href="#section-detection">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-[#64748B]">tune</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
 <span class="text-[13px]">Detection &amp; Scoring</span>
 </div>
-<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#F2F4F7] text-[#475467] text-[10px]">5 Rules</span>
+<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#F2F4F7] text-[#475467] text-[13px]">5 Rules</span>
 </a>
 <a class="flex items-center justify-between px-3 py-2 rounded-[4px] text-[#344054] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors" href="#section-inference">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-[#64748B]">psychology</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 16v4h6v-4"/><path d="M9 10h6"/></svg>
 <span class="text-[13px]">Model Inference</span>
 </div>
-<span class="font-label-sm px-1.5 py-0.2 rounded bg-[#ECFDF3] text-[#027A48] text-[10px]">RF+XGB</span>
+<span class="font-label-sm px-1.5 py-0.2 rounded bg-[#ECFDF3] text-[#027A48] text-[13px]">RF+XGB</span>
 </a>
 <a class="flex items-center justify-between px-3 py-2 rounded-[4px] text-[#344054] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors" href="#section-storage">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-[#64748B]">database</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
 <span class="text-[13px]">Retention &amp; Storage</span>
 </div>
-<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#F2F4F7] text-[#475467] text-[10px]">30d</span>
+<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#F2F4F7] text-[#475467] text-[13px]">30d</span>
 </a>
 <a class="flex items-center justify-between px-3 py-2 rounded-[4px] text-[#344054] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors" href="#section-integrations">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-[#64748B]">hub</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><line x1="12" y1="6" x2="12" y2="9"/><line x1="15" y1="12" x2="18" y2="12"/><line x1="12" y1="15" x2="12" y2="18"/><line x1="6" y1="12" x2="9" y2="12"/></svg>
 <span class="text-[13px]">SIEM &amp; Notifications</span>
 </div>
-<span class="font-label-sm px-1.5 py-0.2 rounded bg-[#ECFDF3] text-[#027A48] text-[10px]">TLS ON</span>
+<span class="font-label-sm px-1.5 py-0.2 rounded bg-[#ECFDF3] text-[#027A48] text-[13px]">TLS ON</span>
 </a>
 <a class="flex items-center justify-between px-3 py-2 rounded-[4px] text-[#344054] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors" href="#section-api">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-[#64748B]">key</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
 <span class="text-[13px]">API &amp; Access Tokens</span>
 </div>
-<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#F2F4F7] text-[#475467] text-[10px]">v1</span>
+<span class="font-code-sm px-1.5 py-0.2 rounded bg-[#F2F4F7] text-[#475467] text-[13px]">v1</span>
 </a>
 </nav>
 <!-- Submenu System Footnote -->
 <div class="p-3 border-t border-[#EAECF0] bg-[#F8FAFC]">
-<div class="flex items-center justify-between text-[#64748B] font-code-sm text-[11px]">
+<div class="flex items-center justify-between text-[#64748B] font-code-sm text-[13px]">
 <span>Policy Schema</span>
 <span class="font-semibold text-[#101828]">JSON-RFC7159</span>
 </div>
-<div class="flex items-center justify-between text-[#64748B] font-code-sm text-[11px] mt-1">
+<div class="flex items-center justify-between text-[#64748B] font-code-sm text-[13px] mt-1">
 <span>Worker Threads</span>
 <span class="font-semibold text-[#101828]">16 Cores</span>
 </div>
@@ -309,7 +289,7 @@
 <!-- Section Header -->
 <div class="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#EAECF0] flex items-center justify-between">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-[#1D4ED8]">settings_ethernet</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 8 2 12 6 16"/><polyline points="18 8 22 12 18 16"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
 <h2 class="font-headline-sm text-[#101828]">Traffic Ingestion &amp; Network Interfaces</h2>
 </div>
 <span class="font-code-sm text-[#64748B]">INGEST_ENGINE_SUBSYS</span>
@@ -328,7 +308,7 @@
 <span class="font-title-md text-[#101828]">Replay Benchmark Dataset</span>
 <span class="px-1.5 py-0.2 rounded-[3px] bg-[#EFF8FF] border border-[#B2DDFF] text-[#175CD3] font-label-sm font-semibold">Active</span>
 </div>
-<span class="font-body-sm text-[#475467] mt-1">Replaying normalized NSL-KDD / CIC-IDS synthetic flow streams for offline evaluation and benchmark scoring.</span>
+<span class="font-body-sm text-[#475467] mt-1">Replaying normalized NSL-KDD test set flow streams for offline evaluation and benchmark scoring.</span>
 <span class="font-code-sm text-[#64748B] mt-2">Buffer: /var/log/nids/replay_nsl_kdd.pcap</span>
 </div>
 </label>
@@ -337,7 +317,7 @@
 <input class="mt-0.5 text-[#1D4ED8] focus:ring-0 border-[#D9DEE5]" name="traffic_source" type="radio" value="live"/>
 <div class="flex flex-col">
 <div class="flex items-center gap-2">
-<span class="font-title-md text-[#101828]">Live Kernel Sniffing (AF_PACKET / eBPF)</span>
+<span class="font-title-md text-[#101828]">Live Packet Capture (Future Work)</span>
 <span class="px-1.5 py-0.2 rounded-[3px] bg-[#F2F4F7] text-[#475467] font-label-sm">Requires Root</span>
 </div>
 <span class="font-body-sm text-[#475467] mt-1">Real-time socket interception directly binding to the network controller. Hardware promiscuous driver required.</span>
@@ -353,10 +333,10 @@
 <label class="block font-title-md text-[#101828] mb-1" for="iface-select">Target Network Interface</label>
 <span class="font-body-sm text-[#475467] block mb-2">Ingress tap for the campus core backbone connection.</span>
 <div class="relative">
-<select class="w-full h-8 pl-3 pr-8 bg-white border border-[#D9DEE5] rounded-[4px] font-code-sm text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="iface-select">
-<option selected="">eth0 — 10GbE SFP+ Campus Border Ingress (Active, 842.6 Mbps)</option>
-<option>eth1 — 1GbE Internal Subnet Optical Mirror (Standby)</option>
-<option>lo — 127.0.0.1 Loopback Diagnostic Bus</option>
+<select class="nids-select w-full pl-3 pr-8 bg-white border border-[#D9DEE5] rounded-[4px] font-code-sm text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="iface-select">
+<option selected="">eth0 - Local Network Interface (Future Work)</option>
+<option>eth1 - Secondary Interface (Future Work)</option>
+<option>lo - 127.0.0.1 Loopback Interface</option>
 </select>
 </div>
 <!-- Interface Metadata Pill Box -->
@@ -364,7 +344,7 @@
 <span class="text-[#64748B]">MAC: <span class="font-mono text-[#101828]">00:1A:2B:3C:4D:5E</span></span>
 <span class="text-[#64748B]">IP: <span class="font-mono text-[#101828]">10.0.1.1</span></span>
 <span class="text-[#64748B]">MTU: <span class="font-mono text-[#101828]">9000</span></span>
-<span class="px-1.5 py-0.5 rounded-[3px] bg-[#ECFDF3] text-[#027A48] font-semibold text-[10px]">PROMISC</span>
+<span class="px-1.5 py-0.5 rounded-[3px] bg-[#ECFDF3] text-[#027A48] font-semibold text-[13px]">PROMISC</span>
 </div>
 </div>
 <!-- Packet Ring Buffer -->
@@ -377,7 +357,7 @@
 <button class="h-8 bg-[#1D4ED8] text-white border border-[#1D4ED8] rounded-[4px] font-code-sm font-semibold" type="button">256 MB*</button>
 <button class="h-8 border border-[#D9DEE5] rounded-[4px] font-code-sm text-[#475467] hover:bg-[#F2F4F7]" type="button">512 MB</button>
 </div>
-<span class="font-code-sm text-[#64748B] block mt-2 text-[11px]">*256 MB recommended for campus backbone bursts up to 10 Gbps peak.</span>
+<span class="font-code-sm text-[#64748B] block mt-2 text-[13px]">*256 MB recommended for campus backbone bursts up to 10 Gbps peak.</span>
 </div>
 </div>
 <div class="h-px bg-[#EAECF0]"></div>
@@ -433,7 +413,7 @@
 <!-- Section Header -->
 <div class="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#EAECF0] flex items-center justify-between">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-[#1D4ED8]">tune</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
 <h2 class="font-headline-sm text-[#101828]">Detection Engine &amp; Alert Scoring Matrix</h2>
 </div>
 <span class="font-code-sm text-[#64748B]">SCORING_MATRIX_V2</span>
@@ -451,9 +431,9 @@
 <!-- Visual Gradient Range Bar -->
 <div class="mt-4 mb-2">
 <div class="h-4 w-full bg-[#EAECF0] rounded-[3px] flex overflow-hidden">
-<div class="bg-[#A6F4C5] flex items-center justify-center font-code-sm text-[10px] text-[#027A48] font-bold" style="width: 45%">LOW [0.00 - 0.44]</div>
-<div class="bg-[#FEDF89] flex items-center justify-center font-code-sm text-[10px] text-[#B54708] font-bold" style="width: 30%">MED [0.45 - 0.74]</div>
-<div class="bg-[#FECDCA] flex items-center justify-center font-code-sm text-[10px] text-[#B42318] font-bold" style="width: 25%">HIGH [&gt;= 0.75]</div>
+<div class="bg-[#A6F4C5] flex items-center justify-center font-code-sm text-[13px] text-[#027A48] font-bold" style="width: 45%">LOW [0.00 - 0.44]</div>
+<div class="bg-[#FEDF89] flex items-center justify-center font-code-sm text-[13px] text-[#B54708] font-bold" style="width: 30%">MED [0.45 - 0.74]</div>
+<div class="bg-[#FECDCA] flex items-center justify-center font-code-sm text-[13px] text-[#B42318] font-bold" style="width: 25%">HIGH [&gt;= 0.75]</div>
 </div>
 </div>
 <!-- Threshold Inputs Row -->
@@ -467,7 +447,7 @@
 <span class="font-label-sm font-semibold text-[#B42318]">Immediate Escalation</span>
 </div>
 <div class="mt-2 flex items-center gap-3">
-<input class="w-24 h-8 px-2 bg-white border border-[#FECDCA] rounded-[4px] font-code-table text-[#101828] text-right font-semibold focus:outline-none focus:border-[#B42318]" id="input-thresh-high" type="text" value="0.75"/>
+<input class="nids-input w-24 px-2 bg-white border border-[#FECDCA] rounded-[4px] font-code-table text-[#101828] text-right font-semibold focus:outline-none focus:border-[#B42318]" id="input-thresh-high" type="text" value="0.75"/>
 <span class="font-body-sm text-[#475467]">Triggers active pager &amp; SIEM red-alert dispatch.</span>
 </div>
 </div>
@@ -480,7 +460,7 @@
 <span class="font-label-sm font-semibold text-[#B54708]">Review Queue</span>
 </div>
 <div class="mt-2 flex items-center gap-3">
-<input class="w-24 h-8 px-2 bg-white border border-[#FEDF89] rounded-[4px] font-code-table text-[#101828] text-right font-semibold focus:outline-none focus:border-[#B54708]" id="input-thresh-med" type="text" value="0.45"/>
+<input class="nids-input w-24 px-2 bg-white border border-[#FEDF89] rounded-[4px] font-code-table text-[#101828] text-right font-semibold focus:outline-none focus:border-[#B54708]" id="input-thresh-med" type="text" value="0.45"/>
 <span class="font-body-sm text-[#475467]">Logged to analyst daily verification desk.</span>
 </div>
 </div>
@@ -512,10 +492,10 @@
 <span class="inline-flex px-1.5 py-0.5 rounded-[3px] bg-[#FEF3F2] border border-[#FECDCA] text-[#B42318] font-label-sm font-semibold">CRITICAL</span>
 </td>
 <td class="px-4 text-right">
-<input class="w-16 h-6 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[12px]" type="text" value="1.0"/>
+<input class="nids-input w-16 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[13px]" type="text" value="1.0"/>
 </td>
 <td class="px-4 text-center">
-<span class="material-symbols-outlined text-[16px] text-[#027A48]">lock</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
 </td>
 </tr>
 <tr class="hover:bg-[#F8FAFC] h-9">
@@ -525,10 +505,10 @@
 <span class="inline-flex px-1.5 py-0.5 rounded-[3px] bg-[#FEF3F2] border border-[#FECDCA] text-[#B42318] font-label-sm font-semibold">CRITICAL</span>
 </td>
 <td class="px-4 text-right">
-<input class="w-16 h-6 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[12px]" type="text" value="0.9"/>
+<input class="nids-input w-16 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[13px]" type="text" value="0.9"/>
 </td>
 <td class="px-4 text-center">
-<span class="material-symbols-outlined text-[16px] text-[#027A48]">lock</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
 </td>
 </tr>
 <tr class="hover:bg-[#F8FAFC] h-9">
@@ -538,10 +518,10 @@
 <span class="inline-flex px-1.5 py-0.5 rounded-[3px] bg-[#FFFAEB] border border-[#FEDF89] text-[#B54708] font-label-sm font-semibold">HIGH</span>
 </td>
 <td class="px-4 text-right">
-<input class="w-16 h-6 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[12px]" type="text" value="0.8"/>
+<input class="nids-input w-16 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[13px]" type="text" value="0.8"/>
 </td>
 <td class="px-4 text-center">
-<span class="material-symbols-outlined text-[16px] text-[#027A48]">lock</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
 </td>
 </tr>
 <tr class="hover:bg-[#F8FAFC] h-9">
@@ -551,10 +531,10 @@
 <span class="inline-flex px-1.5 py-0.5 rounded-[3px] bg-[#FFFAEB] border border-[#FEDF89] text-[#B54708] font-label-sm font-semibold">MEDIUM</span>
 </td>
 <td class="px-4 text-right">
-<input class="w-16 h-6 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[12px]" type="text" value="0.5"/>
+<input class="nids-input w-16 px-1.5 bg-white border border-[#D9DEE5] rounded-[3px] font-code-table text-right text-[13px]" type="text" value="0.5"/>
 </td>
 <td class="px-4 text-center">
-<span class="material-symbols-outlined text-[16px] text-[#027A48]">lock</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
 </td>
 </tr>
 <tr class="hover:bg-[#F8FAFC] h-9 bg-[#FAFAFA]">
@@ -564,10 +544,10 @@
 <span class="inline-flex px-1.5 py-0.5 rounded-[3px] bg-[#F2F4F7] text-[#475467] font-label-sm">SUPPRESSED</span>
 </td>
 <td class="px-4 text-right">
-<input class="w-16 h-6 px-1.5 bg-[#F2F4F7] border border-[#EAECF0] rounded-[3px] font-code-table text-right text-[12px] text-[#64748B]" disabled="" type="text" value="0.0"/>
+<input class="nids-input w-16 px-1.5 bg-[#F2F4F7] border border-[#EAECF0] rounded-[3px] font-code-table text-right text-[13px] text-[#64748B]" disabled="" type="text" value="0.0"/>
 </td>
 <td class="px-4 text-center">
-<span class="material-symbols-outlined text-[16px] text-[#98A2B3]">shield</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#98A2B3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 </td>
 </tr>
 </tbody>
@@ -612,10 +592,10 @@
 <!-- Section Header -->
 <div class="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#EAECF0] flex items-center justify-between">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-[#1D4ED8]">psychology</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 16v4h6v-4"/><path d="M9 10h6"/></svg>
 <h2 class="font-headline-sm text-[#101828]">Inference Runtime &amp; Model Engine</h2>
 </div>
-<span class="font-code-sm text-[#64748B]">ONNX_RUNTIME_CUDA12</span>
+<span class="font-code-sm text-[#64748B]">LOCAL_CPU_INFERENCE</span>
 </div>
 <div class="p-5 space-y-5">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -623,14 +603,14 @@
 <div>
 <label class="block font-title-md text-[#101828] mb-1" for="model-select">Active Inference Model</label>
 <span class="font-body-sm text-[#475467] block mb-2">Classifier deployed in the real-time scoring queue.</span>
-<select class="w-full h-8 px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-title-md text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="model-select">
+<select class="nids-select w-full px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-title-md text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="model-select">
 <option selected="">Production Ensemble (Random Forest + XGBoost v2.4)</option>
 <option>Deep Neural Network (1D-CNN + BiLSTM Classifier)</option>
 <option>Decision Tree (Single-Pass Lightweight Tree - Low Latency)</option>
 <option>One-Class SVM (Pure Unsupervised Anomaly Detector)</option>
 </select>
 <!-- Model Digest Specs -->
-<div class="mt-2.5 p-2 bg-[#F8FAFC] border border-[#EAECF0] rounded-[4px] space-y-1 font-code-sm text-[11px] text-[#475467]">
+<div class="mt-2.5 p-2 bg-[#F8FAFC] border border-[#EAECF0] rounded-[4px] space-y-1 font-code-sm text-[13px] text-[#475467]">
 <div class="flex justify-between">
 <span>SHA-256 Digest:</span>
 <span class="font-mono text-[#101828]">8b39c0fa429d7e12...</span>
@@ -661,8 +641,8 @@
 <label class="block font-title-md text-[#101828] mb-1">Runtime Class Rebalancing</label>
 <div class="p-2.5 border border-[#EAECF0] rounded-[4px] bg-[#F8FAFC] flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-[#027A48]">balance</span>
-<span class="font-body-sm text-[#101828]">SMOTE Minor Class Oversampling</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 01-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 01-4 0z"/></svg>
+<span class="font-body-sm text-[#101828]">Class Weight Balancing (Planned)</span>
 </div>
 <span class="inline-flex px-1.5 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48] font-label-sm font-semibold">Active</span>
 </div>
@@ -676,7 +656,7 @@
 <!-- Section Header -->
 <div class="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#EAECF0] flex items-center justify-between">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-[#1D4ED8]">database</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
 <h2 class="font-headline-sm text-[#101828]">Storage, Forensic Retention &amp; Compliance</h2>
 </div>
 <span class="font-code-sm text-[#64748B]">ZFS_PARTITION_RETENTION</span>
@@ -688,7 +668,7 @@
 <label class="block font-title-md text-[#101828] mb-1" for="input-retention-days">Flow Telemetry Retention Period</label>
 <span class="font-body-sm text-[#475467] block mb-2">Duration records reside in hot NVMe search cluster before auto-archiving.</span>
 <div class="flex items-center gap-2">
-<input class="w-24 h-8 px-2.5 bg-white border border-[#D9DEE5] rounded-[4px] font-code-table text-[#101828] text-right focus:outline-none focus:border-[#1D4ED8]" id="input-retention-days" type="number" value="30"/>
+<input class="nids-input w-24 px-2.5 bg-white border border-[#D9DEE5] rounded-[4px] font-code-table text-[#101828] text-right focus:outline-none focus:border-[#1D4ED8]" id="input-retention-days" type="number" value="30"/>
 <span class="font-body-md text-[#475467]">Days (Rotates to Cold S3 Glacier)</span>
 </div>
 <span class="font-code-sm text-[#64748B] block mt-1.5">Estimated disk footprint: ~180 GB / month</span>
@@ -702,21 +682,21 @@
 <span class="font-title-md text-[#101828]">Header Capture (First 64 Bytes)</span>
 <input checked="" class="rounded-[2px] text-[#1D4ED8] focus:ring-0 border-[#D9DEE5]" type="checkbox"/>
 </div>
-<p class="font-body-sm text-[#475467] text-[11px]">
-                  Full application-layer payloads are zero-wiped by default to ensure student and faculty privacy compliance under FERPA and ISO-27001 mandates.
+<p class="font-body-sm text-[#475467] text-[13px]">
+                  Full application-layer payloads are zero-wiped by default to ensure privacy during offline evaluation.
                 </p>
 </div>
 </div>
 </div>
 <div class="p-3 bg-[#F8FAFC] border border-[#EAECF0] rounded-[4px] flex items-center justify-between">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-[#027A48]">verified</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#027A48]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
 <div>
 <span class="font-title-md text-[#101828]">Tamper-Evident Operational Audit Ledger</span>
-<p class="font-body-sm text-[#475467]">All analyst triage notes, rule adjustments, and system updates are committed to an immutable append-only WORM volume.</p>
+<p class="font-body-sm text-[#475467]">All analyst triage notes, rule adjustments, and system updates are committed to an immutable append-only local volume.</p>
 </div>
 </div>
-<span class="font-code-sm text-[#027A48] font-semibold bg-[#ECFDF3] px-2 py-0.5 rounded-[3px] border border-[#A7F3D0]">WORM_ENABLED</span>
+<span class="font-code-sm text-[#027A48] font-semibold bg-[#ECFDF3] px-2 py-0.5 rounded-[3px] border border-[#A7F3D0]">AUDIT_LOGGING_ON</span>
 </div>
 </div>
 </section>
@@ -725,7 +705,7 @@
 <!-- Section Header -->
 <div class="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#EAECF0] flex items-center justify-between">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-[#1D4ED8]">hub</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><line x1="12" y1="6" x2="12" y2="9"/><line x1="15" y1="12" x2="18" y2="12"/><line x1="12" y1="15" x2="12" y2="18"/><line x1="6" y1="12" x2="9" y2="12"/></svg>
 <h2 class="font-headline-sm text-[#101828]">External SIEM &amp; Notification Integrations</h2>
 </div>
 <span class="font-code-sm text-[#64748B]">SYSLOG_DISPATCHER_RFC5424</span>
@@ -740,9 +720,9 @@
               </span>
 </div>
 <div class="flex gap-2">
-<input class="flex-1 h-8 px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-code-table text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="input-syslog" type="text" value="syslog.core-sec.campus.edu:514 (UDP/TLS)"/>
+<input class="nids-input flex-1 px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-code-table text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="input-syslog" type="text" value="syslog.core-sec.campus.edu:514 (UDP/TLS)"/>
 <button class="h-8 px-3 border border-[#D9DEE5] bg-[#F8FAFC] hover:bg-[#F2F4F7] text-[#101828] rounded-[4px] font-label-md flex items-center gap-1.5" type="button">
-<span class="material-symbols-outlined text-[14px]">send</span>
+<svg style="width:14px;height:14px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
 <span>Send Test Event</span>
 </button>
 </div>
@@ -751,13 +731,13 @@
 <!-- Webhook Alert Dispatcher -->
 <div>
 <label class="block font-title-md text-[#101828] mb-1" for="input-webhook">Central SOC Webhook URL</label>
-<input class="w-full h-8 px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-code-sm text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="input-webhook" type="text" value="https://soc.campus.edu/api/v1/alerts/webhook"/>
+<input class="nids-input w-full px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-code-sm text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="input-webhook" type="text" value="https://soc.campus.edu/api/v1/alerts/webhook"/>
 <span class="font-code-sm text-[#64748B] block mt-1">Bearer Secret: <span class="font-mono">sec_live_948f29•••••••••••••</span></span>
 </div>
 <!-- Email Notification Digest -->
 <div>
 <label class="block font-title-md text-[#101828] mb-1" for="input-email-digest">Executive Daily Email Digest</label>
-<input class="w-full h-8 px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-body-md text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="input-email-digest" type="email" value="sec-team@campus.edu"/>
+<input class="nids-input w-full px-3 bg-white border border-[#D9DEE5] rounded-[4px] font-body-md text-[#101828] focus:outline-none focus:border-[#1D4ED8]" id="input-email-digest" type="email" value="sec-team@campus.edu"/>
 <span class="font-body-sm text-[#475467] block mt-1">Dispatched daily at 06:00 UTC with anomaly trends.</span>
 </div>
 </div>
@@ -768,7 +748,7 @@
 <!-- Section Header -->
 <div class="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#EAECF0] flex items-center justify-between">
 <div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-[#1D4ED8]">key</span>
+<svg style="width:18px;height:18px" class="nids-icon text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
 <h2 class="font-headline-sm text-[#101828]">API Keys &amp; Telemetry Feed Ingress Access</h2>
 </div>
 <span class="font-code-sm text-[#64748B]">REST_GATEWAY_V1</span>
@@ -809,7 +789,7 @@
 </div>
 <div class="mt-3 flex justify-end">
 <button class="h-8 px-3 border border-[#D9DEE5] bg-white hover:bg-[#F8FAFC] rounded-[4px] font-label-md text-[#101828] flex items-center gap-1.5" type="button">
-<span class="material-symbols-outlined text-[16px] text-[#475467]">add</span>
+<svg style="width:16px;height:16px" class="nids-icon text-[#475467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 <span>Generate New Ingress Token</span>
 </button>
 </div>
@@ -834,8 +814,8 @@
 <button class="h-8 px-3 rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] font-label-md transition-colors" onclick="resetDefaults()" type="button">
         Discard Changes
       </button>
-<button class="h-8 px-4 rounded-[4px] bg-[#1D4ED8] hover:bg-[#1E40AF] active:bg-[#172554] text-white font-label-md font-semibold transition-colors flex items-center gap-1.5 shadow-[0_1px_2px_rgba(16,24,40,0.05)]" onclick="setViewState('saved')" type="button">
-<span class="material-symbols-outlined text-[16px]">save</span>
+<button class="h-10 px-4 rounded-[4px] bg-[#1D4ED8] hover:bg-[#1E40AF] active:bg-[#172554] text-white font-label-md font-semibold transition-colors flex items-center gap-1.5 shadow-[0_1px_2px_rgba(16,24,40,0.05)]" id="btn-save-settings" onclick="saveSettings()" type="button">
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
 <span>Save Changes</span>
 </button>
 </div>
@@ -845,7 +825,10 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
+    <script src="../js/config.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/auth.js"></script>
     <script src="../js/components.js"></script>
     <script src="../js/charts.js"></script>
     <script src="../js/main.js"></script>

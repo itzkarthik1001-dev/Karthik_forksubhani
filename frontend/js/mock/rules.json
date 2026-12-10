@@ -1,0 +1,94 @@
+{
+  "rules": [
+    {
+      "id": "RULE-01",
+      "name": "Drop SYN Flood > 400/s",
+      "pattern": "proto=tcp AND serror_rate>0.9",
+      "action": "Quarantine",
+      "createdBy": "Administrator",
+      "createdAt": "2026-11-25T10:00:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-02",
+      "name": "Alert on Root Shell Attempts",
+      "pattern": "root_shell=1 OR su_attempted=1",
+      "action": "Escalate High",
+      "createdBy": "Analyst 01",
+      "createdAt": "2026-11-26T14:20:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-03",
+      "name": "Block Telnet Brute Force",
+      "pattern": "service=telnet AND num_failed_logins>3",
+      "action": "Quarantine",
+      "createdBy": "Administrator",
+      "createdAt": "2026-11-24T09:15:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-04",
+      "name": "Rate-Limit ICMP Echo Sweep",
+      "pattern": "proto=icmp AND count>250",
+      "action": "Rate Limit",
+      "createdBy": "Analyst 02",
+      "createdAt": "2026-11-23T16:40:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-05",
+      "name": "Flag Outbound FTP Anomaly",
+      "pattern": "service=ftp_data AND src_bytes>50000",
+      "action": "Escalate Medium",
+      "createdBy": "Analyst 01",
+      "createdAt": "2026-11-22T11:05:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-06",
+      "name": "Isolate Port Scan Burst",
+      "pattern": "dst_host_count>200 AND srv_count=1",
+      "action": "Quarantine",
+      "createdBy": "Administrator",
+      "createdAt": "2026-11-21T08:30:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-07",
+      "name": "Monitor SSH Login Failures",
+      "pattern": "service=ssh AND num_failed_logins>5",
+      "action": "Escalate High",
+      "createdBy": "Analyst 03",
+      "createdAt": "2026-11-20T15:10:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-08",
+      "name": "Drop Malformed Urgent Flag",
+      "pattern": "urgent>0 AND wrong_fragment>0",
+      "action": "Drop Packet",
+      "createdBy": "Administrator",
+      "createdAt": "2026-11-19T12:00:00Z",
+      "enabled": false
+    },
+    {
+      "id": "RULE-09",
+      "name": "Watch Guest Login Escalation",
+      "pattern": "is_guest_login=1 AND num_root>0",
+      "action": "Escalate High",
+      "createdBy": "Analyst 02",
+      "createdAt": "2026-11-18T17:45:00Z",
+      "enabled": true
+    },
+    {
+      "id": "RULE-10",
+      "name": "Throttle UDP Reflection Spike",
+      "pattern": "proto=udp AND count>400",
+      "action": "Rate Limit",
+      "createdBy": "Administrator",
+      "createdAt": "2026-11-17T10:20:00Z",
+      "enabled": true
+    }
+  ]
+}

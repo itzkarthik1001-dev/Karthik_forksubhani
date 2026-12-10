@@ -150,7 +150,7 @@
           <span class="text-primary font-semibold">DROP INGRESS</span> (eth0)
         </td>
         <td class="px-3 py-2 font-body-sm text-body-sm">
-          <span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container font-code-sm text-code-sm text-on-surface-variant">${engine} Engine</span>
+          <span class="px-1.5 py-0.5 rounded-[3px] bg-surface-container text-[12px] text-on-surface-variant">${engine} Engine</span>
         </td>
         <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">
           <span class="text-on-surface font-medium">${ttl}</span> remaining
@@ -161,7 +161,7 @@
             Enforcing
           </span>
         </td>
-        <td class="px-3 py-2 font-code-sm text-code-sm text-on-surface-variant">S. Jenkins (SOC)</td>
+        <td class="px-3 py-2 text-[13px] text-on-surface-variant whitespace-nowrap">Analyst 01 (SOC)</td>
         <td class="px-3.5 py-2 text-right">
           <div class="inline-flex items-center gap-1">
             <button type="button" onclick="inspectRule('${newId}')" class="h-6 px-2 rounded-[3px] border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium transition-colors">Inspect</button>
@@ -184,7 +184,7 @@
       if (row) {
         row.remove();
         filterTable();
-        showToast(`Rule ${ruleId} revoked and purged from eBPF maps.`, 'primary');
+        showToast(`Rule ${ruleId} removed from active list (simulated).`, 'primary');
       }
     }
   };
@@ -228,9 +228,7 @@
     }`;
 
     toast.innerHTML = `
-      <span class="material-symbols-outlined text-[16px] ${type === 'error' ? 'text-error' : 'text-primary'}">
-        ${type === 'error' ? 'error' : 'check_circle'}
-      </span>
+      ${window.NidsUI ? window.NidsUI.icon(type === "error" ? "error" : "check_circle", "16px") : ""}
       <span>${message}</span>
     `;
 

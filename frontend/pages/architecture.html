@@ -1,364 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="shell-type" content="web_standard" />
-    <title>NIDS — System Architecture</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/variables.css" />
-    <link rel="stylesheet" href="../css/base.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
-  </head>
-<body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-code-md text-code-md font-semibold tracking-wider">NI</div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">NIDS</span><span class="font-code-sm text-code-sm bg-surface-container-low text-on-surface-variant px-space-xs py-space-xxs rounded">v4.2</span></div><span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block leading-none">Network Intrusion Detection &amp; Traffic Analysis</span></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="overview" href="../index.html">Overview</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="capabilities" href="capabilities.html">Capabilities</a><a aria-current="page" class="py-space-xs transition-colors text-primary font-semibold border-b-2 border-primary" data-path="architecture" href="architecture.html">Architecture</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="compliance" href="compliance.html">Compliance</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface py-space-xs transition-colors" data-path="models" href="ml-models.html">Models</a></nav><div class="flex items-center gap-space-sm"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" data-path="sign-in" href="login.html">Sign In</a><a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded-lg transition-colors shadow-sm" data-path="request-demo" href="request-demo.html">Request Demo</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
-<div class="w-full bg-surface-container-low py-space-2xl">
-<div class="w-full max-w-7xl mx-auto px-gutter flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="font-code-sm text-code-sm text-primary-container font-semibold tracking-wider">02 // DISTRIBUTED ARCHITECTURE &amp; KERNEL PIPELINE</span>
-<span class="text-on-surface-variant font-code-sm text-code-sm">•</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">SPEC-REV 2026.4</span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight max-w-4xl">
-        Engineered from Kernel Ingress to Explainable Inference at 10GbE Line Rate
-      </h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
-        A deep dive into how NIDS captures raw packets, enforces 64-byte zero-PII truncation in eBPF ring buffers, extracts 41 flow features in hardware, and serves sub-millisecond ML predictions across enterprise academic fabrics.
-      </p>
-<div class="flex flex-wrap items-center gap-space-lg pt-space-sm">
-<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface">
-<span class="w-2 h-2 rounded-full bg-primary-container"></span>
-<span>Throughput: <strong class="font-semibold">14.88 Mpps / 10Gbps</strong></span>
-</div>
-<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface">
-<span class="w-2 h-2 rounded-full bg-primary-container"></span>
-<span>End-to-End Latency: <strong class="font-semibold">1.42 ms budget</strong></span>
-</div>
-<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface">
-<span class="w-2 h-2 rounded-full bg-primary-container"></span>
-<span>Compliance: <strong class="font-semibold">FERPA 64B Payload Scrubber</strong></span>
-</div>
-</div>
-</div>
-</div>
-<div class="w-full max-w-7xl mx-auto px-gutter py-space-2xl flex flex-col gap-space-2xl">
-<section class="flex flex-col gap-space-md">
-<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-xs">
-<div>
-<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Pipelined Execution Flow</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Five-Stage Distributed Architecture</h2>
-</div>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Deterministic Zero-Copy Pipeline v4.2</span>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-5 gap-space-md">
-<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm relative group">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-code-sm text-code-sm font-semibold text-primary">TIER 01</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs rounded">INGRESS</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">Hardware Tap &amp; Ingress</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              Dual SFP+ 10GbE optical splitters route mirrored boundary frames directly into kernel space bypassing userspace context switches.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-on-surface font-medium">Hook: eBPF XDP Native</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Buffer: AF_PACKET Ring</span>
-<span class="font-code-sm text-code-sm text-primary-container">Packet loss: 0.000%</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm relative">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-code-sm text-code-sm font-semibold text-primary">TIER 02</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs rounded">PRIVACY</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">Kernel Privacy Scrubber</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              Deterministic truncation at byte 64 discards application payload (email, LMS auth, medical records) while retaining IP/TCP packet headers.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-on-surface font-medium">Cap: 64 Bytes Strict</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Scrub: FERPA/HIPAA Safe</span>
-<span class="font-code-sm text-code-sm text-primary-container">Memory Footprint: -82%</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm relative">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-code-sm text-code-sm font-semibold text-primary">TIER 03</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs rounded">TENSORS</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">Feature Vectorizer</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              Extracts 41 canonical NSL-KDD spatial and temporal flow dimensions in Lockless SIMD queues with RobustScaler statistical normalization.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-on-surface font-medium">Vector: 41 Float32 Tensors</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Engine: AVX-512 SIMD</span>
-<span class="font-code-sm text-code-sm text-primary-container">Latency: 48.6 µs/flow</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm relative">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-code-sm text-code-sm font-semibold text-primary">TIER 04</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs rounded">INFERENCE</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">Parallel ML &amp; TreeSHAP</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              Batched execution through an optimized ensemble (Random Forest, XGBoost, and Bi-LSTM) with instant local TreeSHAP attribution outputs.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-on-surface font-medium">Runtime: ONNX / TensorRT</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Explain: Exact TreeSHAP</span>
-<span class="font-code-sm text-code-sm text-primary-container">Inference: 0.88 ms</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm relative">
-<div class="flex flex-col gap-space-xs">
-<div class="flex items-center justify-between pb-space-xs">
-<span class="font-code-sm text-code-sm font-semibold text-primary">TIER 05</span>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs rounded">DISPATCH</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface">Containment &amp; SIEM</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              Immediate programmable drop rules propagated via BGP Flowspec/XDP, followed by RFC-5424 structured syslog dispatch and SOC audit sync.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded flex flex-col gap-space-xxs">
-<span class="font-code-sm text-code-sm text-on-surface font-medium">Mitigation: BGP / XDP Drop</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">Sync: RFC-5424 + WORM</span>
-<span class="font-code-sm text-code-sm text-primary-container">Action Speed: &lt; 85 µs</span>
-</div>
-</div>
-</div>
-</section>
-<section class="bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-md">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
-<div>
-<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Deterministic Performance</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">1.42ms Total Flow Processing Budget</h2>
-</div>
-<div class="flex items-center gap-space-md font-code-sm text-code-sm">
-<span class="text-on-surface-variant">Target SLA: &lt; 2.50 ms</span>
-<span class="text-primary-container font-semibold">Actual: 1.42 ms (-43.2%)</span>
-</div>
-</div>
-<div class="flex flex-col gap-space-xs">
-<div class="w-full h-8 flex rounded overflow-hidden">
-<div class="bg-secondary flex items-center justify-center text-on-secondary font-code-sm text-code-sm" style="width: 8.45%;" title="Kernel Tap &amp; Ingress: 0.12ms">
-            0.12ms
-          </div>
-<div class="bg-primary flex items-center justify-center text-on-primary font-code-sm text-code-sm" style="width: 29.58%;" title="Vectorization &amp; Scrub: 0.42ms">
-            0.42ms
-          </div>
-<div class="bg-primary-container flex items-center justify-center text-on-primary font-code-sm text-code-sm" style="width: 61.97%;" title="TensorRT Inference &amp; SHAP: 0.88ms">
-            0.88ms
-          </div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
-<div class="flex flex-col gap-space-xxs">
-<div class="flex items-center gap-space-xs">
-<span class="w-2.5 h-2.5 bg-secondary rounded-sm"></span>
-<span class="font-label-md text-label-md text-on-surface">Ingress &amp; Frame Truncation</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              0.12 ms (8.5%). eBPF XDP zero-copy ring transfer. Frame payload snipped at byte offset 64.
-            </p>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<div class="flex items-center gap-space-xs">
-<span class="w-2.5 h-2.5 bg-primary rounded-sm"></span>
-<span class="font-label-md text-label-md text-on-surface">41-Dim Tensor Vectorization</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              0.42 ms (29.6%). Stateful connection tracking, error rate calculation, and RobustScaler matrix indexing.
-            </p>
-</div>
-<div class="flex flex-col gap-space-xxs">
-<div class="flex items-center gap-space-xs">
-<span class="w-2.5 h-2.5 bg-primary-container rounded-sm"></span>
-<span class="font-label-md text-label-md text-on-surface">Ensemble Inference &amp; SHAP</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              0.88 ms (61.9%). Parallel evaluation in TensorRT execution units with instant TreeSHAP attribution generation.
-            </p>
-</div>
-</div>
-</div>
-</section>
-<section class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
-<div class="bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm">
-<div class="flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[20px]">memory</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Subsystem A</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Zero-Copy Kernel Rings &amp; Bypass</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-            Standard AF_INET sockets fail under border saturation, causing up to 40% packet drops during burst volumetric attacks. NIDS employs eBPF running in driver XDP mode paired with circular mmap() ring memory.
-          </p>
-<div class="bg-surface-container-low p-space-md rounded flex flex-col gap-space-xs font-code-sm text-code-sm">
-<div class="flex justify-between items-center text-on-surface">
-<span>Sustained PPS:</span>
-<span class="font-semibold text-primary">14.88 Mpps / port</span>
-</div>
-<div class="flex justify-between items-center text-on-surface">
-<span>Ring Allocator:</span>
-<span class="font-semibold">Lockless SPSC Queue</span>
-</div>
-<div class="flex justify-between items-center text-on-surface">
-<span>Drop Breaker:</span>
-<span class="font-semibold">Auto XDP_DROP at 92%</span>
-</div>
-<div class="flex justify-between items-center text-on-surface">
-<span>Host CPU Load:</span>
-<span class="font-semibold">&lt; 14% on 32-core Xeon</span>
-</div>
-</div>
-</div>
-<div class="pt-space-md flex flex-col gap-space-xs">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">Bypass Safety Guarantee</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            If memory usage crosses the high-water threshold, fallback bypass mechanisms route uninspected legitimate routing protocols (BGP/OSPF) directly to gateway daemons.
-          </p>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm">
-<div class="flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[20px]">view_column</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Subsystem B</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">41-Feature Vectorization Matrix</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-            Frames are condensed into 41 orthogonal mathematical markers compliant with the NSL-KDD benchmark, enabling uniform classification across all TCP/UDP/ICMP states.
-          </p>
-<div class="flex flex-col gap-space-xs">
-<div class="p-space-xs bg-surface-container-low rounded">
-<span class="font-code-sm text-code-sm font-semibold text-on-surface block">Basic TCP (1-9):</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">duration, protocol, service, flag, src_bytes, dst_bytes, land, wrong_fragment, urgent</span>
-</div>
-<div class="p-space-xs bg-surface-container-low rounded">
-<span class="font-code-sm text-code-sm font-semibold text-on-surface block">Content Domain (10-22):</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">hot, num_failed_logins, logged_in, num_compromised, root_shell, su_attempted, num_file_creations</span>
-</div>
-<div class="p-space-xs bg-surface-container-low rounded">
-<span class="font-code-sm text-code-sm font-semibold text-on-surface block">Time &amp; Host Traffic (23-41):</span>
-<span class="font-code-sm text-code-sm text-on-surface-variant">count, srv_count, serror_rate, rerror_rate, same_srv_rate, diff_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate</span>
-</div>
-</div>
-</div>
-<div class="pt-space-md">
-<span class="font-code-sm text-code-sm text-primary-container font-semibold">Scaling Engine: Precomputed RobustScaler (IQR)</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm">
-<div class="flex flex-col gap-space-md">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Subsystem C</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Sensor Fleet &amp; TLS Consensus</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-            Campus deployments span isolated subnet nodes: dormitory Wi-Fi perimeter, High-Performance Computing (HPC) research clusters, administrative VLANs, and active low-interaction honeypots.
-          </p>
-<div class="bg-surface-container-low p-space-md rounded flex flex-col gap-space-xs font-code-sm text-code-sm">
-<div class="flex items-center justify-between text-on-surface">
-<span>Mesh Protocol:</span>
-<span class="font-semibold">mTLS 1.3 + ChaCha20</span>
-</div>
-<div class="flex items-center justify-between text-on-surface">
-<span>Consensus Heartbeat:</span>
-<span class="font-semibold text-primary">1.8 seconds</span>
-</div>
-<div class="flex items-center justify-between text-on-surface">
-<span>State Distribution:</span>
-<span class="font-semibold">Raft Quorum (5 Nodes)</span>
-</div>
-<div class="flex items-center justify-between text-on-surface">
-<span>Signature Sync:</span>
-<span class="font-semibold">Cryptographic Ed25519</span>
-</div>
-</div>
-</div>
-<div class="pt-space-md flex flex-col gap-space-xs">
-<span class="font-label-sm text-label-sm text-on-surface font-semibold">Active Node Topology</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Nodes automatically distribute flow pressure: if one sensor encounters localized burst congestion, incoming flow state descriptors are dynamically scheduled to adjacent idle nodes via the fabric ring.
-          </p>
-</div>
-</div>
-</section>
-<section class="bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-md">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
-<div>
-<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Low-Level Kernel Inspection</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">eBPF XDP Ingress Filter Routine (C Subset)</h2>
-</div>
-<span class="font-code-sm text-code-sm bg-surface-container px-space-xs py-space-xxs rounded text-on-surface-variant">bpf_xdp_trace.c</span>
-</div>
-<div class="bg-inverse-surface p-space-md rounded font-code-sm text-code-sm text-inverse-on-surface overflow-x-auto leading-relaxed">
-<pre class="font-code-sm text-code-sm"><code><span class="text-outline-variant">// SEC("xdp") ingress parser with deterministic FERPA 64-byte payload truncation</span>
-SEC(<span class="text-tertiary-fixed">"xdp"</span>)
-<span class="text-secondary-fixed">int</span> <span class="text-primary-fixed">nids_parse_frame</span>(<span class="text-secondary-fixed">struct</span> xdp_md *ctx) {
-    <span class="text-secondary-fixed">void</span> *data = (<span class="text-secondary-fixed">void</span> *)(<span class="text-secondary-fixed">long</span>)ctx-&gt;data;
-    <span class="text-secondary-fixed">void</span> *data_end = (<span class="text-secondary-fixed">void</span> *)(<span class="text-secondary-fixed">long</span>)ctx-&gt;data_end;
-    <span class="text-secondary-fixed">struct</span> ethhdr *eth = data;
-    
-    <span class="text-outline-variant">// Boundary sanity verification</span>
-    <span class="text-secondary-fixed">if</span> ((<span class="text-secondary-fixed">void</span> *)(eth + <span class="text-primary-fixed">1</span>) &gt; data_end)
-        <span class="text-secondary-fixed">return</span> XDP_PASS;
-        
-    <span class="text-secondary-fixed">if</span> (eth-&gt;h_proto != __bpf_constant_htons(ETH_P_IP))
-        <span class="text-secondary-fixed">return</span> XDP_PASS;
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture | NIDS Platform</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/nids-logo.svg" />
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/public-pages.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="pub-body" data-pub-page="architecture">
+  <div id="public-spatial-stage" aria-hidden="true"></div>
+  <div class="pub-spatial-scrim" aria-hidden="true"></div>
 
-    <span class="text-secondary-fixed">struct</span> iphdr *ip = (<span class="text-secondary-fixed">void</span> *)(eth + <span class="text-primary-fixed">1</span>);
-    <span class="text-secondary-fixed">if</span> ((<span class="text-secondary-fixed">void</span> *)(ip + <span class="text-primary-fixed">1</span>) &gt; data_end)
-        <span class="text-secondary-fixed">return</span> XDP_PASS;
+  <div class="pub-shell-wrap">
+    <div id="pub-nav-root"></div>
 
-    <span class="text-outline-variant">// Enforce immediate PII truncation at byte offset 64 (Headers only)</span>
-    <span class="text-secondary-fixed">__u32</span> frame_len = (<span class="text-secondary-fixed">__u32</span>)(data_end - data);
-    <span class="text-secondary-fixed">if</span> (frame_len &gt; <span class="text-primary-fixed">64</span>) {
-        bpf_xdp_adjust_tail(ctx, -(<span class="text-secondary-fixed">int</span>)(frame_len - <span class="text-primary-fixed">64</span>));
-    }
+    <main class="pub-main">
+      <!-- Chapter Hero -->
+      <section class="pub-hero">
+        <div class="pub-container">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+            <span class="pub-pill">Chapter 03 // 11-Stage Internal System Architecture</span>
+            <span class="pub-status-badge pub-status-mock">Frontend Active · Flask API &amp; DB Contracted</span>
+          </div>
+          <h1 class="text-[32px] sm:text-[42px] font-bold text-[#0f2540] tracking-tight leading-tight max-w-3xl mb-3">
+            Inside the NIDS Detection, API &amp; Console Pipeline
+          </h1>
+          <p class="text-[16px] text-[#334155] max-w-3xl leading-relaxed mb-6">
+            Explore the full 11-component architecture separating data ingestion, ML/XAI scoring, contracted Flask REST services, database storage, and the browser operator console.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="arch-trace-btn" class="pub-btn pub-btn-primary">
+              <span>Animate 11-Stage Data Trace</span>
+            </button>
+            <button type="button" id="arch-prev-btn" class="pub-btn pub-btn-secondary">&larr; Prev Stage</button>
+            <button type="button" id="arch-next-btn" class="pub-btn pub-btn-secondary">Next Stage &rarr;</button>
+          </div>
+        </div>
+      </section>
 
-    <span class="text-outline-variant">// Submit telemetry record to userspace Lockless Ring Buffer</span>
-    bpf_ringbuf_output(&amp;flow_ring_buffer, eth, <span class="text-primary-fixed">64</span>, <span class="text-primary-fixed">0</span>);
-    <span class="text-secondary-fixed">return</span> XDP_PASS;
-}</code></pre>
-</div>
-</section>
-<section class="bg-surface-container p-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg rounded shadow-sm">
-<div class="flex flex-col gap-space-xs max-w-2xl">
-<span class="font-code-sm text-code-sm text-primary-container font-semibold tracking-wider">DEPLOYMENT READINESS</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Ready to inspect your border traffic at line rate?</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">
-          Connect directly with an infrastructure systems architect to benchmark tap performance against your campus optical boundary, configure eBPF kernels, and audit FERPA compliance logs.
-        </p>
-</div>
-<div class="flex flex-wrap items-center gap-space-sm shrink-0">
-<a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface bg-surface-container-lowest hover:bg-surface rounded transition-colors shadow-sm" data-path="architecture-spec" href="#">
-          Technical Architecture Spec
-        </a>
-<a class="px-space-md py-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary rounded transition-colors shadow-sm" data-path="request-demo" href="request-demo.html">
-          Book Engineer Call
-        </a>
-</div>
-</section>
-</div>
-</div></main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="w-full max-w-7xl mx-auto px-gutter pt-space-2xl pb-space-xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-xl mb-space-2xl"><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Platform</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="overview" href="../index.html">Telemetry Stream</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="capabilities" href="capabilities.html">Packet Inspection</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="models" href="ml-models.html">Anomaly Classifiers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">NOC Sensor Grid</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Security &amp; Compliance</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">FERPA Safeguards</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="compliance" href="compliance.html">ISO-27001 Controls</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">TLS 256-bit Mandate</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Access Audit Vault</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Documentation</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="architecture" href="architecture.html">System Architecture</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Deployment Specs</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">REST &amp; gRPC API</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Sensor Agent Daemon</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Organization</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Security Council</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Academic Partners</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Incident Response</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Trust Center</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Operation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Institutional Privacy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Data Retention Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Responsible Disclosure</a></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 NIDS Network Intrusion Detection. FERPA &amp; ISO-27001 Compliant • 256-bit TLS</p><div class="flex items-center gap-space-lg"><span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>Operational Status: Nominal</span></div></div></div></footer></body></html>
+      <section class="py-12">
+        <div class="pub-container space-y-10">
+
+          <!-- HIGH-RESOLUTION 11-STAGE INTERACTIVE ARCHITECTURE DIAGRAM -->
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+              <div>
+                <h2 class="text-[21px] font-bold text-[#0f2540]">11-Stage End-to-End Pipeline &amp; System Layers</h2>
+                <p class="text-[13.5px] text-[#475467]">Click any node below to inspect its technical role, input/output schemas, and implementation status.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11.5px]">
+                <span class="pub-status-badge pub-status-live">Frontend Implemented</span>
+                <span class="pub-status-badge pub-status-mock">Mock Simulated</span>
+                <span class="pub-status-badge pub-status-planned">Backend / DB Pending</span>
+              </div>
+            </div>
+
+            <div class="pub-grid-12">
+              <!-- High-Res Layered SVG Pipeline Diagram -->
+              <div class="pub-col-8 pub-subcard overflow-x-auto">
+                <svg viewBox="-6 0 868 470" class="w-full" style="min-width:680px;" role="img" aria-label="11-stage interactive NIDS architecture diagram">
+                  <!-- Architectural Layer Swimlanes -->
+                  <rect x="12" y="14" width="836" height="100" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                  <text x="24" y="34" font-family="monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">LAYER 01 // INPUT &amp; FEATURE ENGINEERING PIPELINE</text>
+
+                  <rect x="12" y="130" width="836" height="104" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                  <text x="24" y="150" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f2540">LAYER 02 // ML/DL DETECTION &amp; EXPLAINABILITY ENGINE</text>
+
+                  <rect x="12" y="250" width="836" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="5 3"/>
+                  <text x="24" y="270" font-family="monospace" font-size="10.5" font-weight="700" fill="#b54708">LAYER 03 // CONTRACTED FLASK REST API &amp; PERSISTENCE (USE_MOCK SWITCHABLE)</text>
+
+                  <rect x="12" y="366" width="836" height="90" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-opacity="0.35"/>
+                  <text x="24" y="386" font-family="monospace" font-size="10.5" font-weight="700" fill="#059669">LAYER 04 // FRONTEND OPERATOR DASHBOARD (ACTIVE IN BROWSER)</text>
+
+                  <!-- Animated Flow Paths cleanly routed via outer gutter so text never collides -->
+                  <path d="M 192 74 L 222 74 M 388 74 L 418 74 M 604 74 L 634 74" stroke="#1d4ed8" stroke-width="2" class="nids-svg-flow" fill="none"/>
+                  <path d="M 731 102 L 731 122 L 2 122 L 2 191 L 24 191" stroke="#1d4ed8" stroke-width="2" class="nids-svg-flow" fill="none"/>
+                  <path d="M 194 192 L 224 192 M 392 192 L 422 192 M 606 192 L 636 192" stroke="#1d4ed8" stroke-width="2" class="nids-svg-flow" fill="none"/>
+                  <path d="M 732 220 L 732 242 L 2 242 L 2 310 L 40 310" stroke="#d97706" stroke-width="2" class="nids-svg-flow" fill="none"/>
+                  <path d="M 290 310 L 350 310 M 610 310 L 660 310" stroke="#d97706" stroke-width="2" class="nids-svg-flow" fill="none"/>
+                  <path d="M 540 338 L 540 392 M 744 338 L 744 392" stroke="#059669" stroke-width="2.2" class="nids-svg-flow" fill="none"/>
+
+                  <!-- 1..4: Input & Preprocessing -->
+                  <g class="arch-node-btn is-selected" data-arch-node="input" transform="translate(24, 46)">
+                    <rect width="168" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="20" font-family="monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">01 // INGEST</text>
+                    <text x="10" y="39" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Dataset / Traffic Input</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="preprocess" transform="translate(222, 46)">
+                    <rect width="166" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="20" font-family="monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">02 // SANITIZE</text>
+                    <text x="10" y="39" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Preprocessing</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="extraction" transform="translate(418, 46)">
+                    <rect width="186" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="20" font-family="monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">03 // 41 VECTORS</text>
+                    <text x="10" y="39" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Feature Extraction</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="validation" transform="translate(634, 46)">
+                    <rect width="194" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="20" font-family="monospace" font-size="9.5" font-weight="700" fill="#059669">04 // CSV SCHEMA</text>
+                    <text x="10" y="39" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Feature Validation</text>
+                  </g>
+
+                  <!-- 5..8: ML Detection, Classification, XAI, Alert Gen -->
+                  <g class="arch-node-btn" data-arch-node="detection" transform="translate(24, 162)">
+                    <rect width="170" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="21" font-family="monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">05 // INFERENCE</text>
+                    <text x="10" y="40" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">ML Detection</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="classify" transform="translate(224, 162)">
+                    <rect width="168" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="21" font-family="monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">06 // 5-CLASS</text>
+                    <text x="10" y="40" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Classification</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="xai" transform="translate(422, 162)">
+                    <rect width="184" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="21" font-family="monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">07 // ATTRIBUTION</text>
+                    <text x="10" y="40" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Explainability (SHAP)</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="alertgen" transform="translate(636, 162)">
+                    <rect width="192" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="10" y="21" font-family="monospace" font-size="9.5" font-weight="700" fill="#dc2626">08 // PRIORITY</text>
+                    <text x="10" y="40" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Alert Generation</text>
+                  </g>
+
+                  <!-- 9..10: Backend API & Database -->
+                  <g class="arch-node-btn" data-arch-node="api" transform="translate(40, 282)">
+                    <rect width="250" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="12" y="20" font-family="monospace" font-size="9.5" font-weight="700" fill="#b54708">09 // REST CONTRACT (/api/v1)</text>
+                    <text x="12" y="39" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Backend API (Flask + NidsApi)</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="database" transform="translate(350, 282)">
+                    <rect width="260" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="12" y="20" font-family="monospace" font-size="9.5" font-weight="700" fill="#b54708">10 // PERSISTENCE LAYER</text>
+                    <text x="12" y="39" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">Database (Mock JSON &rarr; SQL)</text>
+                  </g>
+
+                  <g class="arch-node-btn" data-arch-node="authlayer" transform="translate(660, 282)">
+                    <rect width="168" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="12" y="20" font-family="monospace" font-size="9.5" font-weight="700" fill="#059669">SECURITY GATE</text>
+                    <text x="12" y="39" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f2540">OTP &amp; RBAC Auth</text>
+                  </g>
+
+                  <!-- 11: Dashboard -->
+                  <g class="arch-node-btn" data-arch-node="dashboard" transform="translate(180, 392)">
+                    <rect width="600" height="50" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="16" y="21" font-family="monospace" font-size="9.5" font-weight="700" fill="#059669">11 // CLIENT ACTIVE WORKSPACE</text>
+                    <text x="16" y="38" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f2540">NIDS Operator Dashboard (Overview, Alerts, Detail XAI, CSV Analysis, Admin)</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Live Technical Component Inspector -->
+              <aside class="pub-col-4 pub-subcard space-y-4" style="border-color:#d9dee5; padding:20px;" aria-live="polite">
+                <div class="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-3">
+                  <span id="arch-insp-tag" class="font-mono text-[11px] font-semibold text-[#1d4ed8]">STAGE 01 // INGESTION</span>
+                  <span id="arch-insp-status" class="pub-status-badge pub-status-mock">Mock Simulated</span>
+                </div>
+                <h3 id="arch-insp-title" class="text-[19px] font-bold text-[#0f2540]">Dataset / Traffic Input</h3>
+                <p id="arch-insp-desc" class="text-[13.5px] text-[#334155] leading-relaxed"></p>
+
+                <div class="space-y-2 text-[12.5px]">
+                  <div class="bg-white border border-[#e2e8f0] rounded-[6px] p-2.5">
+                    <span class="font-mono text-[10.5px] text-[#64748b] block">INPUT CONTRACT</span>
+                    <span id="arch-insp-in" class="font-mono text-[#0f2540] font-semibold">—</span>
+                  </div>
+                  <div class="bg-white border border-[#e2e8f0] rounded-[6px] p-2.5">
+                    <span class="font-mono text-[10.5px] text-[#64748b] block">OUTPUT PAYLOAD</span>
+                    <span id="arch-insp-out" class="font-mono text-[#1d4ed8] font-semibold">—</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-[11px] font-mono font-semibold text-[#64748b] uppercase mb-1.5">Repository References</div>
+                  <div id="arch-insp-files" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- CONTRACTED API ENDPOINT EXPLORER -->
+          <div class="pub-card p-6 sm:p-8 nids-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-[20px] font-bold text-[#0f2540]">REST API Contract Explorer (<code>/api/v1</code>)</h2>
+                <p class="text-[13.5px] text-[#475467]">Frontend calls route cleanly through <code>js/api.js</code>, toggling between mock JSON and Flask endpoints via <code>NidsConfig.USE_MOCK</code>.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="pub-tab-btn is-active" data-api-tab="auth">Auth &amp; Sessions</button>
+                <button type="button" class="pub-tab-btn" data-api-tab="alerts">Alerts &amp; Stats</button>
+                <button type="button" class="pub-tab-btn" data-api-tab="ml">Models &amp; Analysis</button>
+                <button type="button" class="pub-tab-btn" data-api-tab="admin">Admin &amp; Settings</button>
+              </div>
+            </div>
+            <div id="arch-api-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Next Chapter Bar -->
+          <div class="pub-chapter-bar nids-reveal">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#38bdf8]">Next Chapter // 04 of 05</span>
+              <h2 class="text-[20px] font-bold mt-0.5">Privacy, Access Governance &amp; Responsible Use</h2>
+              <p class="text-[13.5px] text-[#cbd5e1]">Examine how NIDS protects operator credentials, sessions, file uploads, and audit trails—and its honest prototype boundaries.</p>
+            </div>
+            <a href="compliance.html" class="pub-btn pub-btn-primary" style="background: #38bdf8; color: #0f2540;">
+              Continue to Privacy &amp; Use &rarr;
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <div id="pub-footer-root"></div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/public-shell.js"></script>
+  <script src="../js/spatial-backdrop.js"></script>
+  <script src="../js/pages/architecture.js"></script>
+</body>
+</html>

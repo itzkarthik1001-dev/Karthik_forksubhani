@@ -3,163 +3,141 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NIDS - Login</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
+    <title>NIDS – Sign in</title>
+    <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
   </head>
   <body class="min-h-screen bg-[#F4F6F8] flex flex-col justify-between items-center py-8 px-4 text-[#101828]">
-<!-- Top bar state selector (designed for interactive demonstration of all specified states) -->
-<header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 mb-6 px-4 py-2.5 bg-white border border-[#D9DEE5] rounded-[6px] text-xs">
-<div class="flex items-center gap-2">
-<span class="inline-block w-2 h-2 rounded-full bg-[#1D4ED8]"></span>
-<span class="font-semibold text-[#101828] uppercase tracking-wider text-[11px]">Login Page Preview States</span>
-<span class="text-[#98A2B3]">|</span>
-<span class="text-[#475467]">Switch UI states to inspect required behaviors:</span>
-</div>
-<div class="flex items-center gap-1.5 flex-wrap">
-<button class="state-btn active px-2.5 py-1 rounded-[4px] border border-[#D9DEE5] text-[#475467] font-medium hover:bg-[#F2F4F7] transition-colors" id="btn-default" data-login-state="default">Default</button>
-<button class="state-btn px-2.5 py-1 rounded-[4px] border border-[#D9DEE5] text-[#475467] font-medium hover:bg-[#F2F4F7] transition-colors" id="btn-focused" data-login-state="focused">Focused Field</button>
-<button class="state-btn px-2.5 py-1 rounded-[4px] border border-[#D9DEE5] text-[#475467] font-medium hover:bg-[#F2F4F7] transition-colors" id="btn-loading" data-login-state="loading">Loading</button>
-<button class="state-btn px-2.5 py-1 rounded-[4px] border border-[#D9DEE5] text-[#475467] font-medium hover:bg-[#F2F4F7] transition-colors" id="btn-error" data-login-state="error">Error</button>
-<button class="state-btn px-2.5 py-1 rounded-[4px] border border-[#D9DEE5] text-[#475467] font-medium hover:bg-[#F2F4F7] transition-colors" id="btn-locked" data-login-state="locked">Locked (60s)</button>
-</div>
-</header>
-<!-- Main Center Column -->
-<main class="w-full flex flex-col items-center my-auto">
-<!-- Branding Header above card -->
-<div class="text-center mb-6">
-<div class="inline-flex items-center justify-center w-12 h-12 rounded-[6px] bg-[#0F2540] text-white mb-3 shadow-[0_1px_2px_rgba(16,24,40,0.05)] border border-[#0F2540]">
-<!-- Shield / Network Icon matching NIDS global mark -->
-<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-<path d="m9 12 2 2 4-4"></path>
-</svg>
-</div>
-<h1 class="text-[24px] font-semibold text-[#101828] tracking-tight leading-none mb-1.5 flex items-center justify-center gap-2">
-        NIDS
-        <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-[4px] bg-[#17335A] text-white">v1.0</span>
-</h1>
-<p class="text-[14px] text-[#475467] font-normal">
-        Network Intrusion Detection and Traffic Analysis
-      </p>
-</div>
-<!-- Centered Card (400px wide, white, 1px border #D9DEE5, 6px radius, 32px padding) -->
-<div class="w-full max-w-[400px] bg-white border border-[#D9DEE5] rounded-[6px] p-8 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
-<!-- Card Title & Helper -->
-<div class="mb-6">
-<h2 class="text-[20px] font-semibold text-[#101828] tracking-tight mb-1">
-          Sign in
-        </h2>
-<p class="text-[13px] text-[#475467] leading-relaxed">
-          Use the account provided by your administrator.
-        </p>
-</div>
-<!-- State Alerts Container -->
-<div class="space-y-3 mb-5" id="state-alerts-container">
-<!-- Error State Banner (Hidden by default) -->
-<div class="hidden flex items-start gap-2.5 p-3 bg-[#FEF3F2] border-l-[3px] border-[#B42318] border-y border-r border-[#FECDCA] rounded-r-[6px] text-[13px] text-[#B42318]" id="alert-error">
-<svg class="w-4 h-4 text-[#B42318] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<circle cx="12" cy="12" r="10"></circle>
-<line x1="12" x2="12" y1="8" y2="12"></line>
-<line x1="12" x2="12.01" y1="16" y2="16"></line>
-</svg>
-<div class="flex-1 font-medium leading-snug">
-            Incorrect username or password.
+
+    <!-- Main Center Column -->
+    <main class="w-full flex flex-col items-center my-auto">
+
+      <!-- Branding -->
+      <div class="text-center mb-6">
+        <a href="../index.html" data-home-link class="inline-flex flex-col items-center no-underline">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-[6px] bg-[#0F2540] text-white mb-3 shadow-[0_1px_2px_rgba(16,24,40,0.05)] border border-[#0F2540]">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h1 class="text-[24px] font-semibold text-[#101828] tracking-tight leading-none mb-1.5 flex items-center justify-center gap-2">
+          NIDS
+          <span class="text-[12px] font-medium px-2 py-0.5 rounded-[4px] bg-[#17335A] text-white">v1.0</span>
+        </h1>
+        </a>
+        <p class="text-[14px] text-[#475467] font-normal">Network Intrusion Detection and Traffic Analysis</p>
+      </div>
+
+      <!-- Login Card -->
+      <div class="w-full max-w-[400px] bg-white border border-[#D9DEE5] rounded-[6px] p-8 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
+
+        <div class="mb-6">
+          <h2 class="text-[20px] font-semibold text-[#101828] tracking-tight mb-1">Sign in</h2>
+          <p class="text-[13px] text-[#475467] leading-relaxed">Use the account provided by your administrator.</p>
+        </div>
+
+        <!-- State banners (hidden by default, shown by login.js) -->
+        <div class="space-y-3 mb-5" id="state-alerts-container">
+          <!-- Error banner -->
+          <div class="hidden items-start gap-2.5 p-3 bg-[#FEF3F2] border-l-[3px] border-[#B42318] border border-[#FECDCA] rounded-r-[6px] text-[13px] text-[#B42318]" id="alert-error" role="alert" aria-live="polite">
+            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+            </svg>
+            <span class="flex-1 font-medium leading-snug" id="alert-error-text">Incorrect email or password.</span>
           </div>
-</div>
-<!-- Locked State Banner (Hidden by default) -->
-<div class="hidden flex items-start gap-2.5 p-3 bg-[#FFFAEB] border-l-[3px] border-[#B54708] border-y border-r border-[#FEDF89] rounded-r-[6px] text-[13px] text-[#B54708]" id="alert-locked">
-<svg class="w-4 h-4 text-[#B54708] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
-<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-</svg>
-<div class="flex-1 font-medium leading-snug">
-            Too many attempts. Try again in <span class="font-mono font-semibold" id="lock-countdown">60</span> seconds.
+          <!-- Locked banner -->
+          <div class="hidden items-start gap-2.5 p-3 bg-[#FFFAEB] border-l-[3px] border-[#B54708] border border-[#FEDF89] rounded-r-[6px] text-[13px] text-[#B54708]" id="alert-locked" role="alert" aria-live="polite">
+            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect height="11" rx="2" ry="2" width="18" x="3" y="11"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span class="flex-1 font-medium leading-snug">Too many attempts. Try again in <span class="font-mono font-semibold" id="lock-countdown">60</span>s.</span>
           </div>
-</div>
-</div>
-<!-- Sign In Form -->
-<form class="space-y-4" id="loginForm">
-<!-- Field: Username -->
-<div>
-<label class="block text-[12px] font-semibold text-[#475467] uppercase tracking-[0.04em] mb-1.5" for="username">
-            Username
-          </label>
-<div class="relative">
-<input autocomplete="username" class="w-full h-[36px] px-3 bg-white text-[#101828] text-[14px] border border-[#D9DEE5] rounded-[6px] outline-none transition duration-150 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 disabled:bg-[#F2F4F7] disabled:text-[#98A2B3] disabled:cursor-not-allowed" id="username" name="username" placeholder="e.g. sjenkins or admin" type="text" value="sjenkins"/>
-</div>
-</div>
-<!-- Field: Password with Show/Hide toggle -->
-<div>
-<div class="flex items-center justify-between mb-1.5">
-<label class="block text-[12px] font-semibold text-[#475467] uppercase tracking-[0.04em]" for="password">
-              Password
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-4" id="loginForm" novalidate>
+
+          <!-- Email -->
+          <div>
+            <label class="block text-[13px] font-semibold text-[#475467] tracking-[0.04em] mb-1.5" for="username">
+              Email address
             </label>
-<button class="text-[12px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] focus:outline-none transition-colors" id="togglePasswordBtn" type="button">
-              Show
+            <input
+              id="username" name="username" type="email"
+              autocomplete="username"
+              placeholder="you@campus.edu"
+              class="nids-input"
+              required
+            />
+            <p class="hidden text-[12px] text-[#B42318] mt-1" id="username-error"></p>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-[13px] font-semibold text-[#475467] tracking-[0.04em]" for="password">
+                Password
+              </label>
+              <button class="text-[13px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] focus:outline-none transition-colors" id="togglePasswordBtn" type="button" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <input
+              id="password" name="password" type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              class="nids-input font-mono tracking-tight"
+              required
+            />
+            <p class="hidden text-[12px] text-[#B42318] mt-1" id="password-error"></p>
+          </div>
+
+          <!-- Forgot password link -->
+          <div class="flex items-center justify-end -mt-1">
+            <a href="forgot-password.html" class="text-[13px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] transition-colors">
+              Forgot password?
+            </a>
+          </div>
+
+          <!-- Submit -->
+          <div class="pt-1">
+            <button
+              id="submitBtn" type="submit"
+              class="nids-btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <!-- Spinner (shown by login.js during request) -->
+              <svg class="hidden w-4 h-4 nids-spinner" id="btnSpinner" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"/>
+              </svg>
+              <span id="btnText">Sign in</span>
             </button>
-</div>
-<div class="relative">
-<input autocomplete="current-password" class="w-full h-[36px] px-3 bg-white text-[#101828] text-[14px] border border-[#D9DEE5] rounded-[6px] outline-none transition duration-150 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 disabled:bg-[#F2F4F7] disabled:text-[#98A2B3] disabled:cursor-not-allowed font-mono tracking-tight" id="password" name="password" placeholder="Enter your security credential" type="password" value="••••••••••••"/>
-</div>
-</div>
-<!-- Primary Full-Width Action Button -->
-<div class="pt-2">
-<button class="w-full h-[36px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-medium text-[14px] rounded-[6px] transition duration-150 flex items-center justify-center gap-2 cursor-pointer shadow-[0_1px_2px_rgba(16,24,40,0.05)] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:ring-offset-2 disabled:bg-[#D9DEE5] disabled:text-[#98A2B3] disabled:cursor-not-allowed" id="submitBtn" type="submit">
-<!-- Loading Spinner (Hidden by default) -->
-<svg class="hidden spinner w-4 h-4 text-white" fill="none" id="btnSpinner" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
-<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
-</svg>
-<span id="btnText">Sign in</span>
-</button>
-</div>
-</form>
-<!-- Post-Action Helper Text -->
-<div class="mt-5 text-center">
-<p class="text-[12px] text-[#98A2B3]">
-          Forgot your password? Contact your administrator.
-        </p>
-</div>
-</div>
-<!-- Security Information Badge -->
-<div class="mt-4 flex items-center gap-2 text-[12px] text-[#475467] font-mono">
-<svg class="w-3.5 h-3.5 text-[#027A48]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
-<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
-<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-</svg>
-<span>256-bit TLS Encrypted Session • NSL-KDD Policy Enforced</span>
-</div>
-</main>
-<!-- Institutional & Compliance Footer -->
-<footer class="w-full text-center py-4 mt-8 border-t border-[#D9DEE5]">
-<div class="max-w-xl mx-auto space-y-1">
-<p class="text-[12px] font-medium text-[#475467]">
-        Dr. ACS College of Engineering, Bengaluru
-      </p>
-<p class="text-[12px] text-[#98A2B3]">
-        Authorised use only. Activity on this system is logged.
-      </p>
-</div>
-</footer>
-<!-- Script for handling interactive state preview and form logic -->
+          </div>
+
+        </form>
+      </div><!-- /card -->
+      <a href="../index.html" class="mt-5 text-[13px] font-medium text-[#475467] hover:text-[#101828] transition-colors">Back to home</a>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-4 mt-8 border-t border-[#D9DEE5]">
+      <div class="max-w-xl mx-auto space-y-1">
+        <p class="text-[13px] font-medium text-[#4B5563]">Network Intrusion Detection and Traffic Analysis (NIDS)</p>
+        <p class="text-[13px] text-[#6B7280]">Authorised use only. Activity on this system is logged.</p>
+      </div>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/components.js"></script>
     <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/pages/login.js"></script>
   </body>
 </html>

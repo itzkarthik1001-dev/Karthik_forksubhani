@@ -4,24 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NIDS - Reports &amp; Compliance</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="../js/tailwind-config.js"></script>
+      <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
+    <script src="../js/config.js"></script>
   </head>
   <body class="bg-[#F4F6F8] font-sans text-[13px] text-[#101828] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]" data-page="reports">
     <div id="nids-sidebar-backdrop" class="nids-sidebar-backdrop" aria-hidden="true"></div>
@@ -35,7 +26,7 @@
           </div>
           <div class="flex flex-col leading-tight">
             <span class="text-[14px] font-semibold text-white tracking-wide">NIDS</span>
-            <span class="text-[11px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
+            <span class="text-[13px] text-[#98A2B3] tracking-normal">Intrusion Detection</span>
           </div>
         </div>
 
@@ -43,68 +34,68 @@
                     <nav class="flex flex-col gap-1" aria-label="Primary Navigation">
             <a class="nids-nav-item" data-nav-page="overview" href="overview.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">grid_view</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 <span>Overview</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="alerts" href="alerts.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">warning</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                 <span>Alerts</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded-[3px] text-[11px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none">14</span>
+              <span class="px-1.5 py-0.5 rounded-[3px] text-[13px] font-semibold bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] leading-none" id="sidebar-alerts-count" aria-live="polite">0</span>
             </a>
             <a class="nids-nav-item" data-nav-page="incident-response" href="incident-response.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">emergency_home</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 10h-3v8H5v-8H2L12 2z"/><path d="M12 10v4m0 2h.01"/></svg>
                 <span>Incident Response</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="analyse-file" href="analyse-file.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">upload_file</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
                 <span>Analyse File</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="models" href="models.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">memory</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
                 <span>Models</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="sensor-fleet" href="sensor-fleet.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">sensors</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>
                 <span>Sensor Fleet</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="reports" href="reports.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">assessment</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>Reports &amp; Compliance</span>
               </div>
             </a>
 
             <div class="my-2 border-t border-[#1E3A5F]"></div>
-            <div class="px-3 pb-1 pt-1">
-              <span class="text-[11px] font-medium tracking-[0.05em] uppercase text-[#64748B]">ADMINISTRATION</span>
+            <div class="px-3 pb-1 pt-1" data-admin-section>
+              <span class="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#94A3B8]">Administration</span>
             </div>
 
             <a class="nids-nav-item" data-nav-page="admin" href="admin.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">group</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
                 <span>Users &amp; Audit</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="settings" href="settings.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
                 <span>Settings</span>
               </div>
             </a>
             <a class="nids-nav-item" data-nav-page="profile" href="profile.html">
               <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 <span>Profile &amp; Security</span>
               </div>
             </a>
@@ -116,19 +107,19 @@
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2">
             <div class="w-8 h-8 rounded-full bg-[#1E3A5F] border border-[#2C4A73] flex items-center justify-center text-white shrink-0">
-              <span class="material-symbols-outlined text-[18px]">person</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="flex flex-col">
-              <span class="text-[13px] text-white font-medium leading-none">Sarah Jenkins</span>
+              <span class="text-[13px] text-white font-medium leading-none truncate" id="sidebar-user-name">—</span>
               <div class="mt-1">
-                <span class="inline-block px-1.5 py-0.5 rounded-[3px] text-[11px] text-[#C9D3E0] bg-[#1E3A5F] border border-[#2C4A73] leading-none">Analyst</span>
+                <span class="nids-badge-analyst text-[11px]" id="sidebar-user-role">—</span>
               </div>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between pt-1">
-          <span class="font-mono text-[11px] text-[#64748B]">App Engine</span>
-          <span class="font-mono text-[11px] text-[#64748B]">v1.0</span>
+          <span class="text-[12px] text-[#94A3B8]">App Engine</span>
+          <span class="text-[12px] text-[#94A3B8]">v1.0</span>
         </div>
       </div>
     </aside>
@@ -138,12 +129,12 @@
       <header class="nids-topbar">
         <div class="flex items-center gap-3">
           <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" class="nids-mobile-menu-btn w-8 h-8 items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7]">
-            <span class="material-symbols-outlined text-[20px]">menu</span>
+            <svg style="width:20px;height:20px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <h1 class="text-[16px] font-semibold text-[#101828] tracking-tight">Reports &amp; Compliance</h1>
           <span class="text-[#D9DEE5] nids-topbar-gateway">|</span>
-          <div class="nids-topbar-gateway flex items-center gap-2 font-mono text-[12px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
-            <span class="material-symbols-outlined text-[15px] text-[#475467]">router</span>
+          <div class="nids-topbar-gateway flex items-center gap-2 text-[13px] text-[#475467] bg-[#F2F4F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px]">
+            <svg style="width:15px;height:15px" class="nids-icon text-[#475467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="12" y1="6" x2="12" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg>
             <span class="font-medium text-[#101828]">Campus Border Gateway</span>
             <span class="text-[#98A2B3]">(eth0)</span>
           </div>
@@ -152,27 +143,28 @@
         <div class="flex items-center gap-4">
           <div class="nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#ECFDF3] border border-[#A7F3D0] text-[#027A48]">
             <span class="w-2 h-2 rounded-full bg-[#027A48]"></span>
-            <span class="text-[11px] font-semibold">Monitoring: Active</span>
+            <span class="text-[13px] font-semibold">Monitoring: Active</span>
           </div>
           <div class="relative">
             <button type="button" data-notifications-btn aria-label="Notifications" class="w-8 h-8 flex items-center justify-center rounded-[4px] border border-[#D9DEE5] bg-white text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] transition-colors">
-              <span class="material-symbols-outlined text-[18px]">notifications</span>
+              <svg style="width:18px;height:18px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
             </button>
-            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[10px] font-semibold leading-none">3</span>
+            <span class="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-[3px] bg-[#B42318] text-white text-[12px] font-semibold leading-none" id="topbar-notif-count">0</span>
           </div>
           <div class="h-5 w-px bg-[#D9DEE5] nids-topbar-user-info"></div>
           <div class="flex items-center gap-3">
             <div class="nids-topbar-user-info flex flex-col text-right">
-              <span class="text-[13px] text-[#101828] font-medium leading-none">Sarah Jenkins</span>
-              <span class="text-[11px] text-[#64748B] leading-none mt-1">Analyst</span>
+              <span class="text-[13px] text-[#101828] font-medium leading-none" id="topbar-user-name">—</span>
+              <span class="text-[13px] text-[#64748B] leading-none mt-1"><span id="topbar-user-role">—</span></span>
             </div>
-            <button type="button" data-logout-btn class="text-[12px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
-              <span class="material-symbols-outlined text-[16px]">logout</span>
+            <button type="button" data-logout-btn class="text-[13px] text-[#475467] hover:text-[#101828] px-2 py-1 rounded-[4px] hover:bg-[#F2F4F7] transition-colors flex items-center gap-1 font-medium">
+              <svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Logout</span>
             </button>
           </div>
         </div>
       </header>
+      <script src="../js/shell.js"></script>
 
 <main class="w-full pt-14 flex-1 bg-[#F4F6F8]"><div class="flex flex-col w-full">
 <!-- Top Command Context Bar -->
@@ -183,27 +175,27 @@
 <span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-surface-container text-on-surface-variant font-code-sm text-code-sm">EDITION: ACADEMIC R1</span>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-0.5">Security Reports &amp; Regulatory Compliance</h1>
-<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Generate scheduled threat intelligence summaries, executive risk briefings, and FERPA / ISO-27001 audit exports.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Generate scheduled threat intelligence summaries, executive risk briefings, and Privacy / ISO-27001 audit exports.</p>
 </div>
 <!-- Action Toolbar -->
 <div class="flex items-center flex-wrap gap-2.5 flex-shrink-0">
 <div class="relative inline-flex items-center">
-<span class="material-symbols-outlined text-[16px] text-tertiary absolute left-2.5 pointer-events-none">calendar_month</span>
-<select class="pl-8 pr-7 py-1.5 bg-surface font-body-sm text-body-sm text-on-surface rounded border-0 shadow-sm focus:ring-1 focus:ring-primary cursor-pointer hover:bg-surface-container-low transition-colors appearance-none">
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+<select class="nids-select nids-select-icon bg-surface font-body-sm text-body-sm text-on-surface rounded border-0 shadow-sm focus:ring-1 focus:ring-primary cursor-pointer hover:bg-surface-container-low transition-colors appearance-none">
 <option selected="">Last 30 Days (01 May - 30 May 2026)</option>
 <option>Prior Quarter (Q1 2026: Jan - Mar)</option>
 <option>Academic Year-to-Date (Fall '25 - Spr '26)</option>
-<option>FERPA Compliance Cycle 2025-2026</option>
+<option>Privacy Compliance Cycle 2025-2026</option>
 <option>Custom Temporal Offset...</option>
 </select>
-<span class="material-symbols-outlined text-[16px] text-tertiary absolute right-2 pointer-events-none">expand_more</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary absolute right-2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </div>
 <button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface text-on-surface font-label-md text-label-md rounded shadow-sm hover:bg-surface-container-low transition-colors" id="openScheduleModal" type="button">
-<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
 <span>Configure Scheduled Digest</span>
 </button>
 <button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-primary-container text-on-primary font-label-md text-label-md rounded shadow-sm hover:bg-primary transition-colors" id="openGenerateModal" type="button">
-<span class="material-symbols-outlined text-[16px]">add_chart</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 <span>Generate Custom Report</span>
 </button>
 </div>
@@ -225,7 +217,7 @@
 <div class="flex items-start justify-between">
 <span class="font-label-sm text-label-sm uppercase text-outline">Executive Risk Index</span>
 <span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-surface-container-high text-primary font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[12px] mr-1">trending_down</span>-6 pts
+<svg class="nids-icon text-[13px] mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>-6 pts
             </span>
 </div>
 <div class="my-3 flex items-baseline gap-2">
@@ -244,12 +236,12 @@
 </svg>
 </div>
 </div>
-<!-- Card 2: FERPA Privacy Guard -->
+<!-- Card 2: Privacy Privacy Guard -->
 <div class="bg-surface-container-lowest p-4 rounded shadow-sm flex flex-col justify-between">
 <div class="flex items-start justify-between">
-<span class="font-label-sm text-label-sm uppercase text-outline">FERPA / Privacy Guard</span>
+<span class="font-label-sm text-label-sm uppercase text-outline">Privacy / Privacy Guard</span>
 <span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[12px] text-tertiary mr-1">verified_user</span>STRICT
+<svg class="nids-icon text-[13px] text-tertiary mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>STRICT
             </span>
 </div>
 <div class="my-3">
@@ -257,7 +249,7 @@
 <span class="font-code-table text-headline-lg font-bold text-on-surface">100.0%</span>
 <span class="font-label-md text-label-md text-tertiary">Compliant</span>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">All 64-byte payload truncation verified; zero PII payload retention detected in telemetry logs.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">All header-only payload truncation verified; header-only payload retention detected in telemetry logs.</p>
 </div>
 <div class="w-full bg-surface-container-highest rounded h-1.5 overflow-hidden">
 <div class="bg-primary h-full rounded" style="width: 100%"></div>
@@ -268,7 +260,7 @@
 <div class="flex items-start justify-between">
 <span class="font-label-sm text-label-sm uppercase text-outline">ISO-27001 Crypto Audit</span>
 <span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-surface-container-high text-primary font-label-sm text-label-sm">
-              WORM ACTIVE
+              Local ACTIVE
             </span>
 </div>
 <div class="my-3">
@@ -321,7 +313,7 @@
 <div>
 <div class="flex items-center justify-between gap-2">
 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-surface-container text-on-surface font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[14px] text-primary">schedule_send</span>
+<svg style="width:14px;height:14px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
 <span>AUTOMATED CADENCE</span>
 </span>
 <span class="font-code-sm text-code-sm text-outline">FREQ: 1st of Month // 00:00 UTC</span>
@@ -347,10 +339,10 @@
 <span class="font-code-sm text-code-sm text-outline">ID: TPL-EXEC-M01</span>
 <div class="flex items-center gap-2">
 <button class="px-2.5 py-1 text-on-surface font-label-md text-label-md rounded bg-surface hover:bg-surface-container-low transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px] text-tertiary">tune</span>Edit Schedule
+<svg style="width:15px;height:15px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>Edit Schedule
               </button>
 <button class="px-3 py-1 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary-container transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px]">download</span>Download PDF
+<svg style="width:15px;height:15px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDF
               </button>
 </div>
 </div>
@@ -360,7 +352,7 @@
 <div>
 <div class="flex items-center justify-between gap-2">
 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-surface-container text-on-surface font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[14px] text-primary">security</span>
+<svg style="width:14px;height:14px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 <span>AUDIT FRAMEWORK</span>
 </span>
 <span class="font-code-sm text-code-sm text-outline">MAPPING: ISO/IEC 27001:A.12.6</span>
@@ -386,10 +378,10 @@
 <span class="font-code-sm text-code-sm text-outline">ID: TPL-ISO-SUBNET-27</span>
 <div class="flex items-center gap-2">
 <button class="px-2.5 py-1 text-on-surface font-label-md text-label-md rounded bg-surface hover:bg-surface-container-low transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px] text-tertiary">visibility</span>View Summary
+<svg style="width:15px;height:15px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View Summary
               </button>
 <button class="px-3 py-1 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary-container transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px]">download</span>Download PDF
+<svg style="width:15px;height:15px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDF
               </button>
 </div>
 </div>
@@ -399,7 +391,7 @@
 <div>
 <div class="flex items-center justify-between gap-2">
 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-surface-container text-on-surface font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[14px] text-primary">psychology</span>
+<svg style="width:14px;height:14px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 16v4h6v-4"/><path d="M9 10h6"/></svg>
 <span>ML TELEMETRY &amp; DRIFT</span>
 </span>
 <span class="font-code-sm text-code-sm text-outline">ENGINE: XGB-RANDFOREST-V4</span>
@@ -425,10 +417,10 @@
 <span class="font-code-sm text-code-sm text-outline">ID: TPL-ML-DRIFT-90</span>
 <div class="flex items-center gap-2">
 <button class="px-2.5 py-1 text-on-surface font-label-md text-label-md rounded bg-surface hover:bg-surface-container-low transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px] text-tertiary">analytics</span>Re-evaluate
+<svg style="width:15px;height:15px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Re-evaluate
               </button>
 <button class="px-3 py-1 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary-container transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px]">download</span>Download CSV
+<svg style="width:15px;height:15px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CSV
               </button>
 </div>
 </div>
@@ -438,21 +430,21 @@
 <div>
 <div class="flex items-center justify-between gap-2">
 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-surface-container text-on-surface font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[14px] text-primary">policy</span>
+<svg style="width:14px;height:14px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 <span>STATUTORY COMPLIANCE</span>
 </span>
-<span class="font-code-sm text-code-sm text-outline">34 CFR PART 99 (FERPA)</span>
+<span class="font-code-sm text-code-sm text-outline">34 CFR PART 99 (Privacy)</span>
 </div>
 <h3 class="font-headline-md text-headline-md text-on-surface mt-2.5">Regulatory Data Privacy &amp; Packet Scrub Verification</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mt-1">Certified forensic log proving packet payload truncation precisely at the 64-byte L2/L3 boundary, certifying zero capture of student application layer credentials or PII.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Certified forensic log proving packet payload truncation precisely at the header-only L2/L3 boundary, certifying zero capture of student application layer credentials or PII.</p>
 <div class="mt-4 p-3 bg-surface-container-low rounded space-y-1.5">
 <div class="flex items-center justify-between font-code-sm text-code-sm">
 <span class="text-outline">SCRUB STATUS:</span>
-<span class="text-on-surface">Hardware Ring Buffer Enforced (eBPF Kernel Drop)</span>
+<span class="text-on-surface">Hardware Ring Buffer Enforced (Simulated Kernel Drop)</span>
 </div>
 <div class="flex items-center justify-between font-code-sm text-code-sm">
 <span class="text-outline">CRYPTO LEDGER:</span>
-<span class="text-on-surface">RFC-3161 Certified Timestamp Authority (Ed25519)</span>
+<span class="text-on-surface">RFC-3161 Certified Timestamp Authority (SHA-256)</span>
 </div>
 <div class="flex items-center justify-between font-code-sm text-code-sm">
 <span class="text-outline">AUDIT SAMPLING:</span>
@@ -461,13 +453,13 @@
 </div>
 </div>
 <div class="mt-5 pt-3 flex items-center justify-between">
-<span class="font-code-sm text-code-sm text-outline">ID: TPL-PRIV-FERPA-04</span>
+<span class="font-code-sm text-code-sm text-outline">ID: TPL-PRIV-Privacy-04</span>
 <div class="flex items-center gap-2">
 <button class="px-2.5 py-1 text-on-surface font-label-md text-label-md rounded bg-surface hover:bg-surface-container-low transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px] text-tertiary">fingerprint</span>Inspect Hashes
+<svg style="width:15px;height:15px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 00-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0118-6M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 019 5.2v2"/></svg>Inspect Hashes
               </button>
 <button class="px-3 py-1 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary-container transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px]">verified</span>Export Audit Packet
+<svg style="width:15px;height:15px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Export Audit Packet
               </button>
 </div>
 </div>
@@ -484,17 +476,17 @@
 </div>
 <div class="flex items-center gap-2">
 <div class="relative">
-<span class="material-symbols-outlined text-[15px] text-tertiary absolute left-2.5 top-2 pointer-events-none">search</span>
-<input class="pl-8 pr-3 py-1 bg-surface font-code-sm text-code-sm text-on-surface rounded border-0 shadow-sm focus:ring-1 focus:ring-primary w-64 placeholder:text-outline" placeholder="Filter reports or hash..." type="text"/>
+<svg style="width:15px;height:15px" class="nids-icon text-tertiary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input class="nids-input nids-input-icon pr-3 bg-surface text-[13px] text-on-surface rounded border-0 shadow-sm focus:ring-1 focus:ring-primary w-64 placeholder:text-outline" placeholder="Filter reports or hash..." type="text"/>
 </div>
 <button class="px-2.5 py-1 bg-surface hover:bg-surface-container-low text-on-surface font-label-md text-label-md rounded shadow-sm transition-colors flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px] text-tertiary">filter_list</span>
+<svg style="width:15px;height:15px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
 <span>Type: All</span>
 </button>
 </div>
 </div>
 <!-- Data Table -->
-<div class="overflow-x-auto">
+<div class="nids-table-wrap">
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider h-8">
@@ -512,7 +504,7 @@
 <!-- Row 1 -->
 <tr class="hover:bg-surface-container-low transition-colors">
 <td class="px-4 py-2.5 font-medium flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-tertiary">description</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
 <span class="text-on-surface">Monthly Threat Intelligence Digest - APR 2026</span>
 </td>
 <td class="px-3 py-2.5">
@@ -528,13 +520,13 @@
 <td class="px-4 py-2.5 text-right">
 <div class="inline-flex items-center gap-1.5">
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Inspect Cryptographic Hash" type="button">
-<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 00-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0118-6M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 019 5.2v2"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Share Dispatch" type="button">
-<span class="material-symbols-outlined text-[16px]">share</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-primary hover:text-on-primary-container" title="Download Document" type="button">
-<span class="material-symbols-outlined text-[16px]">download</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </button>
 </div>
 </td>
@@ -542,7 +534,7 @@
 <!-- Row 2 -->
 <tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
 <td class="px-4 py-2.5 font-medium flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-tertiary">shield</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 <span class="text-on-surface">ISO-27001 Subnet Intrusion Forensics Q1</span>
 </td>
 <td class="px-3 py-2.5">
@@ -554,17 +546,17 @@
 </td>
 <td class="px-3 py-2.5 font-code-sm text-code-sm text-right text-tertiary">8.1 MB</td>
 <td class="px-4 py-2.5 text-on-surface-variant font-code-sm text-code-sm">Academic Lab VLAN 40/42</td>
-<td class="px-3 py-2.5 text-tertiary">Sarah Jenkins (Analyst)</td>
+<td class="px-3 py-2.5 text-tertiary">—</td>
 <td class="px-4 py-2.5 text-right">
 <div class="inline-flex items-center gap-1.5">
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Inspect Cryptographic Hash" type="button">
-<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 00-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0118-6M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 019 5.2v2"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Share Dispatch" type="button">
-<span class="material-symbols-outlined text-[16px]">share</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-primary hover:text-on-primary-container" title="Download Document" type="button">
-<span class="material-symbols-outlined text-[16px]">download</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </button>
 </div>
 </td>
@@ -572,8 +564,8 @@
 <!-- Row 3 -->
 <tr class="hover:bg-surface-container-low transition-colors">
 <td class="px-4 py-2.5 font-medium flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-tertiary">table_chart</span>
-<span class="text-on-surface">FERPA Truncation Integrity Proof Ledger</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+<span class="text-on-surface">Privacy Truncation Integrity Proof Ledger</span>
 </td>
 <td class="px-3 py-2.5">
 <span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PRIVACY</span>
@@ -583,18 +575,18 @@
 <span class="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-surface-container text-tertiary font-code-sm text-code-sm font-semibold">JSON</span>
 </td>
 <td class="px-3 py-2.5 font-code-sm text-code-sm text-right text-tertiary">14.6 MB</td>
-<td class="px-4 py-2.5 text-on-surface-variant font-code-sm text-code-sm">Kernel Ring Buffer / eBPF Tap</td>
+<td class="px-4 py-2.5 text-on-surface-variant font-code-sm text-code-sm">Kernel Ring Buffer / Simulated Tap</td>
 <td class="px-3 py-2.5 text-tertiary">Auditor Token #881</td>
 <td class="px-4 py-2.5 text-right">
 <div class="inline-flex items-center gap-1.5">
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Inspect Cryptographic Hash" type="button">
-<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 00-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0118-6M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 019 5.2v2"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Share Dispatch" type="button">
-<span class="material-symbols-outlined text-[16px]">share</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-primary hover:text-on-primary-container" title="Download Document" type="button">
-<span class="material-symbols-outlined text-[16px]">download</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </button>
 </div>
 </td>
@@ -602,7 +594,7 @@
 <!-- Row 4 -->
 <tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
 <td class="px-4 py-2.5 font-medium flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-tertiary">tune</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
 <span class="text-on-surface">Model Precision &amp; SHAP Feature Attribution</span>
 </td>
 <td class="px-3 py-2.5">
@@ -618,13 +610,13 @@
 <td class="px-4 py-2.5 text-right">
 <div class="inline-flex items-center gap-1.5">
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Inspect Cryptographic Hash" type="button">
-<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 00-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0118-6M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 019 5.2v2"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Share Dispatch" type="button">
-<span class="material-symbols-outlined text-[16px]">share</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-primary hover:text-on-primary-container" title="Download Document" type="button">
-<span class="material-symbols-outlined text-[16px]">download</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </button>
 </div>
 </td>
@@ -632,7 +624,7 @@
 <!-- Row 5 -->
 <tr class="hover:bg-surface-container-low transition-colors">
 <td class="px-4 py-2.5 font-medium flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-tertiary">description</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
 <span class="text-on-surface">Monthly Threat Intelligence Digest - MAR 2026</span>
 </td>
 <td class="px-3 py-2.5">
@@ -648,13 +640,13 @@
 <td class="px-4 py-2.5 text-right">
 <div class="inline-flex items-center gap-1.5">
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Inspect Cryptographic Hash" type="button">
-<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 00-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0118-6M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 019 5.2v2"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Share Dispatch" type="button">
-<span class="material-symbols-outlined text-[16px]">share</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-primary hover:text-on-primary-container" title="Download Document" type="button">
-<span class="material-symbols-outlined text-[16px]">download</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </button>
 </div>
 </td>
@@ -662,7 +654,7 @@
 <!-- Row 6 -->
 <tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
 <td class="px-4 py-2.5 font-medium flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px] text-tertiary">gavel</span>
+<svg style="width:16px;height:16px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 13l-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 010-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>
 <span class="text-on-surface">Administrative Subnet Penetration Assessment</span>
 </td>
 <td class="px-3 py-2.5">
@@ -674,17 +666,17 @@
 </td>
 <td class="px-3 py-2.5 font-code-sm text-code-sm text-right text-tertiary">4.9 MB</td>
 <td class="px-4 py-2.5 text-on-surface-variant font-code-sm text-code-sm">Payroll &amp; Registrar Core</td>
-<td class="px-3 py-2.5 text-tertiary">M. Chen (Sec Lead)</td>
+<td class="px-3 py-2.5 text-tertiary">Administrator</td>
 <td class="px-4 py-2.5 text-right">
 <div class="inline-flex items-center gap-1.5">
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Inspect Cryptographic Hash" type="button">
-<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 00-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0118-6M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 019 5.2v2"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-tertiary hover:text-on-surface" title="Share Dispatch" type="button">
-<span class="material-symbols-outlined text-[16px]">share</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
 </button>
 <button class="p-1 hover:bg-surface-container rounded text-primary hover:text-on-primary-container" title="Download Document" type="button">
-<span class="material-symbols-outlined text-[16px]">download</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </button>
 </div>
 </td>
@@ -694,7 +686,7 @@
 </div>
 <!-- Table Footer / Pagination -->
 <div class="p-3 bg-surface-container-low flex flex-col sm:flex-row items-center justify-between text-code-sm text-outline font-code-sm">
-<span>ARCHIVE FINGERPRINT: 4b1f...89e2 (IMMUTABLE WORM RECORD: VERIFIED)</span>
+<span>ARCHIVE FINGERPRINT: 4b1f...89e2 (IMMUTABLE Local RECORD: VERIFIED)</span>
 <div class="flex items-center gap-3 mt-2 sm:mt-0">
 <span>Showing 1-6 of 42 archived outputs</span>
 <div class="inline-flex rounded shadow-sm">
@@ -721,7 +713,7 @@
 <span>TSA VALID: RFC-3161 TIMESTAMPED</span>
 </span>
 <button class="px-2.5 py-1 text-on-surface font-label-md text-label-md rounded bg-surface hover:bg-surface-container-low transition-colors inline-flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[15px] text-tertiary">refresh</span>Refresh Merkle Root
+<svg style="width:15px;height:15px" class="nids-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>Refresh Merkle Root
           </button>
 </div>
 </div>
@@ -729,7 +721,7 @@
 <div class="p-3 bg-[#0A1626] text-[#C9D3E0] rounded font-code-sm text-code-sm space-y-1.5 overflow-x-auto">
 <div class="flex items-center justify-between text-outline pb-1">
 <span>MERKLE ROOT HASH CHAIN (BLOCK #914,802 → #914,808)</span>
-<span>CURVE: Ed25519-SHA512</span>
+<span>CURVE: SHA-256-SHA512</span>
 </div>
 <div class="grid grid-cols-12 gap-2 text-[#98A2B3]">
 <span class="col-span-2 text-on-surface-variant font-medium">OFFSET</span>
@@ -753,7 +745,7 @@
 </div>
 </div>
 <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between text-body-sm text-on-surface-variant gap-2">
-<p>FERPA Data Guard: All logged session packets are truncated to 64 bytes at the NIC driver ring buffer. No unencrypted student credentials or L7 payloads are retained on disk.</p>
+<p>Privacy Data Guard: All logged session packets are truncated to 64 bytes at the NIC driver ring buffer. No unencrypted student credentials or L7 payloads are retained on disk.</p>
 <button class="font-label-md text-label-md text-primary hover:text-primary-container text-left sm:text-right flex-shrink-0" type="button">Download Attestation Certificate (.crt) →</button>
 </div>
 </section>
@@ -763,14 +755,14 @@
 <div class="bg-surface-container-lowest rounded shadow-xl w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
 <div class="px-5 py-4 bg-surface-container-low flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[20px]">add_chart</span>
+<svg style="width:20px;height:20px" class="nids-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 <div>
 <h2 class="font-headline-sm text-headline-sm text-on-surface">Generate Custom On-Demand Report</h2>
 <span class="font-code-sm text-code-sm text-outline">SEC-ENG ARCHIVE COMPLIANCE EXPORT</span>
 </div>
 </div>
 <button class="p-1 rounded text-tertiary hover:text-on-surface hover:bg-surface-container transition-colors" id="closeGenerateModal" type="button">
-<span class="material-symbols-outlined text-[20px]">close</span>
+<svg style="width:20px;height:20px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 </div>
 <div class="p-6 space-y-5">
@@ -803,7 +795,7 @@
 <input class="mt-0.5 text-primary focus:ring-primary rounded-full" name="report_scope" type="radio" value="forensic"/>
 <div class="flex flex-col">
 <span class="font-title-md text-title-md text-on-surface">Full Forensic Archive</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Complete WORM immutable cryptographic state ledger</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Complete Local immutable cryptographic state ledger</span>
 </div>
 </label>
 </div>
@@ -830,7 +822,7 @@
 <input class="text-primary focus:ring-primary" name="output_format" type="radio" value="json"/>
 <div class="flex flex-col">
 <span class="font-title-md text-title-md text-on-surface">Raw JSON</span>
-<span class="font-code-sm text-code-sm text-outline">RFC-5424 schema</span>
+<span class="font-code-sm text-code-sm text-outline">CSV/JSON schema</span>
 </div>
 </label>
 </div>
@@ -839,7 +831,7 @@
 <div class="grid grid-cols-2 gap-4">
 <div>
 <label class="block font-label-md text-label-md text-on-surface mb-1">Temporal Window</label>
-<select class="w-full bg-surface font-body-sm text-body-sm text-on-surface rounded p-2 focus:ring-1 focus:ring-primary">
+<select class="nids-select w-full bg-surface font-body-sm text-body-sm text-on-surface rounded p-2 focus:ring-1 focus:ring-primary">
 <option>Last 30 Days (01 May - 30 May 2026)</option>
 <option>Last 7 Days (23 May - 30 May 2026)</option>
 <option>Current Academic Quarter (Spring 2026)</option>
@@ -848,7 +840,7 @@
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface mb-1">VLAN Scope Filter</label>
-<select class="w-full bg-surface font-body-sm text-body-sm text-on-surface rounded p-2 focus:ring-1 focus:ring-primary">
+<select class="nids-select w-full bg-surface font-body-sm text-body-sm text-on-surface rounded p-2 focus:ring-1 focus:ring-primary">
 <option>All Monitored Interfaces (eth0, eth1, vlan10..90)</option>
 <option>VLAN 10: Administrative Core</option>
 <option>VLAN 40: Computer Science Research Labs</option>
@@ -861,9 +853,9 @@
 <div class="p-3 bg-surface-container-low rounded flex items-center justify-between">
 <label class="flex items-center gap-2 cursor-pointer">
 <input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/>
-<span class="font-body-sm text-body-sm text-on-surface">Include Ed25519 Cryptographic Attestation Signature &amp; SHA-256 Ledger Block</span>
+<span class="font-body-sm text-body-sm text-on-surface">Include SHA-256 Cryptographic Attestation Signature &amp; SHA-256 Ledger Block</span>
 </label>
-<span class="font-code-sm text-code-sm text-tertiary">FERPA COMPLIANT</span>
+<span class="font-code-sm text-code-sm text-tertiary">Privacy COMPLIANT</span>
 </div>
 </div>
 <!-- Modal Footer -->
@@ -874,7 +866,7 @@
             Cancel
           </button>
 <button class="px-4 py-1.5 bg-primary-container text-on-primary font-label-md text-label-md rounded hover:bg-primary transition-colors flex items-center gap-1.5" id="confirmGenerateBtn" type="button">
-<span class="material-symbols-outlined text-[16px]">bolt</span>
+<svg style="width:16px;height:16px" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
 <span>Execute &amp; Compile Report</span>
 </button>
 </div>
@@ -886,7 +878,10 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
+    <script src="../js/config.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/auth.js"></script>
     <script src="../js/components.js"></script>
     <script src="../js/charts.js"></script>
     <script src="../js/main.js"></script>

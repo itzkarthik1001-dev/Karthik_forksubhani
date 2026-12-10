@@ -13,12 +13,13 @@
   --color-navy-700: #1E3A5F;
   --color-navy-border: #2C4A73;
 
-  /* Text hierarchy */
-  --color-text-primary: #101828;
-  --color-text-secondary: #475467;
-  --color-text-muted: #64748B;
-  --color-text-faint: #98A2B3;
-  --color-sidebar-text: #C9D3E0;
+  /* Text hierarchy (4.5:1+ contrast on light surfaces) */
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #4B5563;
+  --color-text-faint: #4B5563;
+  --color-sidebar-text: #E2E8F0;
+  --color-sidebar-muted: #94A3B8;
 
   /* Borders */
   --color-border: #D9DEE5;
@@ -52,18 +53,20 @@
   --color-r2l: #0F766E;
   --color-u2r: #A16207;
 
-  /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  /* Offline-safe system typography */
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-ui: var(--font-sans);
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
 
-  /* Spacing & Layout */
-  --sidebar-width: 232px;
-  --topbar-height: 56px;
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
+  /* Spacing & Layout (4/8/12/16/24/32px scale) */
+  --sidebar-width: 240px;
+  --topbar-height: 64px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
 
   /* Radii */
   --radius-xs: 3px;

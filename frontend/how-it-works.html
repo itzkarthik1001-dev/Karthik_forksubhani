@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How it works — NIDS Platform</title>
+  <meta name="description" content="Chapter-by-chapter visual guide to how the NIDS captures traffic, aggregates flows, extracts features, and raises rule-based alerts." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/nids-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <div id="spatial-stage" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <a href="index.html" class="brand-mark">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </span>
+      <span>NIDS <span style="font-weight: 500; color: var(--ink-muted);">Platform</span></span>
+    </a>
+
+    <nav aria-label="Primary site navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+        <li><a href="walkthrough.html">Project walkthrough</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <a href="index.html#signin" class="btn btn-primary">Sign In</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="how-it-works.html" aria-current="page">How it works</a>
+    <a href="walkthrough.html">Project walkthrough</a>
+    <a href="index.html#signin" class="btn btn-primary" style="margin-top: 4px;">Sign In</a>
+  </nav>
+
+  <main class="content-shell">
+    <header class="page-header">
+      <div class="page-kicker">System Pipeline Story</div>
+      <h1>How it works</h1>
+      <p class="page-subtitle">An eight-chapter visual walkthrough of how NIDS observes traffic, builds flows, applies rule-based detection, and prepares for future ML integration.</p>
+    </header>
+
+    <section class="content-card" id="chapter-1">
+      <span class="chapter-badge">Chapter 1 · Network Environment</span>
+      <h2>1. Network Environment</h2>
+      <p>Modern campus and enterprise networks connect workstations, web gateways, identity servers, and routers. Firewalls filter traffic at the perimeter, but lateral probes, floods, and credential brute-force attempts inside the network require continuous passive visibility.</p>
+      <div class="arch-flow">
+        <div class="arch-split">
+          <div class="arch-box">Client Hosts &amp; Subnets<small>Workstations, IoT, Lab Nodes</small></div>
+          <div class="arch-box">Core Services<small>Web Gateway, Auth Directory, DB</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card" id="chapter-2">
+      <span class="chapter-badge">Chapter 2 · Traffic Observation</span>
+      <h2>2. Network Traffic Observation</h2>
+      <p>An administrator selects an authorised network interface (or SPAN/TAP mirror port). NIDS uses Scapy/Npcap in passive mode to inspect L2–L4 packet headers without injecting traffic or storing application payloads.</p>
+      <div class="arch-flow">
+        <div class="arch-box">Authorised Interface (SPAN / TAP / Host)<small>Passive header-only capture</small></div>
+      </div>
+    </section>
+
+    <section class="content-card" id="chapter-3">
+      <span class="chapter-badge">Chapter 3 · Packet &amp; Flow Analysis</span>
+      <h2>3. Packet and Flow Analysis</h2>
+      <p>Individual packets are grouped by 5-tuple (source IP, destination IP, source port, destination port, protocol) into rolling flow summaries counting packets, bytes, duration, and TCP flags (SYN, ACK, RST, FIN).</p>
+      <div class="arch-flow">
+        <div class="arch-box">Raw Packet Headers<small>src_ip, dst_ip, ports, protocol, flags</small></div>
+        <div class="arch-arrow" aria-hidden="true">&darr;</div>
+        <div class="arch-box">Flow Aggregation Window<small>Packets, bytes, duration_s, TCP flag ratios</small></div>
+      </div>
+    </section>
+
+    <section class="content-card" id="chapter-4">
+      <span class="chapter-badge">Chapter 4 · Feature Extraction</span>
+      <h2>4. Feature Extraction</h2>
+      <p>Each aggregated flow is transformed into a structured 41-feature vector aligned with the NSL-KDD schema (including connection counts, service ratios, and SYN error rates) so both rule-based checks and future ML models share one input format.</p>
+      <div class="arch-flow">
+        <div class="arch-box">41-Feature Vector<small>duration, protocol_type, service, flag, count, serror_rate, dst_host_srv_count...</small></div>
+      </div>
+    </section>
+
+    <section class="content-card" id="chapter-5">
+      <span class="chapter-badge">Chapter 5 · Threat Detection</span>
+      <h2>5. Threat Detection (Rule-Based Engine)</h2>
+      <p>Because the four planned ML models are not trained yet, NIDS evaluates flows using an explainable rule-based engine with configurable thresholds: sustained SYN floods (DoS), rapid multi-port scanning (Probe), and repeated remote-access attempts (R2L). Normal traffic is counted without generating false-positive alerts.</p>
+      <div class="arch-flow">
+        <div class="arch-split">
+          <div class="arch-box">Suspicious Pattern<small>Threshold breached → Alert candidate</small></div>
+          <div class="arch-box">Normal Traffic<small>Increment allowed flow counter</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card" id="chapter-6">
+      <span class="chapter-badge">Chapter 6 · Alert Generation</span>
+      <h2>6. Alert Generation &amp; Prioritisation</h2>
+      <p>Confirmed rule matches are scored by severity weight and confidence into High, Medium, or Low priority, persisted to SQLite, and paired with top contributing features so analysts see the most urgent events first.</p>
+      <div class="arch-flow">
+        <div class="arch-box">Priority Scoring &amp; Persistence<small>Alert ID, Timestamp, Src/Dst IP, Priority, Evidence, Review Status</small></div>
+      </div>
+    </section>
+
+    <section class="content-card" id="chapter-7">
+      <span class="chapter-badge">Chapter 7 · Monitoring Dashboard</span>
+      <h2>7. Monitoring Dashboard</h2>
+      <p>Authenticated operators view live packet/flow streams over Server-Sent Events (SSE), inspect Overview KPIs filtered by time range, triage alerts as Confirmed or False Positive, and check interface visibility in Monitor Coverage.</p>
+      <div class="arch-flow">
+        <div class="arch-box">Flask REST + SSE API &rarr; Operator Console<small>Overview, Live Monitoring, Alerts, Monitor Coverage</small></div>
+      </div>
+    </section>
+
+    <section class="content-card" id="chapter-8">
+      <span class="chapter-badge">Chapter 8 · Future Work</span>
+      <h2>8. Future Machine Learning Integration <span class="badge-planned">Planned</span></h2>
+      <p>Four machine learning and deep learning models — <strong>Random Forest</strong>, <strong>XGBoost</strong>, <strong>LSTM</strong>, and <strong>Transformer</strong> — are planned for future integration alongside SHAP and DeepLIFT explanations. <strong>None of these four models have been trained or integrated yet</strong>; live capture and rule-based detection operate independently today.</p>
+    </section>
+
+    <div class="overview-band">
+      <div>
+        <div class="overview-band-kicker">PROJECT OVERVIEW</div>
+        <h3>Explainable intrusion detection for modern networks.</h3>
+        <p>Explore the full academic specification in Project Walkthrough or request a demonstration on Contact Us.</p>
+      </div>
+      <a href="walkthrough.html" class="btn btn-white">Project walkthrough</a>
+    </div>
+
+    <footer class="site-footer-grid-wrap">
+      <div class="site-footer-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom: 10px;">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span>NIDS</span>
+          </div>
+          <p style="font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5;">
+            Network intrusion detection and traffic analysis for modern networks.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PLATFORM</div>
+          <ul class="footer-col-list">
+            <li><a href="index.html#scene-01">Overview</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+            <li><a href="index.html#scene-06">Architecture</a></li>
+            <li><a href="index.html#scene-05">Detection Models</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PROJECT</div>
+          <ul class="footer-col-list">
+            <li><a href="walkthrough.html#problem-statement">Problem Statement</a></li>
+            <li><a href="walkthrough.html#objectives">Objectives</a></li>
+            <li><a href="walkthrough.html#implementation-plan">Implementation Plan</a></li>
+            <li><a href="walkthrough.html#future-enhancements">Future Enhancements</a></li>
+          </ul>
+        </div>
+
+        <div id="contact">
+          <div class="footer-col-title">ORGANISATION</div>
+          <ul class="footer-col-list">
+            <li>Dr.ACS College of Engineering</li>
+            <li>Department of Cybersecurity and Artificial Intelligence</li>
+            <li>Bengaluru, Karnataka</li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/pages/background.js"></script>
+</body>
+</html>

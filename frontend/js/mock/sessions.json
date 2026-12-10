@@ -1,0 +1,28 @@
+{
+  "sessions": [
+    {
+      "id": "SES-01",
+      "device": "Windows \u00b7 Edge Browser",
+      "ip": "10.0.2.14",
+      "started": "Today, 08:14 UTC",
+      "lastActive": "Active now",
+      "current": true
+    },
+    {
+      "id": "SES-02",
+      "device": "Linux \u00b7 SOC Terminal",
+      "ip": "10.0.2.21",
+      "started": "Today, 06:30 UTC",
+      "lastActive": "2 hours ago",
+      "current": false
+    },
+    {
+      "id": "SES-03",
+      "device": "Windows \u00b7 Firefox ESR",
+      "ip": "10.0.2.35",
+      "started": "Yesterday, 19:10 UTC",
+      "lastActive": "14 hours ago",
+      "current": false
+    }
+  ]
+}
