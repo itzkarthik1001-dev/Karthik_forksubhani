@@ -24,7 +24,11 @@
   }
 
   function ok(data) { return { ok: true, data: data }; }
-  function fail(msg) { return { ok: false, error: msg || 'Request failed.' }; }
+  function fail(msg, fieldErrors) {
+    var result = { ok: false, error: msg || 'Request failed.' };
+    if (fieldErrors) result.fieldErrors = fieldErrors;
+    return result;
+  }
 
   function wait(ms) {
     return new Promise(function (resolve) { setTimeout(resolve, ms || MOCK_DELAY_MS); });
@@ -58,7 +62,10 @@
                 window.NidsAuth.goToLogin();
               }
             }
-            return fail('HTTP ' + r.status + ' at ' + url + ': ' + detail);
+            return fail(
+              'HTTP ' + r.status + ' at ' + url + ': ' + detail,
+              payload.fieldErrors || null
+            );
           }
           return ok(payload.data !== undefined ? payload.data : payload);
         });
@@ -794,6 +801,9 @@
       if (!getConfig().USE_MOCK) return realFetch('POST', '/admin/users', payload);
       return wait().then(ensureMockState).then(function (s) {
         if (!window.NidsAuth || !window.NidsAuth.isAdmin()) return fail('Not authorised.');
+        if (!payload || typeof payload.password !== 'string' || payload.password === '') {
+          return fail('Temporary password is required.', { password: 'Temporary password is required.' });
+        }
         if (s.users.some(function (u) { return u.email.toLowerCase() === String(payload.email).toLowerCase(); })) {
           return fail('A user with this email already exists.');
         }
@@ -801,7 +811,7 @@
           id: 'usr-' + String(s.users.length + 1).padStart(3, '0'),
           name: payload.name,
           email: payload.email,
-          password: payload.password || 'NidsTemp2026!',
+          password: payload.password,
           role: payload.role === 'Admin' ? 'Admin' : 'Analyst',
           jobTitle: payload.jobTitle || (payload.role === 'Admin' ? 'NIDS Administrator' : 'SOC Security Analyst'),
           shift: payload.shift || 'Day Shift (08:00–16:00 UTC)',
@@ -809,6 +819,8 @@
           gateway: 'Campus Border Gateway (eth0)',
           status: 'Active',
           mfaEnabled: true,
+          mfaConfirmed: false,
+          mustChangePassword: true,
           canDownloadReports: payload.role === 'Admin' ? true : !!payload.canDownloadReports,
           lastLogin: null,
         };
@@ -879,8 +891,8 @@
       });
     },
 
-    resetUserMfa: function (id) {
-      if (!getConfig().USE_MOCK) return realFetch('POST', '/admin/users/' + encodeURIComponent(id) + '/reset-mfa');
+    resetUserMfa: function (id, payload) {
+      if (!getConfig().USE_MOCK) return realFetch('POST', '/admin/users/' + encodeURIComponent(id) + '/reset-mfa', payload || {});
       return wait().then(ensureMockState).then(function (s) {
         if (!window.NidsAuth || !window.NidsAuth.isAdmin()) return fail('Not authorised.');
         var u = s.users.find(function (x) { return x.id === id; });

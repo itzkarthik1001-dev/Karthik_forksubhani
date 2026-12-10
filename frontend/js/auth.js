@@ -19,7 +19,12 @@
     try { return sessionStorage.getItem(key); } catch (e) { return null; }
   }
   function _set(key, val) {
-    try { sessionStorage.setItem(key, val); } catch (e) {}
+    try {
+      sessionStorage.setItem(key, val);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   function _del(key) {
     try { sessionStorage.removeItem(key); } catch (e) {}
@@ -92,10 +97,11 @@
       memToken = token;
       memUser = user || {};
       memExpiry = exp;
-      _set(TOKEN_KEY, token);
-      _set(USER_KEY, JSON.stringify(memUser));
-      _set(EXPIRY_KEY, String(exp));
+      var tokenSaved = _set(TOKEN_KEY, token);
+      var userSaved = _set(USER_KEY, JSON.stringify(memUser));
+      var expirySaved = _set(EXPIRY_KEY, String(exp));
       _del(PENDING_OTP_KEY);
+      return tokenSaved && userSaved && expirySaved;
     },
 
     updateCurrentUser: function (patch) {
@@ -123,14 +129,30 @@
       _del(PENDING_OTP_KEY);
     },
 
-    setPendingOtp: function (otpSessionToken, email, setup) {
-      _set(PENDING_OTP_KEY, JSON.stringify({ otpSessionToken: otpSessionToken, email: email, setup: setup || null }));
+    setPendingOtp: function (otpSessionToken, email, setup, expiresInSeconds) {
+      var expiresAt = Date.now() + (Number(expiresInSeconds || 600) * 1000);
+      return _set(PENDING_OTP_KEY, JSON.stringify({
+        otpSessionToken: otpSessionToken,
+        email: email,
+        setup: setup || null,
+        expiresAt: expiresAt,
+      }));
     },
 
     getPendingOtp: function () {
       var raw = _get(PENDING_OTP_KEY);
       if (!raw) return null;
-      try { return JSON.parse(raw); } catch (e) { return null; }
+      try {
+        var pending = JSON.parse(raw);
+        if (pending.expiresAt && Date.now() > Number(pending.expiresAt)) {
+          _del(PENDING_OTP_KEY);
+          return null;
+        }
+        return pending;
+      } catch (e) {
+        _del(PENDING_OTP_KEY);
+        return null;
+      }
     },
 
     clearPendingOtp: function () {

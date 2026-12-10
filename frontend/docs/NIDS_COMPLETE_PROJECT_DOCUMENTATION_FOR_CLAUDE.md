@@ -203,7 +203,7 @@ The Flask backend exposes **51 route rules** under `/api/v1`:
 
 ## 10. Implementation Details
 
-- **Environment Configuration (`backend/config.py`):** Requires `NIDS_SECRET_KEY`; configures `NIDS_ENV`, `NIDS_DB_PATH`, timeouts (`SESSION_IDLE_SECONDS=1800`, `SESSION_MAX_SECONDS=43200`, `OTP_SESSION_SECONDS=120`), lockout (`5` failures -> `900s`), IP rate limit (`20` / `900s`), and `NIDS_CORS_ORIGINS`.
+- **Environment Configuration (`backend/config.py`):** Requires `NIDS_SECRET_KEY`; configures `NIDS_ENV`, `NIDS_DB_PATH`, timeouts (`SESSION_IDLE_SECONDS=1800`, `SESSION_MAX_SECONDS=43200`, `OTP_SESSION_SECONDS=600` by default), lockout (`5` failures -> `900s`), IP rate limit (`20` / `900s`), and `NIDS_CORS_ORIGINS`.
 - **Unused Legacy Code:** `backend/detection_engine.py` (`RuleDetectionEngine`) and `frontend/js/mock/*.json` (when `USE_MOCK = false`) remain on disk but are not executed in live mode.
 
 ---

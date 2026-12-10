@@ -7,14 +7,28 @@ document.addEventListener('DOMContentLoaded', function () {
   var pending = window.NidsAuth ? window.NidsAuth.getPendingOtp() : null;
   var otpSessionToken = pending && (pending.otpSessionToken || pending.tempToken);
   if (!otpSessionToken) {
-    window.location.href = '../index.html#signin';
+    var missingError = document.getElementById('otp-error');
+    var missingErrorText = document.getElementById('otp-error-text');
+    var missingForm = document.getElementById('otpForm');
+    if (missingErrorText) {
+      missingErrorText.textContent = 'The sign-in challenge is missing or expired. Return to sign in and try again.';
+    }
+    if (missingError) {
+      missingError.classList.remove('hidden');
+      missingError.classList.add('flex');
+    }
+    if (missingForm) missingForm.classList.add('hidden');
     return;
   }
 
   var email = (pending && pending.email) || (pending && pending.user && pending.user.email) || '';
   var sub = document.getElementById('otp-subtitle');
-  if (sub && email) {
-    sub.textContent = 'Enter the 6-digit authenticator code for ' + email + '.';
+  if (sub) {
+    sub.textContent = pending.setup
+      ? 'Scan this QR code once with Google Authenticator to enroll' + (email ? ' ' + email : '') +
+        ', then enter a fresh 6-digit code at every sign-in.'
+      : 'Enter the current 6-digit code from Google Authenticator' + (email ? ' for ' + email : '') +
+        '. A fresh code is required every sign-in; the QR code is only for initial setup.';
   }
 
   var setupBox = document.getElementById('otp-setup-box');
@@ -24,7 +38,19 @@ document.addEventListener('DOMContentLoaded', function () {
   var copySecretBtn = document.getElementById('copySecretBtn');
   if (pending && pending.setup && pending.setup.secret && setupBox) {
     setupBox.classList.remove('hidden');
-    if (setupQrImg && pending.setup.qrDataUri) setupQrImg.src = pending.setup.qrDataUri;
+    var qrFallback = document.getElementById('otp-qr-fallback');
+    if (setupQrImg) {
+      setupQrImg.addEventListener('error', function () {
+        setupQrImg.classList.add('hidden');
+        if (qrFallback) qrFallback.classList.remove('hidden');
+      });
+      if (pending.setup.qrDataUri) {
+        setupQrImg.src = pending.setup.qrDataUri;
+      } else {
+        setupQrImg.classList.add('hidden');
+        if (qrFallback) qrFallback.classList.remove('hidden');
+      }
+    }
     if (setupSecret) setupSecret.textContent = pending.setup.secret;
     if (setupUri) setupUri.textContent = pending.setup.otpUri || '';
     if (copySecretBtn) {
@@ -87,7 +113,14 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      window.NidsAuth.setSession(res.data.token, res.data.user, res.data.expiresAt);
+      if (!window.NidsAuth.setSession(res.data.token, res.data.user, res.data.expiresAt)) {
+        showErr('Verification succeeded, but the browser could not save the session. Enable site storage and sign in again.');
+        return;
+      }
+      if (res.data.user && res.data.user.mustChangePassword) {
+        window.location.href = 'profile.html?mustChangePassword=1';
+        return;
+      }
       window.location.href = window.NidsAuth.homeUrl();
     });
   }

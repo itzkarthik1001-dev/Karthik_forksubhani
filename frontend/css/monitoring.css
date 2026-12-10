@@ -152,8 +152,10 @@
   background-color: #FEF3C7;
   border: 1px solid #F59E0B;
   color: #78350F;
-  font-size: 13px;
-  font-weight: 500;
+}
+
+.nids-warn-banner.hidden {
+  display: none;
 }
 
 .nids-warn-banner {
@@ -203,6 +205,28 @@
   color: var(--color-high);
 }
 
+.nids-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.nids-status-tag--ok {
+  border-color: var(--color-low-border);
+  background: var(--color-low-bg);
+  color: var(--color-low);
+}
+.nids-status-tag--warn {
+  border-color: var(--color-medium-border);
+  background: var(--color-medium-bg);
+  color: var(--color-medium);
+}
+
 /* --------------------------------------------------------------------------
    Live Monitoring Grids & Feed
    -------------------------------------------------------------------------- */
@@ -221,8 +245,11 @@
 
 @media (min-width: 1024px) {
   .nids-mon-columns {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
     align-items: start;
+  }
+  .nids-mon-columns--alerts-collapsed {
+    grid-template-columns: minmax(0, 1fr) 48px;
   }
 }
 
@@ -247,17 +274,16 @@
 .nids-feed-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-height: 540px;
+  gap: 6px;
+  max-height: 260px;
   overflow-y: auto;
 }
 
 .nids-feed-item {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 8px 10px;
   background-color: var(--color-surface);
-  cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 .nids-feed-item:hover,
@@ -282,6 +308,136 @@
     transform: translateY(0);
     background-color: var(--color-surface);
   }
+}
+
+.nids-feed-item--compact {
+  cursor: default;
+}
+.nids-feed-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.nids-feed-summary-main {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nids-feed-summary-route {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+.nids-feed-details {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  white-space: pre-line;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.nids-feed-details-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nids-feed-original {
+  padding: 6px 0;
+  border-top: 1px solid var(--color-border);
+  white-space: pre-line;
+}
+.nids-feed-original:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.nids-alert-collapse-btn {
+  min-width: 58px;
+  height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nids-alert-panel--collapsed {
+  overflow: hidden;
+}
+.nids-alert-panel--collapsed .nids-alert-panel-heading,
+.nids-alert-panel--collapsed .nids-alert-all-link,
+.nids-alert-panel--collapsed .nids-alert-panel-body {
+  display: none;
+}
+.nids-alert-panel--collapsed > div:first-child {
+  border-bottom: 0;
+  justify-content: center;
+  padding: 8px;
+}
+
+.nids-live-flow-table {
+  max-height: 520px;
+  overflow-y: auto;
+  align-self: stretch;
+}
+.nids-live-flow-table table {
+  min-width: 1080px;
+}
+.nids-live-flow-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #F9FAFB;
+}
+.nids-live-flow-table tbody tr {
+  height: 48px;
+}
+.nids-live-flow-table tbody td {
+  height: 48px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+.nids-detector-cell {
+  min-width: 150px;
+  max-width: 220px;
+  vertical-align: top;
+}
+.nids-consolidated-cell {
+  min-width: 180px;
+  max-width: 260px;
+}
+.nids-detector-details {
+  font-size: 12px;
+}
+.nids-detector-details summary {
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.nids-detector-details-body {
+  margin-top: 6px;
+  white-space: pre-line;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+  max-width: 240px;
+  max-height: 180px;
+  overflow-y: auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -331,5 +487,23 @@
 @media (max-width: 640px) {
   .nids-mon-pad {
     padding: 12px !important;
+  }
+  .nids-feed-summary {
+    grid-template-columns: 1fr;
+  }
+  .nids-feed-summary-route {
+    text-align: left;
+  }
+  .nids-feed-list {
+    max-height: 260px;
+  }
+  .nids-live-flow-table {
+    max-height: 380px;
+  }
+  .nids-mon-columns {
+    grid-template-columns: 1fr;
+  }
+  .nids-alert-panel {
+    max-height: none;
   }
 }

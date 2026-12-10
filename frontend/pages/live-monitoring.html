@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/pages.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
-    <link rel="stylesheet" href="../css/monitoring.css" />
+    <link rel="stylesheet" href="../css/monitoring.css?v=20261210-status-banner" />
     <script>(function(){document.documentElement.className+=" nids-preload";try{window.__NIDS_USER__=JSON.parse(sessionStorage.getItem("nids_user")||"null");}catch(e){}})();</script>
     <script src="../js/config.js"></script>
   </head>
@@ -22,23 +22,23 @@
 
     <div class="nids-main-shell">
       <header class="nids-topbar"></header>
-      <script src="../js/shell.js"></script>
+      <script src="../js/shell.js?v=20261210-status-fix"></script>
 
       <main class="w-full pt-14 flex-1 bg-[#F4F6F8]">
         <div class="max-w-[1440px] mx-auto p-6 nids-mon-pad space-y-4">
-          <!-- Detector Status Banner (when planned ML models are not loaded) -->
+          <!-- All live results are monitor-only; ML outputs are experimental. -->
           <div id="mon-detector-banner" class="nids-sim-banner hidden" role="status">
             <div class="flex items-center gap-2">
-              <span class="nids-badge nids-badge-info">Rule-based engine</span>
-              <span>Rule-based passive packet capture is active. Planned ML models (Random Forest, XGBoost, LSTM, Transformer) are not trained yet and are not required for live monitoring.</span>
+              <span class="nids-badge nids-badge-info">Experimental models</span>
+              <span id="mon-detector-banner-text">Live model results are experimental because NSL-KDD training features do not fully match live-extracted feature semantics.</span>
             </div>
           </div>
 
-          <!-- Real Error / Service Unreachable Banner -->
+          <!-- Component-specific service status banner -->
           <div id="mon-alert-banner" class="nids-warn-banner hidden" role="alert">
             <div class="flex items-center gap-2">
               <svg style="width:18px;height:18px;flex-shrink:0" class="nids-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-              <span id="mon-alert-banner-text">Service error</span>
+              <span id="mon-alert-banner-text">Status unavailable</span>
             </div>
           </div>
 
@@ -93,9 +93,13 @@
                   <span>Duration: <strong id="mon-uptime" class="text-[#101828] nids-kpi-num">00:00:00</strong></span>
                   <span>Last update: <strong id="mon-last-update" class="text-[#101828]">—</strong></span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span id="mon-conn-dot" class="w-2 h-2 rounded-full bg-[#98A2B3]" aria-hidden="true"></span>
-                  <span id="mon-conn-text">Connecting...</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="mon-api-status" class="nids-status-tag">API: Checking</span>
+                  <span id="mon-live-status" class="nids-status-tag">
+                    <span id="mon-conn-dot" class="w-2 h-2 rounded-full bg-[#98A2B3]" aria-hidden="true"></span>
+                    <span id="mon-conn-text">Live updates: Connecting</span>
+                  </span>
+                  <span id="mon-model-status" class="nids-status-tag">Models: Checking</span>
                 </div>
               </div>
             </section>
@@ -113,14 +117,14 @@
                 <div class="text-[12px] text-[#64748B]">5-tuple windows</div>
               </div>
               <div class="nids-card p-4">
-                <div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">Normal allowed</div>
+                <div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">No rule alert</div>
                 <div id="kpi-mon-allowed" class="nids-kpi-num text-[24px] leading-8 font-semibold text-[#027A48] my-1">0</div>
-                <div class="text-[12px] text-[#64748B]">not stored as alerts</div>
+                <div class="text-[12px] text-[#64748B]">rule engine returned Normal</div>
               </div>
               <div class="nids-card p-4">
                 <div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">Alerts created</div>
                 <div id="kpi-mon-alerts" class="nids-kpi-num text-[24px] leading-8 font-semibold text-[#B42318] my-1">0</div>
-                <div class="text-[12px] text-[#64748B]">from loaded detector</div>
+                <div class="text-[12px] text-[#64748B]">from matched rules</div>
               </div>
             </section>
 
@@ -152,7 +156,7 @@
                   </div>
                 </div>
 
-                <div class="nids-table-wrap">
+                <div class="nids-table-wrap nids-live-flow-table">
                   <table>
                     <thead>
                       <tr class="bg-[#F9FAFB] border-b border-[#D9DEE5] text-[12px] font-semibold text-[#475467]">
@@ -165,7 +169,12 @@
                         <th class="text-right">Bytes</th>
                         <th class="text-right">Duration</th>
                         <th>Service / Flag</th>
-                        <th>Prediction</th>
+                        <th>Rule engine</th>
+                        <th>Random Forest (experimental)</th>
+                        <th>XGBoost (experimental)</th>
+                        <th>LSTM (experimental)</th>
+                        <th>Transformer (experimental)</th>
+                        <th>Consolidated result</th>
                       </tr>
                     </thead>
                     <tbody id="mon-flows-tbody" class="divide-y divide-[#D9DEE5]"></tbody>
@@ -177,21 +186,25 @@
                 </div>
 
                 <div class="px-4 py-3 border-t border-[#D9DEE5] bg-[#F8FAFC] text-[12px] text-[#4B5563] flex flex-wrap items-center justify-between gap-2">
-                  <span>Normal flows are counted and never stored as alerts.</span>
+                  <span>Matched-rule alerts are recorded; candidate predictions are uncertain/experimental and never affect consolidated alerts. No traffic is blocked or changed.</span>
                   <span id="mon-flows-count-label">0 / 100 rows</span>
                 </div>
               </section>
 
               <!-- Right: Alerts Feed -->
-              <section class="nids-card flex flex-col min-w-0" aria-label="Alerts feed">
+              <section id="mon-alert-panel" class="nids-card nids-alert-panel flex flex-col min-w-0" aria-label="Alerts feed">
                 <div class="p-4 border-b border-[#D9DEE5] flex items-center justify-between gap-2">
-                  <div>
+                  <div class="nids-alert-panel-heading">
                     <h2 class="text-[15px] font-semibold text-[#101828]">Alerts from live pipeline</h2>
-                    <p class="text-[12px] text-[#4B5563]">Sorted by priority score (High to Low)</p>
+                    <p class="text-[12px] text-[#4B5563]">Only matched-rule alerts are recorded; candidate ML predictions remain passive in flow results.</p>
                   </div>
-                  <a href="alerts.html" class="text-[13px] font-medium text-[#1D4ED8] hover:underline">All alerts →</a>
+                  <div class="flex items-center gap-2">
+                    <a href="alerts.html" class="nids-alert-all-link text-[13px] font-medium text-[#1D4ED8] hover:underline">All alerts →</a>
+                    <button id="mon-alert-collapse-btn" type="button" class="nids-alert-collapse-btn" aria-expanded="true" aria-controls="mon-alert-panel-body" title="Collapse alerts">Collapse</button>
+                  </div>
                 </div>
-                <div class="p-4">
+                <div id="mon-alert-panel-body" class="p-3 nids-alert-panel-body">
+                  <div id="mon-alert-summary" class="text-[12px] text-[#475467] mb-2">Loading alert summary...</div>
                   <div id="mon-feed-empty" class="py-8 text-center text-[13px] text-[#4B5563]">
                     No alerts recorded.
                   </div>
@@ -209,6 +222,6 @@
     <script src="../js/auth.js"></script>
     <script src="../js/components.js"></script>
     <script src="../js/main.js"></script>
-    <script src="../js/pages/live-monitoring.js"></script>
+    <script src="../js/pages/live-monitoring.js?v=20261210-status-fix"></script>
   </body>
 </html>

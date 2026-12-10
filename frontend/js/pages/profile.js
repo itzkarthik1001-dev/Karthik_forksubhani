@@ -54,7 +54,9 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       if (!curr || !next) return showPwMsg('Please fill in current and new password.', true);
-      if (next.length < 8) return showPwMsg('New password must be at least 8 characters.', true);
+      if (next.length < 12 || !/[A-Za-z]/.test(next) || !/\d/.test(next)) {
+        return showPwMsg('New password must be at least 12 characters and include a letter and number.', true);
+      }
       if (next !== conf) return showPwMsg('New passwords do not match.', true);
 
       var res = await window.NidsApi.changePassword(curr, next);
@@ -64,6 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       pwForm.reset();
       showPwMsg('Password updated successfully.', false);
+      if (window.NidsAuth) window.NidsAuth.updateCurrentUser({ mustChangePassword: false });
       if (window.NidsUI) window.NidsUI.showToast('Password updated.', 'success');
     });
   }

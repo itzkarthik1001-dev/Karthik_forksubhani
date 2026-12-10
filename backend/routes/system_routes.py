@@ -6,8 +6,9 @@ import json
 import secrets
 import time
 import uuid
+from pathlib import Path
 from flask import Blueprint, g, jsonify, request
-from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 import auth
 import config
@@ -192,77 +193,231 @@ def get_models():
             if f.is_file() and f.suffix.lower() in (".pkl", ".joblib", ".pt", ".onnx"):
                 artifacts.append({"name": f.name, "sizeBytes": f.stat().st_size})
 
-    planned_models = [
-        {
-            "id": "random-forest",
-            "name": "Random Forest",
-            "family": "Classical ML (Ensemble)",
-            "status": "Planned (Not Trained)",
-            "trained": False,
-            "accuracy": None,
-            "precision": None,
-            "recall": None,
-            "f1": None,
-            "dataset": "NSL-KDD (Planned benchmark)",
-            "description": "Tree-based supervised classifier planned for tabular 41-feature flow classification with TreeSHAP explanations.",
-        },
-        {
-            "id": "xgboost",
-            "name": "XGBoost",
-            "family": "Gradient Boosted Trees",
-            "status": "Planned (Not Trained)",
-            "trained": False,
-            "accuracy": None,
-            "precision": None,
-            "recall": None,
-            "f1": None,
-            "dataset": "NSL-KDD (Planned benchmark)",
-            "description": "Gradient-boosted decision tree model planned for high-precision multi-class intrusion detection.",
-        },
-        {
-            "id": "lstm",
-            "name": "LSTM",
-            "family": "Deep Learning (Sequence)",
-            "status": "Planned (Not Trained)",
-            "trained": False,
-            "accuracy": None,
-            "precision": None,
-            "recall": None,
-            "f1": None,
-            "dataset": "NSL-KDD (Planned benchmark)",
-            "description": "Recurrent sequence model planned for temporal flow pattern analysis with DeepLIFT attribution.",
-        },
-        {
-            "id": "transformer",
-            "name": "Transformer",
-            "family": "Deep Learning (Attention)",
-            "status": "Planned (Not Trained)",
-            "trained": False,
-            "accuracy": None,
-            "precision": None,
-            "recall": None,
-            "f1": None,
-            "dataset": "NSL-KDD (Planned benchmark)",
-            "description": "Self-attention architecture planned for multi-class DoS, Probe, R2L, and U2R classification.",
-        },
-    ]
+    integrated = detector.get_integrated_model_status()
+    passive_statuses = monitor_service.get_shadow_model_status()
+    preprocess_path = detector.ARTIFACTS_DIR / "preprocess.joblib"
+    if preprocess_path.is_file():
+        artifacts.append({"name": "ml/artifacts/preprocess.joblib", "sizeBytes": preprocess_path.stat().st_size})
+    for info in integrated.values():
+        if info["artifactPath"]:
+            artifacts.append(
+                {
+                    "name": f"ml/artifacts/{info['mlKey']}/{detector.MODEL_KEY_TO_ARTIFACT[info['mlKey']]}",
+                    "sizeBytes": info["artifactSizeBytes"],
+                }
+            )
+
+    live_candidate_root = detector.ARTIFACTS_DIR.parent / "live_candidate"
+    live_candidate_artifacts = live_candidate_root / "artifacts"
+    live_candidate_models = {}
+    live_candidate_filenames = {
+        "random-forest": ("random_forest", "model.joblib"),
+        "xgboost": ("xgboost", "model.joblib"),
+        "lstm": ("lstm", "model.pt"),
+        "transformer": ("transformer", "model.pt"),
+    }
+    candidate_preprocess = live_candidate_artifacts / "preprocess.joblib"
+    for model_id, (folder, filename) in live_candidate_filenames.items():
+        artifact = live_candidate_artifacts / folder / filename
+        trained = candidate_preprocess.is_file() and artifact.is_file()
+        metrics = {}
+        metrics_path = live_candidate_root / "results" / folder / "test_metrics.json"
+        if metrics_path.is_file():
+            try:
+                metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+            except Exception:
+                metrics = {}
+        passive_status = passive_statuses.get(model_id, {}).get("status", "unavailable")
+        live_candidate_models[model_id] = {
+            "trained": trained,
+            "status": (
+                "Available for passive comparison" if passive_status == "available"
+                else "Candidate failed to load" if passive_status == "failed"
+                else "Unavailable"
+            ),
+            "artifact": str(artifact) if trained else None,
+            "bundle": "live_candidate",
+            "physical_bundle": "live_candidate",
+            "features": passive_statuses.get(model_id, {}).get("feature_names", []),
+            "model_features": passive_statuses.get(model_id, {}).get("model_feature_names", []),
+            "class_order": passive_statuses.get(model_id, {}).get("class_order", []),
+            "input_feature_count": passive_statuses.get(model_id, {}).get("input_feature_count"),
+            "feature_count_source": passive_statuses.get(model_id, {}).get("feature_count_source"),
+            "feature_metadata_reason": passive_statuses.get(model_id, {}).get("feature_metadata_reason"),
+            "passive_status": passive_statuses.get(model_id, {}).get("status", "unavailable"),
+            "passive_reason": passive_statuses.get(model_id, {}).get("reason") or "",
+            "active": False,
+            "experimental": True,
+            "prediction_status": "Uncertain / experimental",
+            "decision_threshold_validated": False,
+            "accuracy": metrics.get("accuracy"),
+            "precision": metrics.get("precision_macro"),
+            "recall": metrics.get("recall_macro"),
+            "f1": metrics.get("f1_macro"),
+        }
 
     conn = db.get_connection()
     try:
         active_id = db.get_setting(conn, "active_model_id", "rule-based")
     finally:
         conn.close()
+    monitor_service._detector.reload()
+    primary_runtime_loaded = (
+        active_id in detector.MODEL_ID_TO_KEY
+        and monitor_service._detector.active_model_id() == active_id
+        and monitor_service._detector.load_status() == "available"
+    )
+    runtime_primary_id = (
+        active_id
+        if primary_runtime_loaded
+        else "rule-engine"
+    )
+
+    model_specs = [
+        {
+            "id": "random-forest",
+            "name": "Random Forest",
+            "family": "Classical ML",
+            "dataset": "NSL-KDD live_candidate",
+            "description": "300-tree Random Forest classifier with balanced_subsample class weights and feature-importance attribution (backend/ml/models/random_forest_model.py).",
+        },
+        {
+            "id": "xgboost",
+            "name": "XGBoost",
+            "family": "Gradient-boosted ML",
+            "dataset": "NSL-KDD live_candidate",
+            "description": "Histogram gradient-boosted trees with balanced sample weights, validation early stopping, and feature-importance attribution (backend/ml/models/xgboost_model.py).",
+        },
+        {
+            "id": "lstm",
+            "name": "LSTM",
+            "family": "Deep learning",
+            "dataset": "NSL-KDD live_candidate",
+            "description": "Bidirectional PyTorch LSTM over tabular flow feature steps with LayerNorm and early stopping (backend/ml/models/lstm_model.py).",
+        },
+        {
+            "id": "transformer",
+            "name": "Transformer",
+            "family": "Deep learning",
+            "dataset": "NSL-KDD live_candidate",
+            "description": "FT-Transformer style self-attention network with [CLS] classification head over tabular flow tokens (backend/ml/models/transformer_model.py).",
+        },
+    ]
+
+    models_payload = []
+    any_trained = False
+    for spec in model_specs:
+        st = integrated.get(spec["id"], {})
+        is_trained = bool(st.get("trained"))
+        if is_trained:
+            any_trained = True
+        live_candidate = live_candidate_models.get(spec["id"], {})
+        is_runtime_primary = runtime_primary_id == spec["id"] and primary_runtime_loaded
+        if is_runtime_primary:
+            status_label = "Primary active" if primary_runtime_loaded else "Primary selected but unavailable"
+        elif live_candidate.get("passive_status") == "available":
+            status_label = "Available for passive comparison"
+        elif live_candidate.get("passive_status") == "failed":
+            status_label = "Passive candidate failed to load"
+        elif is_trained:
+            status_label = "Ready (41-feature primary artifact)"
+        else:
+            status_label = "No primary artifact"
+        models_payload.append(
+            {
+                **spec,
+                "mlKey": st.get("mlKey"),
+                "status": status_label,
+                "trained": is_trained,
+                "liveCandidate": live_candidate_models.get(spec["id"]),
+                "active": is_runtime_primary,
+                "configuredPrimary": active_id == spec["id"],
+                "primaryArtifactAvailable": is_trained,
+                "primaryRuntimeLoaded": is_runtime_primary,
+                "primaryRuntimeReason": (
+                    monitor_service._detector.load_reason()
+                    if active_id == spec["id"] and not primary_runtime_loaded
+                    else ""
+                ),
+                "primaryStatus": (
+                    "Primary active (41-feature)" if is_runtime_primary
+                    else "Configured preference · not loaded" if active_id == spec["id"]
+                    else "Not primary · 41-feature ready" if is_trained
+                    else "Not primary · no 41-feature artifact"
+                ),
+                "accuracy": live_candidate_models[spec["id"]].get("accuracy"),
+                "precision": live_candidate_models[spec["id"]].get("precision"),
+                "recall": live_candidate_models[spec["id"]].get("recall"),
+                "f1": live_candidate_models[spec["id"]].get("f1"),
+            }
+        )
+
+    rule_entry = {
+        "id": "rule-engine",
+        "name": "Rule-based Engine",
+        "family": "Deterministic rules",
+        "dataset": "Configured rules",
+        "description": "Explainable threshold and rolling-window rules used independently of ML candidates.",
+        "status": "Active" if runtime_primary_id == "rule-engine" else "Ready",
+        "trained": False,
+        "liveCandidate": None,
+        "active": runtime_primary_id == "rule-engine",
+        "configuredPrimary": active_id == "rule-based",
+        "primaryArtifactAvailable": False,
+        "primaryRuntimeLoaded": runtime_primary_id == "rule-engine",
+        "primaryStatus": (
+            "Fallback active" if active_id != "rule-based" and runtime_primary_id == "rule-engine"
+            else "Primary active" if active_id == "rule-based"
+            else "Not primary · configured rules ready"
+        ),
+        "passiveStatus": "available" if monitor_service.shadow_parallel_enabled else "unavailable",
+        "passiveReason": "" if monitor_service.shadow_parallel_enabled else "Passive comparison is disabled.",
+        "accuracy": None,
+        "precision": None,
+        "recall": None,
+        "f1": None,
+        "action": "Inspect rules",
+    }
+    models_payload.insert(0, rule_entry)
 
     return jsonify(
         {
-            "activeModelId": active_id,
+            "activeModelId": runtime_primary_id,
+            "configuredModelId": active_id,
+            "primaryEngine": {
+                "id": runtime_primary_id,
+                "name": (
+                    "Rule-based Engine" if runtime_primary_id == "rule-engine"
+                    else next(spec["name"] for spec in model_specs if spec["id"] == runtime_primary_id)
+                ),
+                "configuredId": active_id,
+                "runtimeLoaded": True,
+                "fallbackId": "rule-engine" if runtime_primary_id == "rule-engine" and active_id != "rule-based" else None,
+                "reason": (
+                    monitor_service._detector.load_reason()
+                    if active_id != "rule-based" and not primary_runtime_loaded
+                    else ""
+                ),
+            },
             "trainedArtifacts": artifacts,
-            "models": planned_models,
+            "models": models_payload,
+            "selectedBundle": "live_candidate",
+            "passiveComparisonEnabled": bool(monitor_service.shadow_parallel_enabled),
+            "liveCandidate": {
+                "logicalName": "live_candidate",
+                "physicalBundle": "live_candidate",
+                "physicalArtifactPath": str(live_candidate_artifacts),
+                "physicalResultPath": str(live_candidate_root / "results"),
+                "features": ["protocol_type", "land"],
+                "models": live_candidate_models,
+                "activeDetectorChanged": False,
+                "note": "Candidate-only bundle; not activated as the existing 41-feature detector.",
+            },
             "datasets": [
                 {
                     "id": "nsl-kdd",
                     "name": "NSL-KDD",
-                    "status": "Planned Benchmark",
+                    "status": "Trained Benchmark" if any_trained else "Integrated (Awaiting Dataset CSV)",
                     "classes": ["Normal", "DoS", "Probe", "R2L", "U2R"],
                     "features": 41,
                 }
@@ -276,8 +431,24 @@ def get_models():
 def set_active_model():
     data = request.get_json(silent=True) or {}
     model_id = str(data.get("modelId", "")).strip()
-    if not model_id:
-        return jsonify({"error": "modelId is required."}), 400
+    allowed = {"rule-based", *detector.MODEL_ID_TO_KEY.keys()}
+    if not model_id or model_id not in allowed:
+        return jsonify({"error": f"modelId must be one of {sorted(allowed)}."}), 400
+
+    if model_id != "rule-based":
+        integrated = detector.get_integrated_model_status()
+        info = integrated.get(model_id, {})
+        if not info.get("trained"):
+            ml_key = detector.MODEL_ID_TO_KEY[model_id]
+            return jsonify(
+                {
+                    "error": (
+                        f"Model '{model_id}' is integrated in backend/ml/ but has no trained checkpoint yet. "
+                        f"Train it with: python backend/ml/train.py --data <dataset.csv> --models {ml_key}"
+                    )
+                }
+            ), 400
+
     conn = db.get_connection()
     try:
         db.set_setting(conn, "active_model_id", model_id)
@@ -294,7 +465,9 @@ def set_active_model():
         conn.commit()
     finally:
         conn.close()
-    return jsonify({"activeModelId": model_id}), 200
+
+    monitor_service._detector.set_active_model(model_id)
+    return jsonify({"activeModelId": model_id, "detectorStatus": monitor_service._detector.status()}), 200
 
 
 @system_bp.post("/contact")
@@ -429,25 +602,27 @@ def create_user():
 
     payload = request.get_json(silent=True) or {}
     email = str(payload.get("email", "")).strip().lower()
-    name = str(payload.get("name", "")).strip()
-    if not email or not name:
-        return jsonify({"error": "Name and email are required."}), 400
+    name = str(payload.get("name") or payload.get("fullName") or "").strip()
+    if not name:
+        return jsonify({"error": "Full name is required.", "fieldErrors": {"name": "Full name is required."}}), 400
+    if not email:
+        return jsonify({"error": "Email is required.", "fieldErrors": {"email": "Email is required."}}), 400
+    if "@" not in email or "." not in email.split("@")[-1]:
+        return jsonify({"error": "Enter a valid email address.", "fieldErrors": {"email": "Enter a valid email address."}}), 400
 
-    requested_role = payload.get("role")
-    if requested_role is not None and str(requested_role).strip() != "Analyst":
-        return jsonify({"error": "Only Analyst accounts can be created via the API."}), 400
-    role = "Analyst"
+    requested_role = str(payload.get("role", "Analyst")).strip()
+    if requested_role not in ("Analyst", "Admin"):
+        return jsonify({"error": "Role must be Analyst or Admin.", "fieldErrors": {"role": "Select Analyst or Admin."}}), 400
+    role = requested_role
 
     raw_password = payload.get("password")
-    must_change = 0
-    if raw_password is not None and str(raw_password) != "":
-        password = str(raw_password)
-        pwd_err = validate_password_policy(password)
-        if pwd_err:
-            return jsonify({"error": pwd_err}), 400
-    else:
-        password = secrets.token_urlsafe(12) + "A1"
-        must_change = 1
+    if raw_password is None or str(raw_password) == "":
+        return jsonify({"error": "Temporary password is required.", "fieldErrors": {"password": "Temporary password is required."}}), 400
+    password = str(raw_password)
+    pwd_err = validate_password_policy(password)
+    if pwd_err:
+        return jsonify({"error": pwd_err, "fieldErrors": {"password": pwd_err}}), 400
+    must_change = 1
 
     conn = db.get_connection()
     try:
@@ -570,8 +745,20 @@ def reset_user_password(user_id: str):
 @system_bp.post("/admin/users/<user_id>/reset-mfa")
 @auth.require_admin
 def reset_user_mfa(user_id: str):
+    payload = request.get_json(silent=True) or {}
+    current_password = str(payload.get("currentPassword", "")).strip()
+    reason = str(payload.get("reason", "")).strip()
+    if not current_password:
+        return jsonify({"error": "Administrator re-authentication is required.", "fieldErrors": {"currentPassword": "Current password is required."}}), 400
+    if not reason:
+        return jsonify({"error": "A reset reason is required.", "fieldErrors": {"reason": "Reason is required."}}), 400
+
     conn = db.get_connection()
     try:
+        admin_row = db.get_user_by_id(conn, g.current_user["id"])
+        if not admin_row or not check_password_hash(admin_row["password_hash"], current_password):
+            return jsonify({"error": "Administrator password is incorrect.", "fieldErrors": {"currentPassword": "Password is incorrect."}}), 401
+
         row = db.get_user_by_id(conn, user_id)
         if not row:
             return jsonify({"error": "User not found."}), 404
@@ -581,6 +768,7 @@ def reset_user_mfa(user_id: str):
             SET mfa_secret = NULL,
                 mfa_secret_pending = NULL,
                 mfa_confirmed = 0,
+                mfa_enabled = 1,
                 last_totp_counter = NULL
             WHERE id = ?
             """,
@@ -593,7 +781,7 @@ def reset_user_mfa(user_id: str):
             g.current_user["role"],
             "MFA_RESET",
             row["email"],
-            "Admin reset authenticator MFA and revoked active sessions",
+            f"Admin reset authenticator MFA and revoked active sessions; reason: {reason}",
             "Medium",
             request.remote_addr or "127.0.0.1",
         )
