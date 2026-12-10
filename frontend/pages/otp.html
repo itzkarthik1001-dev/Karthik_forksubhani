@@ -32,7 +32,7 @@
         <div class="mb-6">
           <h2 class="text-[20px] font-semibold text-[#101828] tracking-tight mb-1">Authenticator verification</h2>
           <p class="text-[13px] text-[#475467] leading-relaxed" id="otp-subtitle">
-            Enter the 6-digit code from your authenticator app.
+            Enter the 6-digit code from Google Authenticator.
           </p>
         </div>
 
@@ -49,6 +49,9 @@
           <div class="flex justify-center bg-white border border-[#D9DEE5] rounded p-3 mb-2.5">
             <img id="otp-qr-img" alt="Google Authenticator QR Code" class="w-40 h-40" />
           </div>
+          <p id="otp-qr-fallback" class="hidden text-[11px] text-[#B42318] mb-2">
+            The QR image could not be displayed. Enter the setup key manually in Google Authenticator.
+          </p>
           <div class="flex items-center justify-between gap-2 bg-white border border-[#D9DEE5] rounded px-2.5 py-1.5 mb-2">
             <code id="otp-setup-secret" class="font-mono text-[13px] font-semibold text-[#0F2540] select-all break-all"></code>
             <button type="button" id="copySecretBtn" class="text-[11px] font-semibold text-[#0F2540] hover:underline shrink-0">Copy</button>

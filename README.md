@@ -1,4 +1,4 @@
-# NIDS — Network Intrusion Detection and Traffic Analysis
+++# NIDS — Network Intrusion Detection and Traffic Analysis
 
 Final-year student project for network intrusion detection and explainable traffic analysis using the **NSL-KDD** dataset (41 features, 5 classes: Normal, DoS, Probe, R2L, U2R).
 

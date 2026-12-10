@@ -1,11 +1,13 @@
 """Comprehensive security and authentication tests for the NIDS backend."""
 
+import base64
 import hashlib
 import os
 import secrets
 import sqlite3
 import sys
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pyotp
@@ -81,6 +83,7 @@ def test_login_returns_pending_token_not_session(app_ctx):
     assert res.status_code == 200
     body = res.get_json()
     assert "otpSessionToken" in body
+    assert body["otpExpiresIn"] == config.OTP_SESSION_SECONDS
     assert "token" not in body
     assert body["email"] == "admin@campus.edu"
     payload = auth.verify_token(body["otpSessionToken"])
@@ -165,6 +168,9 @@ def test_otp_enrolment_valid_window_and_replay_protection(app_ctx, monkeypatch):
     assert "setup" in body
     secret = body["setup"]["secret"]
     assert body["setup"]["otpUri"].startswith("otpauth://totp/")
+    qr_svg = base64.b64decode(body["setup"]["qrDataUri"].split(",", 1)[1])
+    assert ET.fromstring(qr_svg).tag.endswith("svg")
+    assert pyotp.parse_uri(body["setup"]["otpUri"]).secret == secret
     assert body["setup"]["qrDataUri"].startswith("data:image/svg+xml;base64,")
 
     # Wrong code fails
@@ -204,6 +210,9 @@ def test_otp_enrolment_valid_window_and_replay_protection(app_ctx, monkeypatch):
         "/api/v1/auth/login",
         json={"email": "analyst01@campus.edu", "password": "nids2026"},
     )
+    assert login2.status_code == 200
+    assert "otpSessionToken" in login2.get_json()
+    assert "token" not in login2.get_json()
     assert "setup" not in login2.get_json()
     replay_res = client.post(
         "/api/v1/auth/otp/verify",
@@ -218,6 +227,24 @@ def test_otp_enrolment_valid_window_and_replay_protection(app_ctx, monkeypatch):
         json={"otpSessionToken": login2.get_json()["otpSessionToken"], "otp": totp.at(clock[0])},
     )
     assert fresh_res.status_code == 200
+
+
+def test_unconfirmed_login_reuses_the_same_authenticator_setup(app_ctx):
+    _, client = app_ctx
+    payloads = []
+    for _ in range(2):
+        response = client.post(
+            "/api/v1/auth/login",
+            json={"email": "analyst01@campus.edu", "password": "nids2026"},
+        )
+        assert response.status_code == 200
+        payloads.append(response.get_json())
+
+    first_setup = payloads[0]["setup"]
+    second_setup = payloads[1]["setup"]
+    assert first_setup["secret"] == second_setup["secret"]
+    assert first_setup["otpUri"] == second_setup["otpUri"]
+    assert first_setup["qrDataUri"] == second_setup["qrDataUri"]
 
 
 def test_session_idle_timeout_and_max_lifetime(app_ctx, monkeypatch):

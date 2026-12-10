@@ -114,12 +114,24 @@ document.addEventListener('DOMContentLoaded', function () {
     if (res.data && (res.data.otpSessionToken || res.data.otpRequired)) {
       var otpTok = res.data.otpSessionToken || res.data.tempToken;
       var emailAddr = res.data.email || (res.data.user && res.data.user.email) || email;
-      window.NidsAuth.setPendingOtp(otpTok, emailAddr, res.data.setup || null);
+      var pendingSaved = window.NidsAuth.setPendingOtp(
+        otpTok,
+        emailAddr,
+        res.data.setup || null,
+        res.data.otpExpiresIn || 600
+      );
+      if (!pendingSaved) {
+        showError('Your browser could not save the sign-in challenge. Enable site storage for localhost and try again.');
+        return;
+      }
       window.location.href = 'otp.html';
       return;
     }
 
-    window.NidsAuth.setSession(res.data.token, res.data.user, res.data.expiresAt);
+    if (!window.NidsAuth.setSession(res.data.token, res.data.user, res.data.expiresAt)) {
+      showError('Your browser could not save the sign-in session. Enable site storage for localhost and try again.');
+      return;
+    }
     window.location.href = window.NidsAuth.homeUrl();
   }
 

@@ -9,11 +9,13 @@ $FrontendDir = Join-Path $RepoRoot "frontend"
 Set-Location $BackendDir
 
 function Resolve-Python {
+    $StorePy313 = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe"
     $candidates = @(
-        "C:\Program Files\Python314\python.exe",
         "C:\Program Files\Python313\python.exe",
+        $StorePy313,
         "C:\Program Files\Python312\python.exe",
-        "C:\Program Files\Python311\python.exe"
+        "C:\Program Files\Python311\python.exe",
+        "C:\Program Files\Python314\python.exe"
     )
     foreach ($c in $candidates) {
         if (Test-Path $c) { return $c }

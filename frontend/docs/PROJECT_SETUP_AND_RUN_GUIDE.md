@@ -98,7 +98,7 @@ NIDS_SECRET_KEY=replace-with-a-64-char-random-hex-secret
 NIDS_DB_PATH=
 NIDS_SESSION_IDLE_SECONDS=1800
 NIDS_SESSION_MAX_SECONDS=43200
-NIDS_OTP_SESSION_SECONDS=120
+NIDS_OTP_SESSION_SECONDS=600
 NIDS_TOTP_VALID_WINDOW=4
 NIDS_LOCKOUT_THRESHOLD=5
 NIDS_LOCKOUT_SECONDS=900
@@ -199,8 +199,8 @@ Open your browser to:
 
 1. Click **Sign In** on any public page (opens `index.html#signin`).
 2. Enter your registered operator email and password.
-3. On first login, the backend issues an `otpSessionToken` and displays your **Google Authenticator QR code / Base32 setup key** on `pages/otp.html`.
-4. Scan the QR code in Google Authenticator (or any RFC 6238 TOTP app) and enter the 6-digit code.
+3. On first login, the backend issues a 10-minute `otpSessionToken` and displays your **Google Authenticator QR code / Base32 setup key** on `pages/otp.html`. Repeated login attempts before setup confirmation reuse the same setup key.
+4. Scan the QR code in Google Authenticator (or any RFC 6238 TOTP app) and enter the 6-digit code. Later sign-ins use the existing authenticator entry and do not generate a new QR code.
 5. After verification, the app issues a signed session token (`sessionStorage`) and opens `pages/overview.html`.
 
 ---

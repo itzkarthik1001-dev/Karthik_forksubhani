@@ -223,7 +223,7 @@
                 <svg style="width:18px;height:18px" class="nids-icon absolute left-2.5 top-1/2 -translate-y-1/2 text-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input
                   class="nids-input w-full pl-9 pr-3 rounded-[6px] border border-outline-variant bg-white text-body-md font-body-md placeholder:text-outline focus:outline-none focus:border-[#1D4ED8] focus:ring-1 focus:ring-primary"
-                  id="user-search-input" placeholder="Search by username, name, or role..." type="text" />
+                  id="user-search-input" placeholder="Search by name, email, or role..." type="text" />
               </div>
               <div class="flex items-center gap-3">
                 <button
@@ -602,33 +602,32 @@
                 Create credentials for a security analyst or system administrator. All accounts require MFA on initial
                 connection.
               </p>
-              <!-- Field: Username -->
-              <div class="flex flex-col gap-1.5">
-                <label class="font-title-md text-title-md text-on-surface flex items-center justify-between"
-                  for="form-username">
-                  <span>Username</span>
-                  <span class="font-code-sm text-code-sm text-outline font-normal">Unix style</span>
-                </label>
-                <input
-                  class="nids-input px-3 rounded-[4px] border border-outline-variant bg-surface font-code-md text-code-md text-on-surface placeholder:text-outline focus:outline-none focus:border-[#1D4ED8] focus:ring-1 focus:ring-primary"
-                  id="form-username" placeholder="e.g. analyst06" required="" type="text" />
-              </div>
               <!-- Field: Full Name -->
               <div class="flex flex-col gap-1.5">
                 <label class="font-title-md text-title-md text-on-surface" for="form-fullname">Full name</label>
                 <input
                   class="nids-input px-3 rounded-[4px] border border-outline-variant bg-surface font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-[#1D4ED8] focus:ring-1 focus:ring-primary"
-                  id="form-fullname" placeholder="e.g. Analyst 06" required="" type="text" />
+                  id="form-fullname" name="name" placeholder="e.g. Analyst 06" required="" type="text" />
+                <p class="hidden text-[12px] text-[#B42318]" id="form-fullname-error"></p>
+              </div>
+              <!-- Field: Email -->
+              <div class="flex flex-col gap-1.5">
+                <label class="font-title-md text-title-md text-on-surface" for="form-email">Email</label>
+                <input
+                  class="nids-input px-3 rounded-[4px] border border-outline-variant bg-surface font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-[#1D4ED8] focus:ring-1 focus:ring-primary"
+                  id="form-email" name="email" placeholder="analyst06@campus.edu" required type="email" autocomplete="email" />
+                <p class="hidden text-[12px] text-[#B42318]" id="form-email-error"></p>
               </div>
               <!-- Field: Role -->
               <div class="flex flex-col gap-1.5">
                 <label class="font-title-md text-title-md text-on-surface" for="form-role">Role</label>
                 <select
                   class="nids-select px-3 rounded-[4px] border border-outline-variant bg-surface font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary"
-                  id="form-role">
+                  id="form-role" name="role">
                   <option selected="" value="Analyst">Analyst (Read telemetry &amp; acknowledge alerts)</option>
                   <option value="Admin">Admin (Full administrative controls &amp; auditing)</option>
                 </select>
+                <p class="hidden text-[12px] text-[#B42318]" id="form-role-error"></p>
               </div>
               <!-- Field: Temporary Password -->
               <div class="flex flex-col gap-1.5">
@@ -637,7 +636,7 @@
                 <div class="relative">
                   <input
                     class="nids-input w-full pl-3 pr-10 rounded-[4px] border border-outline-variant bg-surface font-code-md text-code-md text-on-surface focus:outline-none focus:border-[#1D4ED8] focus:ring-1 focus:ring-primary"
-                    id="form-password" minlength="12" required="" type="password" value="K9#mQ7$vX2!p" />
+                    id="form-password" name="password" minlength="12" required="" type="password" autocomplete="new-password" />
                   <button aria-label="Toggle password view"
                     class="absolute right-2 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1"
                     id="btn-toggle-form-pwd" type="button">
@@ -647,6 +646,7 @@
                 <p class="font-body-sm text-body-sm text-secondary">
                   Password must be at least 12 characters and include alphanumeric symbols.
                 </p>
+                <p class="hidden text-[12px] text-[#B42318]" id="form-password-error"></p>
               </div>
               <div
                 class="mt-2 p-3 bg-surface-container rounded-[4px] border border-outline-variant flex items-start gap-2.5">
@@ -716,6 +716,32 @@
             </div>
           </div>
         </div>
+        <!-- MFA RESET RE-AUTHENTICATION -->
+        <div class="fixed inset-0 z-50 hidden flex items-center justify-center" id="modal-reset-mfa">
+          <div class="absolute inset-0 bg-[#0F2540]/40" data-close-reset-mfa></div>
+          <div class="relative w-[440px] bg-surface-container-lowest rounded-[6px] border border-outline-variant p-6 flex flex-col gap-4 shadow-[0_4px_12px_rgba(16,24,40,0.12)] z-10">
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Reset authenticator MFA</h3>
+              <p class="font-body-sm text-body-sm text-secondary mt-1">
+                Reset MFA for <span id="reset-mfa-target-name" class="font-semibold text-on-surface"></span>. Re-authenticate and record a reason.
+              </p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-title-md text-title-md text-on-surface" for="reset-mfa-reason">Reason</label>
+              <input id="reset-mfa-reason" type="text" class="nids-input" maxlength="200" required />
+              <p id="reset-mfa-reason-error" class="hidden text-[12px] text-[#B42318]"></p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-title-md text-title-md text-on-surface" for="reset-mfa-password">Your administrator password</label>
+              <input id="reset-mfa-password" type="password" class="nids-input" autocomplete="current-password" required />
+              <p id="reset-mfa-password-error" class="hidden text-[12px] text-[#B42318]"></p>
+            </div>
+            <div class="flex items-center justify-end gap-3">
+              <button class="h-8 px-3 rounded-[4px] border border-outline-variant bg-white text-title-md" data-close-reset-mfa type="button">Cancel</button>
+              <button class="h-8 px-3 rounded-[4px] border border-[#FECDCA] bg-[#FEF3F2] text-[#B42318] text-title-md" id="btn-confirm-reset-mfa" type="button">Reset MFA</button>
+            </div>
+          </div>
+        </div>
         <!-- Notification Toast feedback container -->
         <div
           class="fixed bottom-6 right-6 z-50 hidden bg-[#0F2540] text-white px-4 py-2.5 rounded-[4px] border border-[#1E3A5F] shadow-lg flex items-center gap-2.5 font-body-sm text-body-sm"
@@ -727,7 +753,7 @@
     </main>
   </div>
 
-  <script src="../js/api.js"></script>
+  <script src="../js/api.js?v=20261210-authfix"></script>
   <script src="../js/config.js"></script>
   <script src="../js/mock-data.js"></script>
   <script src="../js/data-service.js"></script>
@@ -735,7 +761,7 @@
   <script src="../js/components.js"></script>
   <script src="../js/charts.js"></script>
   <script src="../js/main.js"></script>
-  <script src="../js/pages/admin.js"></script>
+  <script src="../js/pages/admin.js?v=20261210-authfix"></script>
 </body>
 
 </html>

@@ -337,7 +337,7 @@ See the dedicated companion guide [PROJECT_SETUP_AND_RUN_GUIDE.md](file:///c:/Us
 | `RuntimeError: NIDS_SECRET_KEY environment variable is required` | Missing `NIDS_SECRET_KEY` | Check `$env:NIDS_SECRET_KEY` | Generate 64-char hex key via `secrets.token_hex(32)` |
 | `Scapy/Npcap is not available` / permission denied | Npcap missing or non-Admin shell | Run `python backend/check_capture.py` | Install Npcap (WinPcap API-compatible) and run PowerShell as Administrator |
 | `CORS` blocked in browser | Frontend origin not in `NIDS_CORS_ORIGINS` | Check browser DevTools Network tab | Add `http://127.0.0.1:8000,http://localhost:8000` to `NIDS_CORS_ORIGINS` |
-| `HTTP 401` on OTP verify | Expired `otpSessionToken` (120s) or clock skew | Check system time & TOTP code | Re-login from `index.html#signin` and enter fresh 6-digit Google Authenticator code |
+| `HTTP 401` on OTP verify | Expired `otpSessionToken` (600s by default) or clock skew | Check system time & TOTP code | Re-login from `index.html#signin` and enter fresh 6-digit Google Authenticator code |
 | Port `5000` or `8000` already in use | Previous Python server running | `Get-NetTCPConnection -LocalPort 5000,8000` | Stop existing Python PID or set `PORT` env var |
 | No traffic visible during live capture | Switched LAN only delivers host traffic | Check `GET /api/v1/monitor/coverage` | Connect to mirror/SPAN port or generate local/CSV test flows |
 

@@ -48,15 +48,22 @@ def client_env(monkeypatch):
         monkeypatch.setattr(config, "DB_PATH", tmp_path / "test_nids.db")
         monkeypatch.setattr(config, "SECRET_KEY", "test-secret-key-for-api-tests-32bytes")
         orig_models_dir = detector.MODELS_DIR
+        orig_shadow_mode = monitor_service.shadow_parallel_enabled
+        orig_shadow_detectors = monitor_service._shadow_detectors
+        orig_shadow_paths = monitor_service._shadow_detector_paths
         models_dir = tmp_path / "models"
         models_dir.mkdir()
         detector.MODELS_DIR = models_dir
+        monitor_service.shadow_parallel_enabled = False
         monitor_service._detector = detector.Detector(models_dir=models_dir)
 
         app = create_app()
         yield app.test_client(), models_dir
 
         detector.MODELS_DIR = orig_models_dir
+        monitor_service.shadow_parallel_enabled = orig_shadow_mode
+        monitor_service._shadow_detectors = orig_shadow_detectors
+        monitor_service._shadow_detector_paths = orig_shadow_paths
         monitor_service._detector = detector.Detector(models_dir=orig_models_dir)
 
 
@@ -98,6 +105,16 @@ def test_health_and_interfaces(client_env):
 
     bad_sel = client.post("/api/v1/monitor/interface", headers=headers, json={"interface": "nonexistent-iface-99"})
     assert bad_sel.status_code == 400
+
+
+def test_missing_integrated_model_reports_artifact_reason(tmp_path):
+    model = detector.Detector(
+        models_dir=tmp_path / "models",
+        artifacts_dir=tmp_path / "artifacts",
+        active_model_id="lstm",
+    )
+    assert model.load_status() == "unavailable"
+    assert "model.pt" in model.load_reason()
 
 
 def test_no_detector_loaded_creates_zero_alerts(client_env):
@@ -176,3 +193,274 @@ def test_real_pipeline_with_loaded_model_and_review_and_csv(client_env):
     assert up.status_code == 200
     assert up.get_json()["alerts_created"] == 1
     assert up.get_json()["allowed_count"] == 1
+
+
+def test_shadow_predictions_do_not_change_rule_based_alerts(client_env, monkeypatch):
+    class ShadowModel:
+        def __init__(self, loaded, label="Normal"):
+            self.loaded = loaded
+            self.label = label
+
+        def is_loaded(self):
+            return self.loaded
+
+        def load_status(self):
+            return "available" if self.loaded else "unavailable"
+
+        def load_reason(self):
+            return None if self.loaded else "Checkpoint missing."
+
+        def status(self):
+            return "loaded" if self.loaded else "no_detector_loaded"
+
+        def artifact_name(self):
+            return "shadow-test" if self.loaded else None
+
+        def predict(self, _features):
+            probabilities = {name: 0.0025 for name in ("DoS", "Normal", "Probe", "R2L", "U2R")}
+            probabilities[self.label] = 0.99
+            return {
+                "label": self.label,
+                "confidence": 0.99,
+                "probabilities": probabilities,
+            }
+
+    monitor_service.shadow_parallel_enabled = True
+    monitor_service._shadow_detectors = {
+        "random-forest": ShadowModel(True),
+        "xgboost": ShadowModel(True),
+        "lstm": ShadowModel(False),
+        "transformer": ShadowModel(False),
+    }
+    monkeypatch.setattr(monitor_service, "_refresh_shadow_detectors", lambda force=False: None)
+    monitor_service._recent_flows.clear()
+
+    result = monitor_service.process_flow_batch(
+        [{
+            "src_ip": "192.168.13.99",
+            "dst_ip": "192.168.13.113",
+            "src_port": 40000,
+            "dst_port": 80,
+            "protocol": "TCP",
+            "packets": 25,
+            "bytes": 1500,
+            "tcp_flags": {"SYN": 25, "ACK": 0},
+        }],
+        local_ip="192.168.13.113",
+    )
+
+    flow = monitor_service.get_flows(1)[0]
+    assert flow["prediction"] == "DoS"
+    assert flow["detection_method"] == "Rule-based"
+    assert flow["detector_results"]["rule-engine"]["matched_rule"]["id"] == "dos_syn_failure_volume"
+    assert flow["shadow_predictions"]["random-forest"]["label"] == "Normal"
+    assert flow["shadow_predictions"]["xgboost"]["label"] == "Normal"
+    assert flow["detector_results"]["random-forest"]["predicted_category"] == "Normal"
+    assert flow["detector_results"]["random-forest"]["decision"] == "Uncertain / experimental"
+    assert flow["detector_results"]["random-forest"]["category"] == "Normal"
+    assert flow["detector_results"]["random-forest"]["score"] == {
+        "name": "confidence",
+        "value": 0.99,
+    }
+    assert flow["detector_results"]["random-forest"]["experimental"] is True
+    assert flow["detector_results"]["lstm"]["status"] == "unavailable"
+    assert flow["detector_results"]["transformer"]["status"] == "unavailable"
+    assert flow["consolidated_result"]["decision"] == "Rule alert"
+    assert flow["consolidated_result"]["unavailable_detector_count"] == 2
+    assert len(result["alerts"]) == 1
+
+
+def test_candidate_outputs_do_not_create_consolidated_ml_alerts(client_env, monkeypatch):
+    class ShadowModel:
+        def is_loaded(self):
+            return True
+
+        def load_status(self):
+            return "available"
+
+        def artifact_name(self):
+            return "shadow-test"
+
+        def load_reason(self):
+            return None
+
+        def predict(self, _features):
+            return {
+                "label": "DoS",
+                "confidence": 0.99,
+                "probabilities": {
+                    "DoS": 0.99,
+                    "Normal": 0.0025,
+                    "Probe": 0.0025,
+                    "R2L": 0.0025,
+                    "U2R": 0.0025,
+                },
+            }
+
+    client, _ = client_env
+    monitor_service.shadow_parallel_enabled = True
+    monitor_service._shadow_detectors = {
+        "random-forest": ShadowModel(),
+        "xgboost": ShadowModel(),
+    }
+    monkeypatch.setattr(monitor_service, "_refresh_shadow_detectors", lambda force=False: None)
+    monkeypatch.setattr(
+        monitor_service,
+        "_evaluate_rule_based",
+        lambda *_: {
+            "label": "Normal",
+            "confidence": 1.0,
+            "matched_rule": None,
+            "top_features": [],
+        },
+    )
+    monitor_service._recent_flows.clear()
+
+    result = monitor_service.process_flow_batch([{
+        "src_ip": "192.168.13.99",
+        "dst_ip": "192.168.13.113",
+        "src_port": 40000,
+        "dst_port": 80,
+        "protocol": "TCP",
+        "packets": 1,
+        "bytes": 64,
+    }], local_ip="192.168.13.113")
+
+    flow = monitor_service.get_flows(1)[0]
+    assert flow["detector_results"]["random-forest"]["predicted_category"] == "DoS"
+    assert flow["consolidated_result"]["decision"] == "No alert — rules only"
+    assert flow["consolidated_result"]["attacking_ml_count"] == 0
+    assert flow["consolidated_result"]["passive_candidate_count"] == 2
+    assert result["alerts"] == []
+
+
+def test_consolidated_result_policy_and_detector_counts():
+    rule_normal = {
+        "status": "available",
+        "label": "Normal",
+        "category": None,
+        "matched_rule": None,
+    }
+    ml_normal = {"status": "available", "label": "Normal", "category": None}
+    ml_dos = {"status": "available", "label": "DoS", "category": "DoS"}
+    ml_probe = {"status": "available", "label": "Probe", "category": "Probe"}
+    missing = {"status": "unavailable"}
+    failed = {"status": "failed"}
+
+    two_attacks = monitor_service._consolidate_detector_results({
+        "rule-engine": rule_normal,
+        "random-forest": {**ml_dos, "experimental": True},
+        "xgboost": {**ml_probe, "experimental": True},
+        "lstm": missing,
+        "transformer": failed,
+    })
+    assert two_attacks["decision"] == "No alert — rules only"
+    assert two_attacks["policy"] == "rules_only"
+    assert two_attacks["attacking_ml_count"] == 0
+    assert two_attacks["passive_candidate_count"] == 2
+    assert two_attacks["category"] is None
+    assert two_attacks["unavailable_detector_count"] == 1
+    assert two_attacks["failed_detector_count"] == 1
+    assert two_attacks["disagreements"] == []
+
+    one_attack = monitor_service._consolidate_detector_results({
+        "rule-engine": rule_normal,
+        "random-forest": {**ml_dos, "experimental": True},
+        "xgboost": missing,
+    })
+    assert one_attack["decision"] == "No alert — rules only"
+    assert one_attack["policy"] == "rules_only"
+
+    all_normal = monitor_service._consolidate_detector_results({
+        "rule-engine": rule_normal,
+        "random-forest": {**ml_normal, "experimental": True},
+    })
+    assert all_normal["decision"] == "No alert — rules only"
+    assert all_normal["policy"] == "rules_only"
+
+    none_available = monitor_service._consolidate_detector_results({
+        "rule-engine": failed,
+        "random-forest": missing,
+    })
+    assert none_available["decision"] == "Detection unavailable"
+    assert none_available["policy"] == "no_detector_available"
+
+    rule_alert = monitor_service._consolidate_detector_results({
+        "rule-engine": {
+            "status": "available",
+            "label": "DoS",
+            "category": "DoS",
+            "matched_rule": {"name": "DoS rule"},
+        },
+        "random-forest": ml_normal,
+        "xgboost": ml_dos,
+    })
+    assert rule_alert["decision"] == "Rule alert"
+    assert rule_alert["policy"] == "rule_match"
+    assert rule_alert["reason"] == "Matched rule: DoS rule."
+
+
+def test_failed_model_does_not_hide_results_from_other_detectors(client_env, monkeypatch):
+    class ShadowModel:
+        def __init__(self, loaded, label="Normal", error=None):
+            self.loaded = loaded
+            self.label = label
+            self.error = error
+
+        def is_loaded(self):
+            return self.loaded
+
+        def load_status(self):
+            return "available" if self.loaded else "unavailable"
+
+        def load_reason(self):
+            return None if self.loaded else "Checkpoint missing."
+
+        def status(self):
+            return "loaded" if self.loaded else "no_detector_loaded"
+
+        def artifact_name(self):
+            return "shadow-test" if self.loaded else None
+
+        def predict(self, _features):
+            if self.error:
+                raise RuntimeError(self.error)
+            probabilities = {name: 0.05 for name in ("DoS", "Normal", "Probe", "R2L", "U2R")}
+            probabilities[self.label] = 0.8
+            return {
+                "label": self.label,
+                "confidence": 0.8,
+                "probabilities": probabilities,
+            }
+
+    monitor_service.shadow_parallel_enabled = True
+    monitor_service._shadow_detectors = {
+        "random-forest": ShadowModel(True, "DoS"),
+        "xgboost": ShadowModel(True, error="inference failed"),
+        "lstm": ShadowModel(False),
+        "transformer": ShadowModel(False),
+    }
+    monkeypatch.setattr(monitor_service, "_refresh_shadow_detectors", lambda force=False: None)
+    monitor_service._recent_flows.clear()
+
+    monitor_service.process_flow_batch(
+        [{
+            "src_ip": "192.168.13.99",
+            "dst_ip": "192.168.13.113",
+            "src_port": 40000,
+            "dst_port": 443,
+            "protocol": "TCP",
+            "packets": 1,
+            "bytes": 128,
+            "tcp_flags": {"SYN": 1, "ACK": 1},
+        }],
+        local_ip="192.168.13.113",
+    )
+
+    flow = monitor_service.get_flows(1)[0]
+    assert flow["detector_results"]["random-forest"]["status"] == "available"
+    assert flow["detector_results"]["xgboost"]["status"] == "failed"
+    assert "inference failed" in flow["detector_results"]["xgboost"]["reason"]
+    assert flow["consolidated_result"]["decision"] == "No alert — rules only"
+    assert flow["consolidated_result"]["failed_detector_count"] == 1
+    assert flow["consolidated_result"]["unavailable_detector_count"] == 2

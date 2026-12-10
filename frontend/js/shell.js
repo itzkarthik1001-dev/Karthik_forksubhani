@@ -195,9 +195,20 @@
 
     window.NidsApi.getMonitorStatus().then(function (res) {
       if (!res || !res.ok || !res.data) {
+        var error = res && res.error ? String(res.error) : '';
+        var statusMatch = error.match(/\bHTTP\s+(\d{3})\b/i);
+        var statusCode = statusMatch ? Number(statusMatch[1]) : null;
+        if (statusCode === 401) {
+          pill.className = 'nids-topbar-monitoring hidden';
+          return;
+        }
         pill.className = 'nids-topbar-monitoring inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#FEF3F2] border border-[#FECDCA] text-[#B42318] whitespace-nowrap no-underline';
         dot.className = 'w-2 h-2 rounded-full bg-[#B42318] shrink-0';
-        txt.textContent = 'Monitoring service unavailable';
+        txt.textContent = statusCode === 403
+          ? 'Monitor status access denied'
+          : statusCode
+            ? 'Monitor status error (HTTP ' + statusCode + ')'
+            : 'Monitor status unavailable';
         return;
       }
       var st = res.data;

@@ -31,8 +31,8 @@ def _client_ip() -> str:
 
 
 def validate_password_policy(password: str) -> Optional[str]:
-    if len(password) < 8 or not any(c.isalpha() for c in password) or not any(c.isdigit() for c in password):
-        return "Password must be at least 8 characters and include at least one letter and one number."
+    if len(password) < 12 or not any(c.isalpha() for c in password) or not any(c.isdigit() for c in password):
+        return "Password must be at least 12 characters and include at least one letter and one number."
     return None
 
 
@@ -193,10 +193,10 @@ def login():
         }
 
         if not row["mfa_confirmed"] or not row["mfa_secret"]:
-            secret = pyotp.random_base32()
+            secret = row["mfa_secret_pending"] or pyotp.random_base32()
             otp_uri = pyotp.TOTP(secret).provisioning_uri(name=row["email"], issuer_name="NIDS")
             conn.execute(
-                "UPDATE users SET mfa_secret = ?, mfa_confirmed = 0 WHERE id = ?",
+                "UPDATE users SET mfa_secret_pending = ?, mfa_secret = NULL, mfa_confirmed = 0 WHERE id = ?",
                 (secret, row["id"]),
             )
             response_body["setup"] = {
@@ -252,7 +252,9 @@ def verify_otp():
                 }
             ), 429
 
-        secret = row["mfa_secret"]
+        secret = row["mfa_secret_pending"] or row["mfa_secret"]
+        if not secret:
+            return jsonify({"error": "Authenticator setup is missing. Please sign in again."}), 401
         matched_counter = _verify_totp_with_replay(secret, otp, row["last_totp_counter"], now)
         if matched_counter is None:
             locked = db.increment_failed_login(
@@ -282,12 +284,14 @@ def verify_otp():
             SET last_totp_counter = ?,
                 failed_login_count = 0,
                 locked_until = NULL,
+                mfa_secret = ?,
+                mfa_secret_pending = NULL,
                 mfa_confirmed = 1,
                 mfa_enabled = 1,
                 last_login = ?
             WHERE id = ?
             """,
-            (matched_counter, now_iso, user_id),
+            (matched_counter, secret, now_iso, user_id),
         )
         if was_unconfirmed:
             db.add_audit_log(

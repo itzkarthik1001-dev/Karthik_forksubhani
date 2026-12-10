@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.NidsAuth && !window.NidsAuth.requireAdmin()) return;
 
   let currentTargetUser = '';
+  let currentMfaResetUserId = '';
+  let currentMfaResetName = '';
 
   /* ── Utilities ──────────────────────────────────────────────────── */
   function showToast(msg) {
@@ -74,6 +76,60 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function openResetMfaModal(userId, name) {
+    currentMfaResetUserId = userId;
+    currentMfaResetName = name || userId;
+    const label = document.getElementById('reset-mfa-target-name');
+    if (label) label.textContent = currentMfaResetName;
+    const modal = document.getElementById('modal-reset-mfa');
+    if (modal) modal.classList.remove('hidden');
+  }
+  function closeResetMfaModal() {
+    const modal = document.getElementById('modal-reset-mfa');
+    if (modal) modal.classList.add('hidden');
+  }
+  document.querySelectorAll('[data-close-reset-mfa]').forEach((el) => el.addEventListener('click', closeResetMfaModal));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeResetMfaModal(); });
+
+  const btnConfirmResetMfa = document.getElementById('btn-confirm-reset-mfa');
+  if (btnConfirmResetMfa) {
+    btnConfirmResetMfa.addEventListener('click', async () => {
+      const reasonInput = document.getElementById('reset-mfa-reason');
+      const passwordInput = document.getElementById('reset-mfa-password');
+      const reason = reasonInput ? reasonInput.value.trim() : '';
+      const currentPassword = passwordInput ? passwordInput.value : '';
+      const reasonError = document.getElementById('reset-mfa-reason-error');
+      const passwordError = document.getElementById('reset-mfa-password-error');
+      if (reasonError) { reasonError.textContent = ''; reasonError.classList.add('hidden'); }
+      if (passwordError) { passwordError.textContent = ''; passwordError.classList.add('hidden'); }
+      let invalid = false;
+      if (!reason) {
+        if (reasonError) { reasonError.textContent = 'A reset reason is required.'; reasonError.classList.remove('hidden'); }
+        invalid = true;
+      }
+      if (!currentPassword) {
+        if (passwordError) { passwordError.textContent = 'Your administrator password is required.'; passwordError.classList.remove('hidden'); }
+        invalid = true;
+      }
+      if (invalid) return;
+
+      const res = await window.NidsApi.resetUserMfa(currentMfaResetUserId, {
+        reason: reason,
+        currentPassword: currentPassword,
+      });
+      if (!res || !res.ok) {
+        showToast((res && res.error) || 'Could not reset MFA.');
+        return;
+      }
+      closeResetMfaModal();
+      if (reasonInput) reasonInput.value = '';
+      if (passwordInput) passwordInput.value = '';
+      showToast('MFA reset for ' + currentMfaResetName + '. The user must enroll again.');
+      await loadUsers();
+      await loadAuditLog();
+    });
+  }
+
   /* ── Password toggle ────────────────────────────────────────────── */
   const btnTogglePwd = document.getElementById('btn-toggle-form-pwd');
   if (btnTogglePwd) {
@@ -88,13 +144,72 @@ document.addEventListener('DOMContentLoaded', () => {
   if (addUserForm) {
     addUserForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const username = document.getElementById('form-username')?.value || 'analyst';
-      const fullname = document.getElementById('form-fullname')?.value || username;
-      const email    = document.getElementById('form-email')?.value    || '';
-      const role     = document.getElementById('form-role')?.value     || 'Analyst';
+      const fullname = (document.getElementById('form-fullname')?.value || '').trim();
+      const email = (document.getElementById('form-email')?.value || '').trim();
+      const role = document.getElementById('form-role')?.value || 'Analyst';
+      const passwordInput = document.getElementById('form-password');
+      const password = passwordInput ? passwordInput.value : '';
+
+      const fields = [
+        ['form-fullname', fullname ? '' : 'Full name is required.', 'Full name'],
+        ['form-email', email ? '' : 'Email is required.', 'Email'],
+        ['form-role', role === 'Admin' || role === 'Analyst' ? '' : 'Select a valid role.', 'Role'],
+        ['form-password', password ? '' : 'A temporary password is required.', 'Temporary password'],
+      ];
+      let hasError = false;
+      fields.forEach(function (entry) {
+        const input = document.getElementById(entry[0]);
+        const error = document.getElementById(entry[0] + '-error');
+        if (input) input.classList.toggle('border-[#B42318]', !!entry[1]);
+        if (error) {
+          error.textContent = entry[1];
+          error.classList.toggle('hidden', !entry[1]);
+        }
+        if (entry[1]) hasError = true;
+      });
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        const input = document.getElementById('form-email');
+        const error = document.getElementById('form-email-error');
+        if (input) input.classList.add('border-[#B42318]');
+        if (error) {
+          error.textContent = 'Enter a valid email address.';
+          error.classList.remove('hidden');
+        }
+        hasError = true;
+      }
+      if (password && (password.length < 12 || !/[A-Za-z]/.test(password) || !/\d/.test(password))) {
+        const input = document.getElementById('form-password');
+        const error = document.getElementById('form-password-error');
+        if (input) input.classList.add('border-[#B42318]');
+        if (error) {
+          error.textContent = 'Password must be at least 12 characters and include a letter and number.';
+          error.classList.remove('hidden');
+        }
+        hasError = true;
+      }
+      if (hasError) return;
+
       try {
-        const res = await window.NidsApi.createUser({ username, name: fullname, email, role });
+        const payload = {
+          name: fullname,
+          email: email,
+          password: password,
+          role: role,
+        };
+        const res = await window.NidsApi.createUser(payload);
         if (!res || !res.ok) {
+          if (res.fieldErrors) {
+            Object.keys(res.fieldErrors).forEach(function (key) {
+              const id = key === 'name' ? 'form-fullname' : ('form-' + key);
+              const input = document.getElementById(id);
+              const error = document.getElementById(id + '-error');
+              if (input) input.classList.add('border-[#B42318]');
+              if (error) {
+                error.textContent = res.fieldErrors[key];
+                error.classList.remove('hidden');
+              }
+            });
+          }
           showToast((res && res.error) || 'Could not create user.');
           return;
         }
@@ -178,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="inline-flex items-center gap-1">
               <button class="px-2 py-1 text-xs rounded hover:bg-surface-container text-on-surface-variant" data-user-action="edit" data-userid="${escTxt(u.id)}" data-username="${escTxt(u.name || u.email)}">Edit</button>
               <button class="px-2 py-1 text-xs rounded hover:bg-surface-container text-on-surface-variant" data-user-action="reset" data-userid="${escTxt(u.id)}" data-username="${escTxt(u.name || u.email)}">Reset pwd</button>
+              <button class="px-2 py-1 text-xs rounded hover:bg-surface-container text-[#1D4ED8]" data-user-action="reset-mfa" data-userid="${escTxt(u.id)}" data-username="${escTxt(u.name || u.email)}">Reset MFA</button>
               ${u.status === 'Inactive'
                 ? `<button class="px-2 py-1 text-xs rounded hover:bg-surface-container text-[#027A48]" data-user-action="enable" data-userid="${escTxt(u.id)}" data-username="${escTxt(u.name || u.email)}">Enable</button>`
                 : `<button class="px-2 py-1 text-xs rounded hover:bg-surface-container text-[#B42318]" data-user-action="disable" data-userid="${escTxt(u.id)}" data-username="${escTxt(u.name || u.email)}">Disable</button>`
@@ -199,6 +315,8 @@ document.addEventListener('DOMContentLoaded', () => {
             await window.NidsApi.resetUserPassword(userId);
             showToast('Password reset link issued for ' + username + '.');
             loadAuditLog();
+          } else if (action === 'reset-mfa') {
+            openResetMfaModal(userId, username);
           } else if (action === 'disable') {
             await window.NidsApi.updateUser(userId, { status: 'Inactive' });
             showToast('User ' + username + ' disabled.');

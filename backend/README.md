@@ -9,6 +9,7 @@ Separate Python backend for **NIDS — Network Intrusion Detection and Traffic A
   - Interface discovery (`GET /monitor/interfaces`) via `psutil` with safe fallback.
   - Three capture modes: `live` (header-only capture via Scapy/Npcap, never stores payloads), `pcap` (offline `.pcap` header replay), and `simulation` (safe lab A/B/C/D traffic generator).
   - Server-Sent Events stream (`GET /monitor/stream`) emitting `status`, `flows`, `alert`, and `heartbeat` events.
+  - Live monitoring reports the rule engine and each available Random Forest, XGBoost, LSTM, and Transformer result per flow, plus a transparent consolidated verdict. Matched rules create the existing alert records; ML-only results remain monitor-only. Live ML output is marked experimental because some extracted feature values do not match NSL-KDD semantics. Monitoring never blocks or changes traffic.
   - Explainable rule-based detection engine (`detection_engine.py`) with rolling 10 s windows, duplicate alert grouping (`times_seen`), separate `confidence` / `severity` / `priority` scores, and monitor-IP exclusion (System D is never reported as a suspicious source).
   - Normal traffic is counted and held in a rolling 100-flow buffer only — never saved as alerts.
 - **Coverage, Settings & Safe Demo Scenarios (`/api/v1/monitor/coverage`, `/api/v1/monitor/settings`, `/api/v1/demo/*`).**
@@ -25,6 +26,7 @@ Copy `backend/.env.example` to `backend/.env` (or export variables in your shell
 | `NIDS_DB_PATH` | No | `backend/data/nids.db` | SQLite database file path |
 | `NIDS_SESSION_IDLE_SECONDS` | No | `1800` | Idle session timeout in seconds (30 minutes) |
 | `NIDS_SESSION_MAX_SECONDS` | No | `43200` | Absolute max session lifetime in seconds (12 hours) |
+| `NIDS_OTP_SESSION_SECONDS` | No | `600` | Pending Google Authenticator setup/verification session lifetime (10 minutes) |
 | `NIDS_LOCKOUT_THRESHOLD` | No | `5` | Failed login/OTP attempts before account lockout |
 | `NIDS_LOCKOUT_SECONDS` | No | `900` | Account lockout duration in seconds (15 minutes) |
 | `NIDS_IP_RATE_LIMIT` | No | `20` | Max login or reset requests per IP per window |
@@ -39,7 +41,7 @@ Copy `backend/.env.example` to `backend/.env` (or export variables in your shell
 
 ```powershell
 cd backend
-python -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -70,7 +72,7 @@ python db.py create-admin --name "Lead Admin" --email "admin@campus.edu" --passw
    "setup": { "secret": "BASE32SECRET", "otpUri": "otpauth://totp/NIDS:..." }
    ```
 3. Open **Google Authenticator** (or any RFC 6238 TOTP app), scan a QR code generated from `otpUri`, or choose **Enter a setup key** and paste `secret`.
-4. Submit the 6-digit code to `POST /api/v1/auth/otp/verify` to complete enrolment and receive your session token.
+4. Submit the 6-digit code to `POST /api/v1/auth/otp/verify` to complete enrolment and receive your session token. The QR is shown during first-time setup; enrolled users use their existing Google Authenticator code.
 
 ## Running Tests
 
