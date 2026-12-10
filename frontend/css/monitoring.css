@@ -284,6 +284,57 @@
   }
 }
 
+.nids-live-flow-table {
+  max-height: 520px;
+  overflow-y: auto;
+  align-self: stretch;
+}
+.nids-live-flow-table table {
+  min-width: 1080px;
+}
+.nids-live-flow-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #F9FAFB;
+}
+.nids-live-flow-table tbody tr {
+  height: 48px;
+}
+.nids-live-flow-table tbody td {
+  height: 48px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+.nids-detector-cell {
+  min-width: 150px;
+  max-width: 220px;
+  vertical-align: top;
+}
+.nids-consolidated-cell {
+  min-width: 180px;
+  max-width: 260px;
+}
+.nids-detector-details {
+  font-size: 12px;
+}
+.nids-detector-details summary {
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.nids-detector-details-body {
+  margin-top: 6px;
+  white-space: pre-line;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+  max-width: 240px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
 /* --------------------------------------------------------------------------
    Radio Option Cards & Form Helpers
    -------------------------------------------------------------------------- */

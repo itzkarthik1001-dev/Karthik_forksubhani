@@ -1,0 +1,42 @@
+feature,classification,live_meaning,nsl_kdd_meaning,live_candidate_included,rationale
+duration,2,Captured 5-tuple flow/window duration,Connection duration,No,Window and connection semantics differ.
+protocol_type,1,Packet protocol normalized to tcp/udp/icmp,Connection protocol,Yes,Direct protocol category match.
+service,2,Destination-port heuristic,NSL-KDD connection service,No,Port mapping is incomplete and approximate.
+flag,2,Derived from observed TCP flags,Connection status flag,No,Live flags describe sampled packet state rather than the full connection.
+src_bytes,3,Total bytes attributed to the live flow source side,Bidirectional source-to-destination payload bytes,No,Live direction and payload semantics are not reliably captured.
+dst_bytes,3,No live reverse-byte counter,Bidirectional destination-to-source payload bytes,No,Unavailable in current packet-header extractor.
+land,1,Src/dst IP and port equality,Connection from same host/port,Yes,The live equality condition matches the documented NSL-KDD land condition.
+wrong_fragment,3,No reliable live fragment counter,IP fragment count,No,Unavailable in current live raw-flow summary.
+urgent,3,No live urgent packet counter,Urgent packets in the connection,No,Unavailable.
+hot,3,No payload/service-login semantic parser,Number of hot indicators,No,Unavailable without content inspection.
+num_failed_logins,3,No authentication parsing,Failed login count,No,Unavailable.
+logged_in,3,No authentication/session parsing,Successful login indicator,No,Unavailable.
+num_compromised,3,No host compromise evidence,Compromised condition count,No,Unavailable.
+root_shell,3,No shell-session parsing,Root shell obtained,No,Unavailable.
+su_attempted,3,No privilege-change parsing,SU root attempt indicator,No,Unavailable.
+num_root,3,No root-session parsing,Root operations count,No,Unavailable.
+num_file_creations,3,No file-system telemetry,File creation count,No,Unavailable.
+num_shells,3,No shell telemetry,Shell prompt count,No,Unavailable.
+num_access_files,3,No file-access telemetry,Access control file operations count,No,Unavailable.
+num_outbound_cmds,3,No outbound command telemetry,Outbound FTP command count,No,Unavailable.
+is_host_login,3,No host-login telemetry,Host login indicator,No,Unavailable.
+is_guest_login,3,No authentication session telemetry,Guest login indicator,No,Unavailable.
+count,2,2-second live destination-IP window,Connections to the same destination in NSL-KDD window,No,Time windows do not have matching connection semantics.
+srv_count,2,2-second live service window,Connections to the same service in NSL-KDD window,No,Live window is 2 seconds and may contain non-connection records.
+serror_rate,2,Live SYN/error flag fraction over 2 seconds,SYN-error fraction for same-destination connections,No,Approximate flag/window semantics.
+srv_serror_rate,2,Live SYN/error fraction for same service,SYN-error fraction for same-service connections,No,Approximate flag/window semantics.
+rerror_rate,2,Live REJ/RST fraction over 2 seconds,REJ-error fraction for same-destination connections,No,Approximate flag/window semantics.
+srv_rerror_rate,2,Live REJ/RST fraction for same service,REJ-error fraction for same-service connections,No,Approximate flag/window semantics.
+same_srv_rate,2,Live same-service fraction in 2-second destination window,Same-service fraction for destination connections,No,Approximate window semantics.
+diff_srv_rate,2,One minus live same-service fraction,Different-service fraction for destination connections,No,Derived from an approximate live window.
+srv_diff_host_rate,2,Live same-service flows to other destination hosts,Different-destination-host fraction for same-service connections,No,Approximate host/window semantics.
+dst_host_count,2,Live last-100-flow count for destination host,NSL-KDD destination-host connection count,No,Flow and connection populations differ.
+dst_host_srv_count,2,Live last-100-flow count for destination host/service,NSL-KDD destination-host/service connection count,No,Flow and connection populations differ.
+dst_host_same_srv_rate,2,Live host/service fraction over last 100 flows,Same-service fraction for destination host,No,Approximate population semantics.
+dst_host_diff_srv_rate,2,One minus live host/service fraction,Different-service fraction for destination host,No,Derived from an approximate live population.
+dst_host_same_src_port_rate,2,Live source-port reuse fraction over last 100 destination-host flows,Same-source-port fraction for destination host,No,Approximate population semantics.
+dst_host_srv_diff_host_rate,2,Live same-service/different-host fraction over last 100 flows,Different-destination-host fraction for same service,No,Approximate population semantics.
+dst_host_serror_rate,2,Live SYN/error fraction over last 100 destination-host flows,SYN-error fraction for destination host,No,Approximate population semantics.
+dst_host_srv_serror_rate,2,Live SYN/error fraction over last 100 host/service flows,SYN-error fraction for destination host/service,No,Approximate population semantics.
+dst_host_rerror_rate,2,Live REJ/RST fraction over last 100 destination-host flows,REJ-error fraction for destination host,No,Approximate population semantics.
+dst_host_srv_rerror_rate,2,Live REJ/RST fraction over last 100 host/service flows,REJ-error fraction for destination host/service,No,Approximate population semantics.

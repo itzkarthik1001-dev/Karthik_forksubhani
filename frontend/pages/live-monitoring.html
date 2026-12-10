@@ -29,8 +29,8 @@
           <!-- Detector Status Banner (when planned ML models are not loaded) -->
           <div id="mon-detector-banner" class="nids-sim-banner hidden" role="status">
             <div class="flex items-center gap-2">
-              <span class="nids-badge nids-badge-info">Rule-based engine</span>
-              <span>Rule-based passive packet capture is active. Planned ML models (Random Forest, XGBoost, LSTM, Transformer) are not trained yet and are not required for live monitoring.</span>
+              <span class="nids-badge nids-badge-info">Experimental models</span>
+              <span>Candidate outputs are Uncertain / experimental; they remain passive and do not affect consolidated alerts.</span>
             </div>
           </div>
 
@@ -113,14 +113,14 @@
                 <div class="text-[12px] text-[#64748B]">5-tuple windows</div>
               </div>
               <div class="nids-card p-4">
-                <div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">Normal allowed</div>
+                <div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">No rule alert</div>
                 <div id="kpi-mon-allowed" class="nids-kpi-num text-[24px] leading-8 font-semibold text-[#027A48] my-1">0</div>
-                <div class="text-[12px] text-[#64748B]">not stored as alerts</div>
+                <div class="text-[12px] text-[#64748B]">rule engine returned Normal</div>
               </div>
               <div class="nids-card p-4">
                 <div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">Alerts created</div>
                 <div id="kpi-mon-alerts" class="nids-kpi-num text-[24px] leading-8 font-semibold text-[#B42318] my-1">0</div>
-                <div class="text-[12px] text-[#64748B]">from loaded detector</div>
+                <div class="text-[12px] text-[#64748B]">from matched rules</div>
               </div>
             </section>
 
@@ -152,7 +152,7 @@
                   </div>
                 </div>
 
-                <div class="nids-table-wrap">
+                <div class="nids-table-wrap nids-live-flow-table">
                   <table>
                     <thead>
                       <tr class="bg-[#F9FAFB] border-b border-[#D9DEE5] text-[12px] font-semibold text-[#475467]">
@@ -165,7 +165,12 @@
                         <th class="text-right">Bytes</th>
                         <th class="text-right">Duration</th>
                         <th>Service / Flag</th>
-                        <th>Prediction</th>
+                        <th>Rule engine</th>
+                        <th>Random Forest (experimental)</th>
+                        <th>XGBoost (experimental)</th>
+                        <th>LSTM (experimental)</th>
+                        <th>Transformer (experimental)</th>
+                        <th>Consolidated result</th>
                       </tr>
                     </thead>
                     <tbody id="mon-flows-tbody" class="divide-y divide-[#D9DEE5]"></tbody>
@@ -177,7 +182,7 @@
                 </div>
 
                 <div class="px-4 py-3 border-t border-[#D9DEE5] bg-[#F8FAFC] text-[12px] text-[#4B5563] flex flex-wrap items-center justify-between gap-2">
-                  <span>Normal flows are counted and never stored as alerts.</span>
+                  <span>Matched-rule alerts are recorded; candidate predictions are uncertain/experimental and never affect consolidated alerts. No traffic is blocked or changed.</span>
                   <span id="mon-flows-count-label">0 / 100 rows</span>
                 </div>
               </section>
@@ -187,7 +192,7 @@
                 <div class="p-4 border-b border-[#D9DEE5] flex items-center justify-between gap-2">
                   <div>
                     <h2 class="text-[15px] font-semibold text-[#101828]">Alerts from live pipeline</h2>
-                    <p class="text-[12px] text-[#4B5563]">Sorted by priority score (High to Low)</p>
+                    <p class="text-[12px] text-[#4B5563]">Only matched-rule alerts are recorded; candidate ML predictions remain passive in flow results.</p>
                   </div>
                   <a href="alerts.html" class="text-[13px] font-medium text-[#1D4ED8] hover:underline">All alerts →</a>
                 </div>

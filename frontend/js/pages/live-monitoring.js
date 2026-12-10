@@ -187,7 +187,105 @@ document.addEventListener('DOMContentLoaded', function () {
     if (flowsEmpty) flowsEmpty.classList.toggle('hidden', filtered.length > 0);
 
     filtered.forEach(function (f) {
-      var predLabel = f.prediction ? f.prediction : (f.detection_method || 'Rule-based');
+      var results = f.detector_results || {};
+      function detectorShort(result) {
+        if (!result) return 'Unavailable';
+        if (result.status !== 'available') return result.status === 'failed' ? 'Failed' : 'Unavailable';
+        if (result.matched_rule) return 'Rule alert';
+        if (result.experimental) {
+          return 'Prediction: ' + (result.predicted_category || result.category || result.label || 'Unknown') +
+            ' · Uncertain / experimental';
+        }
+        return result.decision || result.label || 'Unknown';
+      }
+      function detectorDetails(result) {
+        if (!result) return 'No result was returned.';
+        if (result.status !== 'available') {
+          return (result.status === 'failed' ? 'Failed: ' : 'Unavailable: ') +
+            (result.reason || 'No trained checkpoint or usable result.');
+        }
+        var lines = [];
+        if (result.experimental) {
+          lines.push('Predicted category: ' +
+            (result.predicted_category || result.category || result.label || 'Unknown'));
+          lines.push('Decision: ' + (result.decision || 'Uncertain / experimental'));
+        } else {
+          lines.push(result.decision || result.label || 'Result unavailable');
+          if (result.category) lines.push('Category: ' + result.category);
+        }
+        if (result.score && result.score.value !== undefined && result.score.value !== null) {
+          lines.push((result.score.name || 'Score') + ': ' + (Number(result.score.value) * 100).toFixed(1) + '%');
+        }
+        if (result.class_scores && typeof result.class_scores === 'object') {
+          var scoreOrder = Array.isArray(result.class_order)
+            ? result.class_order
+            : Object.keys(result.class_scores);
+          lines.push('Class scores: ' + scoreOrder.map(function (className) {
+            return className + ' ' + (Number(result.class_scores[className]) * 100).toFixed(1) + '%';
+          }).join(' · '));
+        }
+        if (result.source_feature_values) {
+          lines.push('Live source features: ' + JSON.stringify(result.source_feature_values));
+        }
+        if (result.model_input_features) {
+          lines.push('Values passed to model: ' + JSON.stringify(result.model_input_features));
+        }
+        if (result.matched_rule) {
+          lines.push('Matched rule: ' + result.matched_rule.name + ' (' + result.matched_rule.id + ')');
+          if (result.severity) lines.push('Severity: ' + result.severity);
+          if (result.explanation) lines.push(result.explanation);
+          if (result.counting_window) lines.push(result.counting_window);
+        } else if (result.decision === 'Normal' && result.matched_rule === null) {
+          lines.push('No rule matched.');
+        }
+        if (result.bundle) lines.push('Bundle: ' + result.bundle);
+        if (result.score_explanation) lines.push(result.score_explanation);
+        if (result.experimental) {
+          lines.push(result.threshold_validated === false
+            ? 'Uncertain / experimental: no live-validated decision threshold; this output is passive.'
+            : 'Experimental live-candidate result');
+        }
+        return lines.join('\n');
+      }
+      function detectorCell(result) {
+        var shortText = detectorShort(result);
+        var detailsText = detectorDetails(result);
+        var details = el('details', { className: 'nids-detector-details' });
+        details.appendChild(el('summary', { text: shortText }));
+        details.appendChild(el('div', { className: 'nids-detector-details-body', text: detailsText }));
+        return details;
+      }
+      var consolidated = f.consolidated_result || {};
+      var consolidatedDetails = [
+        consolidated.reason || 'No consolidated explanation was returned.',
+        'Available: ' + Number(consolidated.available_detector_count || 0) +
+          ', unavailable: ' + Number(consolidated.unavailable_detector_count || 0) +
+          ', failed: ' + Number(consolidated.failed_detector_count || 0),
+      ];
+      if (consolidated.passive_candidate_count) {
+        consolidatedDetails.push(
+          'Passive experimental candidates: ' + Number(consolidated.passive_candidate_count)
+        );
+      }
+      if (consolidated.category) consolidatedDetails.push('Category: ' + consolidated.category);
+      if (Array.isArray(consolidated.unavailable_detectors) && consolidated.unavailable_detectors.length) {
+        consolidatedDetails.push('Unavailable detectors: ' + consolidated.unavailable_detectors.join(', '));
+      }
+      if (Array.isArray(consolidated.failed_detectors) && consolidated.failed_detectors.length) {
+        consolidatedDetails.push('Failed detectors: ' + consolidated.failed_detectors.join(', '));
+      }
+      (consolidated.disagreements || []).forEach(function (item) {
+        consolidatedDetails.push(item.summary);
+      });
+      if (consolidated.ml_score_policy_explanation) {
+        consolidatedDetails.push(consolidated.ml_score_policy_explanation);
+      }
+      var consolidatedDetailsEl = el('details', { className: 'nids-detector-details' });
+      consolidatedDetailsEl.appendChild(el('summary', { text: consolidated.decision || 'Detection unavailable' }));
+      consolidatedDetailsEl.appendChild(el('div', {
+        className: 'nids-detector-details-body',
+        text: consolidatedDetails.join('\n'),
+      }));
       flowsTbody.appendChild(el('tr', { className: 'nids-flow-row-quiet' }, [
         el('td', { className: 'nids-mono whitespace-nowrap', text: formatTimeOnly(f.time) }),
         el('td', { className: 'nids-mono whitespace-nowrap font-medium text-[#101828]', text: f.src_ip || '—' }),
@@ -198,7 +296,12 @@ document.addEventListener('DOMContentLoaded', function () {
         el('td', { className: 'text-right nids-kpi-num whitespace-nowrap', text: Number(f.bytes || 0).toLocaleString('en-US') }),
         el('td', { className: 'text-right nids-kpi-num whitespace-nowrap', text: Number(f.duration_s || 0).toFixed(2) + ' s' }),
         el('td', { className: 'nids-mono whitespace-nowrap', text: (f.service || '-') + ' / ' + (f.flag || '-') }),
-        el('td', { className: 'whitespace-nowrap', text: predLabel }),
+        el('td', { className: 'nids-detector-cell' }, [detectorCell(results['rule-engine'])]),
+        el('td', { className: 'nids-detector-cell' }, [detectorCell(results['random-forest'])]),
+        el('td', { className: 'nids-detector-cell' }, [detectorCell(results.xgboost)]),
+        el('td', { className: 'nids-detector-cell' }, [detectorCell(results.lstm)]),
+        el('td', { className: 'nids-detector-cell' }, [detectorCell(results.transformer)]),
+        el('td', { className: 'nids-detector-cell nids-consolidated-cell' }, [consolidatedDetailsEl]),
       ]));
     });
   }
